@@ -213,6 +213,8 @@ flowchart LR
 
 ## 7. Wireframe'ler
 
+**Figma:** https://www.figma.com/design/3vBARYESjtYn6CvOk7gunA/MENTRIA-%E2%80%93-Low-fi-Wireframe?node-id=0-1&p=f&t=3PE5WQNWA6aFf2it-0
+
 Tüm görseller `docs/wireframes/` klasöründe SVG olarak duruyor. Kaba taslak oldukları için renk yok; koyu dolgulu buton = birincil (neon sarı) buton. Sarı notlar geliştiriciye yönelik açıklamadır.
 
 | #   | Ekran                        | Görsel                                         |
