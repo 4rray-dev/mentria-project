@@ -1,5 +1,17 @@
 import { useState } from 'react'
 import logo from '../assets/logo.svg'
+import {
+  Avatar,
+  Button,
+  Card,
+  Checkbox,
+  DatePicker,
+  Input,
+  Radio,
+  Select,
+  StatusTag,
+  Textarea,
+} from '../components/ui'
 
 const colors = [
   { name: 'brand', className: 'bg-brand', note: 'Ana vurgu. Üzerine her zaman siyah yazı.' },
@@ -28,6 +40,139 @@ function Section({ title, children }) {
       <h2 className="text-h2">{title}</h2>
       {children}
     </section>
+  )
+}
+
+const expertiseOptions = [
+  { value: 'frontend', label: 'Frontend' },
+  { value: 'backend', label: 'Backend' },
+  { value: 'mobil', label: 'Mobil' },
+  { value: 'veri', label: 'Veri Bilimi' },
+]
+
+function ComponentShowcase() {
+  const [saving, setSaving] = useState(false)
+
+  const fakeSave = () => {
+    setSaving(true)
+    setTimeout(() => setSaving(false), 1500)
+  }
+
+  return (
+    <div className="space-y-8">
+      <Card className="space-y-5">
+        <h3 className="text-h3">Button</h3>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button>Birincil</Button>
+          <Button variant="secondary">İkincil</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="danger">Sil</Button>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button size="sm">Küçük</Button>
+          <Button size="md">Orta</Button>
+          <Button size="lg">Büyük</Button>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button loading={saving} onClick={fakeSave}>
+            {saving ? 'Kaydediliyor' : 'Kaydet (yükleniyor örneği)'}
+          </Button>
+          <Button disabled>Pasif</Button>
+          <Button variant="secondary" disabled>
+            Pasif ikincil
+          </Button>
+        </div>
+      </Card>
+
+      <Card className="space-y-5">
+        <h3 className="text-h3">Form alanları</h3>
+        <div className="grid gap-5 md:grid-cols-2">
+          <Input label="Ad Soyad" placeholder="Ayşe Yılmaz" required />
+          <Input
+            label="E-posta"
+            type="email"
+            defaultValue="ayse@ornek"
+            error="Geçerli bir e-posta adresi girin."
+          />
+          <Select
+            label="Uzmanlık alanı"
+            placeholder="Seçiniz"
+            defaultValue=""
+            options={expertiseOptions}
+            hint="Mentor listesini bu alana göre filtreleyebilirsin."
+          />
+          <DatePicker label="Hedef tarihi" min="2026-12-01" />
+          <Input label="Pasif alan" defaultValue="Değiştirilemez" disabled />
+          <Input label="Küçük alan" size="sm" placeholder="size=sm" />
+        </div>
+        <Textarea
+          label="Mentora mesajın"
+          placeholder="Kendini ve hedefini kısaca anlat"
+          hint="En az 50 karakter"
+        />
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="space-y-3">
+            <Checkbox label="E-posta bildirimlerini aç" defaultChecked />
+            <Checkbox
+              label="Kullanım koşullarını kabul ediyorum"
+              error="Devam etmek için onaylamalısın."
+            />
+            <Checkbox label="Pasif seçenek" disabled />
+          </div>
+          <fieldset className="space-y-3">
+            <legend className="mb-2 text-small text-ink">Seviyen</legend>
+            <Radio name="level" value="baslangic" label="Başlangıç" defaultChecked />
+            <Radio name="level" value="orta" label="Orta" />
+            <Radio name="level" value="ileri" label="İleri" />
+          </fieldset>
+        </div>
+      </Card>
+
+      <div className="grid gap-5 md:grid-cols-2">
+        <Card className="space-y-5">
+          <h3 className="text-h3">Avatar</h3>
+          <div className="flex items-center gap-4">
+            <Avatar name="Ayşe Yılmaz" size="sm" />
+            <Avatar name="Mehmet Kara" size="md" />
+            <Avatar name="ilker can" size="lg" />
+            <Avatar name="Resmi açılmayan kullanıcı" src="/yok.png" size="lg" />
+            <Avatar name="MENTRIA" src={logo} size="lg" />
+          </div>
+          <p className="text-small text-muted">
+            Resim yoksa ya da açılamazsa baş harfler gösterilir.
+          </p>
+        </Card>
+
+        <Card className="space-y-5">
+          <h3 className="text-h3">StatusTag</h3>
+          <div className="flex flex-wrap gap-2">
+            <StatusTag status="pending" />
+            <StatusTag status="accepted" />
+            <StatusTag status="rejected" />
+            <StatusTag status="scheduled" />
+            <StatusTag status="completed" />
+            <StatusTag status="cancelled" />
+            <StatusTag label="Gecikti" tone="danger" />
+          </div>
+        </Card>
+      </div>
+
+      <Card className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <Avatar name="Mehmet Kara" />
+          <div>
+            <p className="font-bold">Mehmet Kara</p>
+            <p className="text-small text-muted">Senior Frontend Developer</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <StatusTag status="accepted" />
+          <Button size="sm" variant="secondary">
+            Profili gör
+          </Button>
+        </div>
+      </Card>
+    </div>
   )
 }
 
@@ -99,6 +244,10 @@ function StyleGuide() {
             kullanılmaz.
           </p>
         </div>
+      </Section>
+
+      <Section title="Bileşenler">
+        <ComponentShowcase />
       </Section>
 
       <Section title="Şekil ve gölge">
