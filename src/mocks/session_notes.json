@@ -1,652 +1,359 @@
 [
   {
-    "id": "ses-001",
+    "id": "snt-001",
     "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-006",
-    "scheduled_at": "2026-09-07T15:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "completed",
-    "created_at": "2026-09-02T09:00:00.000Z"
+    "session_id": "ses-001",
+    "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "created_at": "2026-09-07T16:30:00.000Z"
   },
   {
-    "id": "ses-002",
+    "id": "snt-002",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-004",
-    "scheduled_at": "2026-09-08T16:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "completed",
-    "created_at": "2026-09-04T09:00:00.000Z"
+    "session_id": "ses-002",
+    "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "created_at": "2026-09-08T17:30:00.000Z"
   },
   {
-    "id": "ses-003",
+    "id": "snt-003",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-005",
-    "scheduled_at": "2026-09-10T16:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "completed",
-    "created_at": "2026-09-06T09:00:00.000Z"
+    "session_id": "ses-003",
+    "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "created_at": "2026-09-10T17:30:00.000Z"
   },
   {
-    "id": "ses-004",
+    "id": "snt-004",
     "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-015",
-    "scheduled_at": "2026-09-15T17:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "completed",
-    "created_at": "2026-09-10T09:00:00.000Z"
+    "session_id": "ses-004",
+    "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "created_at": "2026-09-15T18:30:00.000Z"
   },
   {
-    "id": "ses-005",
+    "id": "snt-005",
     "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-007",
-    "scheduled_at": "2026-09-16T17:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "completed",
-    "created_at": "2026-09-11T09:00:00.000Z"
+    "session_id": "ses-005",
+    "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "created_at": "2026-09-16T18:30:00.000Z"
   },
   {
-    "id": "ses-006",
+    "id": "snt-006",
     "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-008",
-    "scheduled_at": "2026-09-19T07:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "completed",
-    "created_at": "2026-09-15T09:00:00.000Z"
+    "session_id": "ses-006",
+    "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "created_at": "2026-09-19T08:30:00.000Z"
   },
   {
-    "id": "ses-007",
+    "id": "snt-007",
     "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-016",
-    "scheduled_at": "2026-09-19T08:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "completed",
-    "created_at": "2026-09-15T09:00:00.000Z"
+    "session_id": "ses-007",
+    "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "created_at": "2026-09-19T09:30:00.000Z"
   },
   {
-    "id": "ses-008",
+    "id": "snt-008",
     "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-006",
-    "scheduled_at": "2026-09-21T15:00:00.000Z",
-    "topic": "Öğrenme planı",
-    "status": "completed",
-    "created_at": "2026-09-16T09:00:00.000Z"
+    "session_id": "ses-008",
+    "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "created_at": "2026-09-21T16:30:00.000Z"
   },
   {
-    "id": "ses-009",
+    "id": "snt-009",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-004",
-    "scheduled_at": "2026-09-22T16:00:00.000Z",
-    "topic": "Öğrenme planı",
-    "status": "completed",
-    "created_at": "2026-09-17T09:00:00.000Z"
+    "session_id": "ses-009",
+    "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "created_at": "2026-09-22T17:30:00.000Z"
   },
   {
-    "id": "ses-010",
+    "id": "snt-010",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-005",
-    "scheduled_at": "2026-09-24T16:00:00.000Z",
-    "topic": "Öğrenme planı",
-    "status": "completed",
-    "created_at": "2026-09-19T09:00:00.000Z"
+    "session_id": "ses-010",
+    "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "created_at": "2026-09-24T17:30:00.000Z"
   },
   {
-    "id": "ses-011",
+    "id": "snt-011",
     "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-009",
-    "scheduled_at": "2026-09-26T08:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "completed",
-    "created_at": "2026-09-21T09:00:00.000Z"
+    "session_id": "ses-011",
+    "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "created_at": "2026-09-26T09:30:00.000Z"
   },
   {
-    "id": "ses-012",
+    "id": "snt-012",
     "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-015",
-    "scheduled_at": "2026-09-29T17:00:00.000Z",
-    "topic": "Öğrenme planı",
-    "status": "completed",
-    "created_at": "2026-09-24T09:00:00.000Z"
+    "session_id": "ses-012",
+    "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "created_at": "2026-09-29T18:30:00.000Z"
   },
   {
-    "id": "ses-013",
+    "id": "snt-013",
     "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-007",
-    "scheduled_at": "2026-09-30T17:00:00.000Z",
-    "topic": "Öğrenme planı",
-    "status": "completed",
-    "created_at": "2026-09-25T09:00:00.000Z"
+    "session_id": "ses-013",
+    "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "created_at": "2026-09-30T18:30:00.000Z"
   },
   {
-    "id": "ses-014",
+    "id": "snt-014",
     "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-008",
-    "scheduled_at": "2026-10-03T07:00:00.000Z",
-    "topic": "Öğrenme planı",
-    "status": "completed",
-    "created_at": "2026-09-28T09:00:00.000Z"
+    "session_id": "ses-014",
+    "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "created_at": "2026-10-03T08:30:00.000Z"
   },
   {
-    "id": "ses-015",
+    "id": "snt-015",
     "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-016",
-    "scheduled_at": "2026-10-03T08:00:00.000Z",
-    "topic": "Öğrenme planı",
-    "status": "completed",
-    "created_at": "2026-09-28T09:00:00.000Z"
+    "session_id": "ses-015",
+    "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "created_at": "2026-10-03T09:30:00.000Z"
   },
   {
-    "id": "ses-016",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-006",
-    "scheduled_at": "2026-10-05T15:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "cancelled",
-    "created_at": "2026-09-30T09:00:00.000Z"
-  },
-  {
-    "id": "ses-017",
+    "id": "snt-016",
     "academy_id": "acd-02",
-    "mentor_id": "usr-013",
-    "mentee_id": "usr-017",
-    "scheduled_at": "2026-10-05T16:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "completed",
-    "created_at": "2026-10-02T09:00:00.000Z"
+    "session_id": "ses-017",
+    "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "created_at": "2026-10-05T17:30:00.000Z"
   },
   {
-    "id": "ses-018",
+    "id": "snt-017",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-004",
-    "scheduled_at": "2026-10-06T16:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "completed",
-    "created_at": "2026-10-01T09:00:00.000Z"
+    "session_id": "ses-018",
+    "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "created_at": "2026-10-06T17:30:00.000Z"
   },
   {
-    "id": "ses-019",
+    "id": "snt-018",
     "academy_id": "acd-02",
-    "mentor_id": "usr-014",
-    "mentee_id": "usr-018",
-    "scheduled_at": "2026-10-07T15:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "completed",
-    "created_at": "2026-10-06T09:00:00.000Z"
+    "session_id": "ses-019",
+    "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "created_at": "2026-10-07T16:30:00.000Z"
   },
   {
-    "id": "ses-020",
+    "id": "snt-019",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-005",
-    "scheduled_at": "2026-10-08T16:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "completed",
-    "created_at": "2026-10-03T09:00:00.000Z"
+    "session_id": "ses-020",
+    "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "created_at": "2026-10-08T17:30:00.000Z"
   },
   {
-    "id": "ses-021",
+    "id": "snt-020",
     "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-009",
-    "scheduled_at": "2026-10-10T08:00:00.000Z",
-    "topic": "Öğrenme planı",
-    "status": "completed",
-    "created_at": "2026-10-05T09:00:00.000Z"
+    "session_id": "ses-021",
+    "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "created_at": "2026-10-10T09:30:00.000Z"
   },
   {
-    "id": "ses-022",
+    "id": "snt-021",
     "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-015",
-    "scheduled_at": "2026-10-13T17:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "completed",
-    "created_at": "2026-10-08T09:00:00.000Z"
+    "session_id": "ses-022",
+    "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "created_at": "2026-10-13T18:30:00.000Z"
   },
   {
-    "id": "ses-023",
+    "id": "snt-022",
     "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-007",
-    "scheduled_at": "2026-10-14T17:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "completed",
-    "created_at": "2026-10-09T09:00:00.000Z"
+    "session_id": "ses-023",
+    "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "created_at": "2026-10-14T18:30:00.000Z"
   },
   {
-    "id": "ses-024",
+    "id": "snt-023",
     "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-008",
-    "scheduled_at": "2026-10-17T07:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "completed",
-    "created_at": "2026-10-12T09:00:00.000Z"
+    "session_id": "ses-024",
+    "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "created_at": "2026-10-17T08:30:00.000Z"
   },
   {
-    "id": "ses-025",
+    "id": "snt-024",
+    "academy_id": "acd-01",
+    "session_id": "ses-026",
+    "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "created_at": "2026-10-19T16:30:00.000Z"
+  },
+  {
+    "id": "snt-025",
     "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-016",
-    "scheduled_at": "2026-10-17T08:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "cancelled",
-    "created_at": "2026-10-12T09:00:00.000Z"
+    "session_id": "ses-027",
+    "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "created_at": "2026-10-19T17:30:00.000Z"
   },
   {
-    "id": "ses-026",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-006",
-    "scheduled_at": "2026-10-19T15:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "completed",
-    "created_at": "2026-10-14T09:00:00.000Z"
-  },
-  {
-    "id": "ses-027",
+    "id": "snt-026",
     "academy_id": "acd-02",
-    "mentor_id": "usr-013",
-    "mentee_id": "usr-017",
-    "scheduled_at": "2026-10-19T16:00:00.000Z",
-    "topic": "Öğrenme planı",
-    "status": "completed",
-    "created_at": "2026-10-14T09:00:00.000Z"
+    "session_id": "ses-029",
+    "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "created_at": "2026-10-21T16:30:00.000Z"
   },
   {
-    "id": "ses-028",
+    "id": "snt-027",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-004",
-    "scheduled_at": "2026-10-20T16:00:00.000Z",
-    "topic": "İlerleme değerlendirmesi",
-    "status": "cancelled",
-    "created_at": "2026-10-15T09:00:00.000Z"
+    "session_id": "ses-030",
+    "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "created_at": "2026-10-22T17:30:00.000Z"
   },
   {
-    "id": "ses-029",
+    "id": "snt-028",
+    "academy_id": "acd-01",
+    "session_id": "ses-031",
+    "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "created_at": "2026-10-24T09:30:00.000Z"
+  },
+  {
+    "id": "snt-029",
     "academy_id": "acd-02",
-    "mentor_id": "usr-014",
-    "mentee_id": "usr-018",
-    "scheduled_at": "2026-10-21T15:00:00.000Z",
-    "topic": "Öğrenme planı",
-    "status": "completed",
-    "created_at": "2026-10-16T09:00:00.000Z"
+    "session_id": "ses-032",
+    "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "created_at": "2026-10-27T18:30:00.000Z"
   },
   {
-    "id": "ses-030",
+    "id": "snt-030",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-005",
-    "scheduled_at": "2026-10-22T16:00:00.000Z",
-    "topic": "İlerleme değerlendirmesi",
-    "status": "completed",
-    "created_at": "2026-10-17T09:00:00.000Z"
+    "session_id": "ses-033",
+    "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "created_at": "2026-10-28T18:30:00.000Z"
   },
   {
-    "id": "ses-031",
+    "id": "snt-031",
     "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-009",
-    "scheduled_at": "2026-10-24T08:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "completed",
-    "created_at": "2026-10-19T09:00:00.000Z"
+    "session_id": "ses-034",
+    "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "created_at": "2026-10-31T08:30:00.000Z"
   },
   {
-    "id": "ses-032",
+    "id": "snt-032",
     "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-015",
-    "scheduled_at": "2026-10-27T17:00:00.000Z",
-    "topic": "İlerleme değerlendirmesi",
-    "status": "completed",
-    "created_at": "2026-10-22T09:00:00.000Z"
+    "session_id": "ses-035",
+    "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "created_at": "2026-10-31T09:30:00.000Z"
   },
   {
-    "id": "ses-033",
+    "id": "snt-033",
     "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-007",
-    "scheduled_at": "2026-10-28T17:00:00.000Z",
-    "topic": "İlerleme değerlendirmesi",
-    "status": "completed",
-    "created_at": "2026-10-23T09:00:00.000Z"
+    "session_id": "ses-036",
+    "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "created_at": "2026-11-02T16:30:00.000Z"
   },
   {
-    "id": "ses-034",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-008",
-    "scheduled_at": "2026-10-31T07:00:00.000Z",
-    "topic": "İlerleme değerlendirmesi",
-    "status": "completed",
-    "created_at": "2026-10-26T09:00:00.000Z"
-  },
-  {
-    "id": "ses-035",
+    "id": "snt-034",
     "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-016",
-    "scheduled_at": "2026-10-31T08:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "completed",
-    "created_at": "2026-10-26T09:00:00.000Z"
+    "session_id": "ses-037",
+    "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "created_at": "2026-11-02T17:30:00.000Z"
   },
   {
-    "id": "ses-036",
+    "id": "snt-035",
     "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-006",
-    "scheduled_at": "2026-11-02T15:00:00.000Z",
-    "topic": "İlerleme değerlendirmesi",
-    "status": "completed",
-    "created_at": "2026-10-28T09:00:00.000Z"
+    "session_id": "ses-038",
+    "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "created_at": "2026-11-03T17:30:00.000Z"
   },
   {
-    "id": "ses-037",
+    "id": "snt-036",
     "academy_id": "acd-02",
-    "mentor_id": "usr-013",
-    "mentee_id": "usr-017",
-    "scheduled_at": "2026-11-02T16:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "completed",
-    "created_at": "2026-10-28T09:00:00.000Z"
+    "session_id": "ses-039",
+    "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "created_at": "2026-11-04T16:30:00.000Z"
   },
   {
-    "id": "ses-038",
+    "id": "snt-037",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-004",
-    "scheduled_at": "2026-11-03T16:00:00.000Z",
-    "topic": "İlerleme değerlendirmesi",
-    "status": "completed",
-    "created_at": "2026-10-29T09:00:00.000Z"
+    "session_id": "ses-040",
+    "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "created_at": "2026-11-05T17:30:00.000Z"
   },
   {
-    "id": "ses-039",
+    "id": "snt-038",
+    "academy_id": "acd-01",
+    "session_id": "ses-041",
+    "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "created_at": "2026-11-07T09:30:00.000Z"
+  },
+  {
+    "id": "snt-039",
     "academy_id": "acd-02",
-    "mentor_id": "usr-014",
-    "mentee_id": "usr-018",
-    "scheduled_at": "2026-11-04T15:00:00.000Z",
-    "topic": "Proje incelemesi",
-    "status": "completed",
-    "created_at": "2026-10-30T09:00:00.000Z"
+    "session_id": "ses-042",
+    "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "created_at": "2026-11-10T18:30:00.000Z"
   },
   {
-    "id": "ses-040",
+    "id": "snt-040",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-005",
-    "scheduled_at": "2026-11-05T16:00:00.000Z",
-    "topic": "Portfolyo ve CV",
-    "status": "completed",
-    "created_at": "2026-10-31T09:00:00.000Z"
+    "session_id": "ses-043",
+    "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "created_at": "2026-11-11T18:30:00.000Z"
   },
   {
-    "id": "ses-041",
+    "id": "snt-041",
     "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-009",
-    "scheduled_at": "2026-11-07T08:00:00.000Z",
-    "topic": "İlerleme değerlendirmesi",
-    "status": "completed",
-    "created_at": "2026-11-02T09:00:00.000Z"
+    "session_id": "ses-044",
+    "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "created_at": "2026-11-14T08:30:00.000Z"
   },
   {
-    "id": "ses-042",
+    "id": "snt-042",
     "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-015",
-    "scheduled_at": "2026-11-10T17:00:00.000Z",
-    "topic": "Portfolyo ve CV",
-    "status": "completed",
-    "created_at": "2026-11-05T09:00:00.000Z"
+    "session_id": "ses-045",
+    "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "created_at": "2026-11-14T09:30:00.000Z"
   },
   {
-    "id": "ses-043",
+    "id": "snt-043",
     "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-007",
-    "scheduled_at": "2026-11-11T17:00:00.000Z",
-    "topic": "Portfolyo ve CV",
-    "status": "completed",
-    "created_at": "2026-11-06T09:00:00.000Z"
+    "session_id": "ses-046",
+    "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "created_at": "2026-11-16T16:30:00.000Z"
   },
   {
-    "id": "ses-044",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-008",
-    "scheduled_at": "2026-11-14T07:00:00.000Z",
-    "topic": "Portfolyo ve CV",
-    "status": "completed",
-    "created_at": "2026-11-09T09:00:00.000Z"
-  },
-  {
-    "id": "ses-045",
+    "id": "snt-044",
     "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-016",
-    "scheduled_at": "2026-11-14T08:00:00.000Z",
-    "topic": "İlerleme değerlendirmesi",
-    "status": "completed",
-    "created_at": "2026-11-09T09:00:00.000Z"
+    "session_id": "ses-047",
+    "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "created_at": "2026-11-16T17:30:00.000Z"
   },
   {
-    "id": "ses-046",
+    "id": "snt-045",
     "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-006",
-    "scheduled_at": "2026-11-16T15:00:00.000Z",
-    "topic": "Portfolyo ve CV",
-    "status": "completed",
-    "created_at": "2026-11-11T09:00:00.000Z"
+    "session_id": "ses-048",
+    "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "created_at": "2026-11-17T17:30:00.000Z"
   },
   {
-    "id": "ses-047",
+    "id": "snt-046",
     "academy_id": "acd-02",
-    "mentor_id": "usr-013",
-    "mentee_id": "usr-017",
-    "scheduled_at": "2026-11-16T16:00:00.000Z",
-    "topic": "İlerleme değerlendirmesi",
-    "status": "completed",
-    "created_at": "2026-11-11T09:00:00.000Z"
+    "session_id": "ses-049",
+    "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "created_at": "2026-11-18T16:30:00.000Z"
   },
   {
-    "id": "ses-048",
+    "id": "snt-047",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-004",
-    "scheduled_at": "2026-11-17T16:00:00.000Z",
-    "topic": "Portfolyo ve CV",
-    "status": "completed",
-    "created_at": "2026-11-12T09:00:00.000Z"
+    "session_id": "ses-050",
+    "content": "Deneme mülakatı yapıldı, güçlü ve gelişmeye açık yönler konuşuldu.",
+    "created_at": "2026-11-19T17:30:00.000Z"
   },
   {
-    "id": "ses-049",
+    "id": "snt-048",
     "academy_id": "acd-02",
-    "mentor_id": "usr-014",
-    "mentee_id": "usr-018",
-    "scheduled_at": "2026-11-18T15:00:00.000Z",
-    "topic": "İlerleme değerlendirmesi",
-    "status": "completed",
-    "created_at": "2026-11-13T09:00:00.000Z"
+    "session_id": "ses-052",
+    "content": "Deneme mülakatı yapıldı, güçlü ve gelişmeye açık yönler konuşuldu.",
+    "created_at": "2026-11-24T18:30:00.000Z"
   },
   {
-    "id": "ses-050",
+    "id": "snt-049",
     "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-005",
-    "scheduled_at": "2026-11-19T16:00:00.000Z",
-    "topic": "Mülakat hazırlığı",
-    "status": "completed",
-    "created_at": "2026-11-14T09:00:00.000Z"
+    "session_id": "ses-053",
+    "content": "Deneme mülakatı yapıldı, güçlü ve gelişmeye açık yönler konuşuldu.",
+    "created_at": "2026-11-25T18:30:00.000Z"
   },
   {
-    "id": "ses-051",
+    "id": "snt-050",
     "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-009",
-    "scheduled_at": "2026-11-21T08:00:00.000Z",
-    "topic": "Portfolyo ve CV",
-    "status": "cancelled",
-    "created_at": "2026-11-16T09:00:00.000Z"
+    "session_id": "ses-054",
+    "content": "Deneme mülakatı yapıldı, güçlü ve gelişmeye açık yönler konuşuldu.",
+    "created_at": "2026-11-28T08:30:00.000Z"
   },
   {
-    "id": "ses-052",
+    "id": "snt-051",
     "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-015",
-    "scheduled_at": "2026-11-24T17:00:00.000Z",
-    "topic": "Mülakat hazırlığı",
-    "status": "completed",
-    "created_at": "2026-11-19T09:00:00.000Z"
-  },
-  {
-    "id": "ses-053",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-007",
-    "scheduled_at": "2026-11-25T17:00:00.000Z",
-    "topic": "Mülakat hazırlığı",
-    "status": "completed",
-    "created_at": "2026-11-20T09:00:00.000Z"
-  },
-  {
-    "id": "ses-054",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-008",
-    "scheduled_at": "2026-11-28T07:00:00.000Z",
-    "topic": "Mülakat hazırlığı",
-    "status": "completed",
-    "created_at": "2026-11-23T09:00:00.000Z"
-  },
-  {
-    "id": "ses-055",
-    "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-016",
-    "scheduled_at": "2026-11-28T08:00:00.000Z",
-    "topic": "Portfolyo ve CV",
-    "status": "completed",
-    "created_at": "2026-11-23T09:00:00.000Z"
-  },
-  {
-    "id": "ses-056",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-006",
-    "scheduled_at": "2026-11-30T15:00:00.000Z",
-    "topic": "Mülakat hazırlığı",
-    "status": "scheduled",
-    "created_at": "2026-11-25T09:00:00.000Z"
-  },
-  {
-    "id": "ses-057",
-    "academy_id": "acd-02",
-    "mentor_id": "usr-013",
-    "mentee_id": "usr-017",
-    "scheduled_at": "2026-11-30T16:00:00.000Z",
-    "topic": "Portfolyo ve CV",
-    "status": "scheduled",
-    "created_at": "2026-11-25T09:00:00.000Z"
-  },
-  {
-    "id": "ses-058",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-004",
-    "scheduled_at": "2026-12-01T16:00:00.000Z",
-    "topic": "Mülakat hazırlığı",
-    "status": "scheduled",
-    "created_at": "2026-11-26T09:00:00.000Z"
-  },
-  {
-    "id": "ses-059",
-    "academy_id": "acd-02",
-    "mentor_id": "usr-014",
-    "mentee_id": "usr-018",
-    "scheduled_at": "2026-12-02T15:00:00.000Z",
-    "topic": "Portfolyo ve CV",
-    "status": "scheduled",
-    "created_at": "2026-11-27T09:00:00.000Z"
-  },
-  {
-    "id": "ses-060",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-001",
-    "mentee_id": "usr-005",
-    "scheduled_at": "2026-12-03T16:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "scheduled",
-    "created_at": "2026-11-28T09:00:00.000Z"
-  },
-  {
-    "id": "ses-061",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-009",
-    "scheduled_at": "2026-12-05T08:00:00.000Z",
-    "topic": "Portfolyo ve CV",
-    "status": "scheduled",
-    "created_at": "2026-11-28T09:00:00.000Z"
-  },
-  {
-    "id": "ses-062",
-    "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-015",
-    "scheduled_at": "2026-12-08T17:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "scheduled",
-    "created_at": "2026-11-28T09:00:00.000Z"
-  },
-  {
-    "id": "ses-063",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-002",
-    "mentee_id": "usr-007",
-    "scheduled_at": "2026-12-09T17:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "scheduled",
-    "created_at": "2026-11-28T09:00:00.000Z"
-  },
-  {
-    "id": "ses-064",
-    "academy_id": "acd-01",
-    "mentor_id": "usr-003",
-    "mentee_id": "usr-008",
-    "scheduled_at": "2026-12-12T07:00:00.000Z",
-    "topic": "Tanışma ve hedef belirleme",
-    "status": "scheduled",
-    "created_at": "2026-11-28T09:00:00.000Z"
-  },
-  {
-    "id": "ses-065",
-    "academy_id": "acd-02",
-    "mentor_id": "usr-012",
-    "mentee_id": "usr-016",
-    "scheduled_at": "2026-12-12T08:00:00.000Z",
-    "topic": "Mülakat hazırlığı",
-    "status": "scheduled",
-    "created_at": "2026-11-28T09:00:00.000Z"
+    "session_id": "ses-055",
+    "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "created_at": "2026-11-28T09:30:00.000Z"
   }
 ]
