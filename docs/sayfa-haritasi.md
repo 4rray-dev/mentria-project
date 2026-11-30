@@ -2,7 +2,7 @@
 
 > **Görev:** FE-03 · Sayfa haritası ve low-fi wireframe (#3)
 > **Sorumlu:** Tunahan Balcı
-> **Durum:** Taslak – ekip toplantısında onaylanacak
+> **Durum:** Onaylandı – 30.11.2026 (Yasin, Emre, Tunahan)
 
 Bu doküman; tüm rollerin göreceği ekranları, rota (URL) yapısını, rol bazlı menüleri, ana kullanıcı akışlarını ve her ana ekranın kaba (low-fi) wireframe'ini içerir. FE-07 (layout & routing) ve sonraki tüm sayfa görevleri bu dokümanı referans alır.
 
@@ -10,17 +10,26 @@ Bu doküman; tüm rollerin göreceği ekranları, rota (URL) yapısını, rol ba
 
 ## 1. Roller
 
-| Rol                   | Kod (`role`) | Kısaca                                                                   |
-| --------------------- | ------------ | ------------------------------------------------------------------------ |
-| Süper Admin           | `superadmin` | Platformdaki tüm akademileri yönetir                                     |
-| Akademi Yöneticisi    | `admin`      | Kendi akademisinin kullanıcılarını, eşleşmelerini ve raporlarını yönetir |
-| Mentor                | `mentor`     | Talepleri kabul eder, müsaitlik açar, görüşme yapar, hedef belirler      |
-| Mentee                | `mentee`     | Mentor bulur, talep gönderir, randevu alır, hedeflerini takip eder       |
-| Ziyaretçi (giriş yok) | –            | Tanıtım sayfası, giriş ve kayıt ekranları                                |
+| Rol                   | Kod (`role`)    | Kısaca                                                                   |
+| --------------------- | --------------- | ------------------------------------------------------------------------ |
+| Süper Admin           | `super_admin`   | Platformdaki tüm akademileri yönetir                                     |
+| Akademi Yöneticisi    | `academy_admin` | Kendi akademisinin kullanıcılarını, eşleşmelerini ve raporlarını yönetir |
+| Mentor                | `mentor`        | Talepleri kabul eder, müsaitlik açar, görüşme yapar, hedef belirler      |
+| Mentee                | `mentee`        | Mentor bulur, talep gönderir, randevu alır, hedeflerini takip eder       |
+| Ziyaretçi (giriş yok) | –               | Tanıtım sayfası, giriş ve kayıt ekranları                                |
 
 ## 2. Rota kuralları
 
-- Role özel sayfalar rol önekiyle başlar: `/mentee/...`, `/mentor/...`, `/admin/...`, `/superadmin/...`
+- Rol kodları [veri modelindeki](veri-modeli.md) `profiles.role` değerleriyle aynıdır: `super_admin`, `academy_admin`, `mentor`, `mentee`. Kodda yetki kontrolü her zaman bu değerlerle yapılır.
+- Role özel sayfalar rol önekiyle başlar. URL önekleri kısa tutuldu, rol kodu ile karıştırılmamalı:
+
+| Rol kodu (`profiles.role`) | URL öneki         |
+| -------------------------- | ----------------- |
+| `super_admin`              | `/superadmin/...` |
+| `academy_admin`            | `/admin/...`      |
+| `mentor`                   | `/mentor/...`     |
+| `mentee`                   | `/mentee/...`     |
+
 - Birden fazla rolün kullandığı sayfalar öneksizdir: `/sessions`, `/goals`, `/notifications`, `/profile`, `/settings`
 - Rota yolları İngilizce, ekrandaki tüm metinler Türkçe.
 - Giriş sonrası her rol kendi ana sayfasına düşer:
@@ -130,6 +139,7 @@ Wireframe: [04 – Uygulama iskeleti](wireframes/04-uygulama-iskeleti.svg)
 Notlar:
 
 - **Randevu Al** menüde yer almaz. Mentee ana sayfasındaki "Mentorum" kartından ve Görüşmelerim sayfasından açılır. Eşleşmesi olmayan mentee bu sayfaya giremez, "Mentor bul" yönlendirmesi görür.
+- Mentor menüsünde ayrı bir **Mentee'lerim** sayfası yoktur; mentee listesi mentor ana sayfasındaki kartta durur (Karar 2).
 - **Bildirimler** menüde yer almaz, üst bardaki zilden açılır.
 - Onboarding sayfası sidebar'sız, tam ekran açılır.
 
@@ -244,17 +254,20 @@ Tüm görseller `docs/wireframes/` klasöründe SVG olarak duruyor. Kaba taslak 
 | 23  | Bildirimler                  | ![23](wireframes/23-bildirimler.svg)           |
 | 24  | Ayarlar + 403 / 404          | ![24](wireframes/24-ayarlar-ve-hatalar.svg)    |
 
-## 8. Toplantıda karar verilecekler
+## 8. Ekip kararları (30.11.2026)
 
-1. **Rota dili:** Yollar İngilizce (`/mentee/mentors`) mi kalsın, Türkçe (`/mentee/mentorlar`) mi olsun?
-2. **Mentor için ayrı "Mentee'lerim" sayfası** gerekli mi? Şu an mentee listesi yalnızca mentor ana sayfasında; detay için `/profile/:id` ve `/goals` kullanılıyor.
-3. **Süper Admin raporları:** Raporlar sayfasına akademi seçici mi eklensin (önerilen: `?academy=:id`), yoksa platform geneli tek rapor mu olsun?
-4. **Randevu Al** menüde ayrı bir madde olsun mu? (Önerilen: hayır, karttan ve Görüşmelerim'den açılsın.)
-5. **Branch adı:** Teknik Kararlar dokümanında `develop` yazıyor, repoda `dev` kullanılıyor. Hangisi geçerli?
+| #   | Soru                                    | Karar                                                                                 | Gerekçe                                                                                                                                                                                                                             |
+| --- | --------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Rota dili                               | **İngilizce** (`/mentee/mentors`). Ekrandaki tüm metinler Türkçe.                     | Dosya, bileşen ve veri modeli adları İngilizce; rotalar da aynı dilde olunca kod tutarlı kalır. Türkçe karakter (ö, ü, ş) URL'de sorun çıkarmaz.                                                                                    |
+| 2   | Mentor için ayrı "Mentee'lerim" sayfası | **Hayır** (v1'de yok).                                                                | Görev listesinde karşılığı yok, kapsamı büyütür. Mentor ana sayfasındaki "Mentee'lerim" kartı yeterli: karttaki kişiye tıklayınca `/profile/:id`, ilerlemesine tıklayınca `/goals?mentee=:id` açılır. İhtiyaç olursa v2'de eklenir. |
+| 3   | Süper Admin raporları                   | **Akademi seçici** (`/admin/reports?academy=:id`). Varsayılan: listedeki ilk akademi. | FE-22 hesaplamaları akademi bazlı; aynı sayfa ve fonksiyonlar tekrar kullanılır. Platform geneli özet sayılar zaten `/superadmin` sayfasında var. Akademi seçici yalnızca `super_admin` rolünde görünür.                            |
+| 4   | "Randevu Al" menüde ayrı madde          | **Hayır.**                                                                            | Yalnızca eşleşmesi olan mentee kullanabilir. Mentee ana sayfasındaki "Mentorum" kartından ve Görüşmelerim sayfasından açılır; menü sade kalır.                                                                                      |
+| 5   | Branch adı                              | **`dev`**                                                                             | Repoda kullanılan branch. Teknik Kararlar sayfasındaki `develop` yazım hatası (Yasin).                                                                                                                                              |
 
 ## 9. Onay
 
-- [ ] Tüm ekranlar listelendi ve rollere eşlendi
-- [ ] Ana ekranların wireframe'leri hazır
-- [ ] Bölüm 8'deki sorular karara bağlandı
-- [ ] Ekip tarafından onaylandı — Yasin ☐ · Emre ☐ · Tunahan ☐
+- [x] Tüm ekranlar listelendi ve rollere eşlendi
+- [x] Ana ekranların wireframe'leri hazır
+- [x] Bölüm 8'deki sorular karara bağlandı
+- [x] Rol kodları veri modeliyle (`docs/veri-modeli.md`) uyumlu hale getirildi
+- [x] Ekip tarafından onaylandı — Yasin ☑ · Emre ☑ · Tunahan ☑ (30.11.2026)
