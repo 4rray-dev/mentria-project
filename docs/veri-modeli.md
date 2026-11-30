@@ -1,0 +1,166 @@
+# Veri Modeli
+
+Veri modeli, Supabase'e (PostgreSQL) geçişte tablolar birebir oluşturulabilecek şekilde tasarlandı. Her tablonun mock verisi `src/mocks/<tablo_adı>.json` dosyasındadır.
+
+## Genel kurallar
+
+- Her tabloda `id`, `academy_id` ve `created_at` alanları bulunur ve tüm kayıtlarda `academy_id` doludur.
+- Tablo ve alan adları `snake_case` yazılır.
+- `id` Supabase'de `uuid` olur. Mock veride okunabilirlik için önekli metin kullanılır (`usr-001`).
+- Zaman damgaları ISO 8601 formatında ve UTC'dir (`2026-11-20T16:00:00.000Z`).
+
+## İlişki şeması
+
+```mermaid
+erDiagram
+    academies ||--o{ profiles : ""
+    profiles ||--o| mentor_details : ""
+    profiles ||--o{ availability_slots : ""
+    profiles ||--o{ mentorship_requests : ""
+    profiles ||--o{ sessions : ""
+    sessions ||--o| session_notes : ""
+    profiles ||--o{ goals : ""
+    goals ||--o{ milestones : ""
+    profiles ||--o{ notifications : ""
+    academies ||--o{ invitations : ""
+```
+
+## Tablolar
+
+### academies
+
+| Alan         | Tip         | Açıklama                     |
+| ------------ | ----------- | ---------------------------- |
+| `id`         | uuid        |                              |
+| `academy_id` | uuid        | Akademinin kendi `id` değeri |
+| `name`       | text        | Akademi adı                  |
+| `created_at` | timestamptz |                              |
+
+### profiles
+
+| Alan         | Tip         | Açıklama                                              |
+| ------------ | ----------- | ----------------------------------------------------- |
+| `id`         | uuid        |                                                       |
+| `academy_id` | uuid        | → `academies.id`                                      |
+| `role`       | text        | `super_admin` / `academy_admin` / `mentor` / `mentee` |
+| `first_name` | text        |                                                       |
+| `last_name`  | text        |                                                       |
+| `email`      | text        |                                                       |
+| `created_at` | timestamptz |                                                       |
+
+### mentor_details
+
+| Alan               | Tip         | Açıklama                      |
+| ------------------ | ----------- | ----------------------------- |
+| `id`               | uuid        |                               |
+| `academy_id`       | uuid        | → `academies.id`              |
+| `profile_id`       | uuid        | → `profiles.id` (rolü mentor) |
+| `expertise`        | text[]      | Uzmanlık alanları             |
+| `bio`              | text        |                               |
+| `experience_years` | int         | Deneyim (yıl)                 |
+| `created_at`       | timestamptz |                               |
+
+### availability_slots
+
+| Alan          | Tip         | Açıklama                      |
+| ------------- | ----------- | ----------------------------- |
+| `id`          | uuid        |                               |
+| `academy_id`  | uuid        | → `academies.id`              |
+| `mentor_id`   | uuid        | → `profiles.id`               |
+| `day_of_week` | int         | `1` = Pazartesi … `7` = Pazar |
+| `start_time`  | time        | `19:00` (İstanbul saati)      |
+| `end_time`    | time        | `21:00` (İstanbul saati)      |
+| `created_at`  | timestamptz |                               |
+
+### mentorship_requests
+
+| Alan         | Tip         | Açıklama                            |
+| ------------ | ----------- | ----------------------------------- |
+| `id`         | uuid        |                                     |
+| `academy_id` | uuid        | → `academies.id`                    |
+| `mentee_id`  | uuid        | → `profiles.id`                     |
+| `mentor_id`  | uuid        | → `profiles.id`                     |
+| `message`    | text        |                                     |
+| `status`     | text        | `pending` / `accepted` / `rejected` |
+| `created_at` | timestamptz |                                     |
+
+### sessions
+
+| Alan           | Tip         | Açıklama                                |
+| -------------- | ----------- | --------------------------------------- |
+| `id`           | uuid        |                                         |
+| `academy_id`   | uuid        | → `academies.id`                        |
+| `mentor_id`    | uuid        | → `profiles.id`                         |
+| `mentee_id`    | uuid        | → `profiles.id`                         |
+| `scheduled_at` | timestamptz | Görüşme zamanı                          |
+| `topic`        | text        | Konu                                    |
+| `status`       | text        | `scheduled` / `completed` / `cancelled` |
+| `created_at`   | timestamptz |                                         |
+
+### session_notes
+
+| Alan         | Tip         | Açıklama         |
+| ------------ | ----------- | ---------------- |
+| `id`         | uuid        |                  |
+| `academy_id` | uuid        | → `academies.id` |
+| `session_id` | uuid        | → `sessions.id`  |
+| `content`    | text        | Görüşme notu     |
+| `created_at` | timestamptz |                  |
+
+### goals
+
+| Alan         | Tip         | Açıklama         |
+| ------------ | ----------- | ---------------- |
+| `id`         | uuid        |                  |
+| `academy_id` | uuid        | → `academies.id` |
+| `mentor_id`  | uuid        | → `profiles.id`  |
+| `mentee_id`  | uuid        | → `profiles.id`  |
+| `title`      | text        |                  |
+| `created_at` | timestamptz |                  |
+
+### milestones
+
+| Alan         | Tip         | Açıklama         |
+| ------------ | ----------- | ---------------- |
+| `id`         | uuid        |                  |
+| `academy_id` | uuid        | → `academies.id` |
+| `goal_id`    | uuid        | → `goals.id`     |
+| `title`      | text        |                  |
+| `created_at` | timestamptz |                  |
+
+### notifications
+
+| Alan         | Tip         | Açıklama                |
+| ------------ | ----------- | ----------------------- |
+| `id`         | uuid        |                         |
+| `academy_id` | uuid        | → `academies.id`        |
+| `user_id`    | uuid        | → `profiles.id` (alıcı) |
+| `message`    | text        |                         |
+| `created_at` | timestamptz |                         |
+
+### invitations
+
+| Alan         | Tip         | Açıklama             |
+| ------------ | ----------- | -------------------- |
+| `id`         | uuid        |                      |
+| `academy_id` | uuid        | → `academies.id`     |
+| `email`      | text        | Davet edilen e-posta |
+| `role`       | text        | Davet edilen rol     |
+| `code`       | text        | Davet kodu           |
+| `created_at` | timestamptz |                      |
+
+## Mock veri
+
+| Dosya                      | Kayıt                    |
+| -------------------------- | ------------------------ |
+| `academies.json`           | 2                        |
+| `profiles.json`            | 21 (6 mentor, 15 mentee) |
+| `mentor_details.json`      | 6                        |
+| `availability_slots.json`  | 10                       |
+| `mentorship_requests.json` | 14                       |
+| `sessions.json`            | 65                       |
+| `session_notes.json`       | 51                       |
+| `goals.json`               | 10                       |
+| `milestones.json`          | 24                       |
+| `notifications.json`       | 14                       |
+| `invitations.json`         | 5                        |

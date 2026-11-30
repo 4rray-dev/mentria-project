@@ -1,0 +1,56 @@
+[
+  {
+    "id": "mtd-001",
+    "academy_id": "acd-01",
+    "profile_id": "usr-001",
+    "expertise": ["Frontend", "Mülakat Hazırlığı"],
+    "bio": "8 yıldır web arayüzleri geliştiriyorum. Junior geliştiricilerin ilk işlerine hazırlanmasına yardım ediyorum.",
+    "experience_years": 8,
+    "created_at": "2026-08-12T07:00:00.000Z"
+  },
+  {
+    "id": "mtd-002",
+    "academy_id": "acd-01",
+    "profile_id": "usr-002",
+    "expertise": ["Backend", "DevOps"],
+    "bio": "Ölçeklenebilir backend sistemleri ve bulut altyapısı üzerine çalışıyorum.",
+    "experience_years": 10,
+    "created_at": "2026-08-12T07:00:00.000Z"
+  },
+  {
+    "id": "mtd-003",
+    "academy_id": "acd-01",
+    "profile_id": "usr-003",
+    "expertise": ["UI/UX", "Frontend"],
+    "bio": "Kullanıcı odaklı ürün tasarımı ve tasarım sistemleri konusunda deneyimliyim.",
+    "experience_years": 6,
+    "created_at": "2026-08-14T07:00:00.000Z"
+  },
+  {
+    "id": "mtd-004",
+    "academy_id": "acd-02",
+    "profile_id": "usr-012",
+    "expertise": ["Veri Bilimi", "Makine Öğrenmesi"],
+    "bio": "Makine öğrenmesi modellerini üretime taşıyan bir veri bilimciyim.",
+    "experience_years": 9,
+    "created_at": "2026-08-18T07:00:00.000Z"
+  },
+  {
+    "id": "mtd-005",
+    "academy_id": "acd-02",
+    "profile_id": "usr-013",
+    "expertise": ["Veri Analizi", "SQL"],
+    "bio": "Finans sektöründe veri analizi yapıyorum. SQL ve raporlama konularında yardımcı olabilirim.",
+    "experience_years": 7,
+    "created_at": "2026-08-19T07:00:00.000Z"
+  },
+  {
+    "id": "mtd-006",
+    "academy_id": "acd-02",
+    "profile_id": "usr-014",
+    "expertise": ["Veri Mühendisliği", "Python"],
+    "bio": "Veri hatları ve ETL süreçleri kuruyorum.",
+    "experience_years": 5,
+    "created_at": "2026-08-21T07:00:00.000Z"
+  }
+]
