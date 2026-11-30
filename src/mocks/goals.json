@@ -1,0 +1,82 @@
+[
+  {
+    "id": "gol-001",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-004",
+    "title": "Frontend portfolyosu oluşturmak",
+    "created_at": "2026-09-08T18:30:00.000Z"
+  },
+  {
+    "id": "gol-002",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-005",
+    "title": "React’te durum yönetimini öğrenmek",
+    "created_at": "2026-09-10T18:30:00.000Z"
+  },
+  {
+    "id": "gol-003",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-006",
+    "title": "Node.js ile REST API geliştirmek",
+    "created_at": "2026-09-07T18:30:00.000Z"
+  },
+  {
+    "id": "gol-004",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-007",
+    "title": "Docker ve dağıtım temellerini öğrenmek",
+    "created_at": "2026-09-16T18:30:00.000Z"
+  },
+  {
+    "id": "gol-005",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-008",
+    "title": "UX portfolyosu hazırlamak",
+    "created_at": "2026-09-19T18:30:00.000Z"
+  },
+  {
+    "id": "gol-006",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-009",
+    "title": "Figma’da tasarım sistemi kurmak",
+    "created_at": "2026-09-26T18:30:00.000Z"
+  },
+  {
+    "id": "gol-007",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-015",
+    "title": "Makine öğrenmesi projesini tamamlamak",
+    "created_at": "2026-09-15T18:30:00.000Z"
+  },
+  {
+    "id": "gol-008",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-016",
+    "title": "Python ile veri analizi temellerini öğrenmek",
+    "created_at": "2026-09-19T18:30:00.000Z"
+  },
+  {
+    "id": "gol-009",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-013",
+    "mentee_id": "usr-017",
+    "title": "SQL’de ileri seviyeye geçmek",
+    "created_at": "2026-10-05T18:30:00.000Z"
+  },
+  {
+    "id": "gol-010",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-014",
+    "mentee_id": "usr-018",
+    "title": "Basit bir ETL hattı kurmak",
+    "created_at": "2026-10-07T18:30:00.000Z"
+  }
+]

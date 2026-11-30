@@ -1,0 +1,42 @@
+[
+  {
+    "id": "inv-001",
+    "academy_id": "acd-01",
+    "email": "yusuf.aksoy@kuzeyakademi.test",
+    "role": "mentee",
+    "code": "KUZEY-Y3T9",
+    "created_at": "2026-10-18T08:00:00.000Z"
+  },
+  {
+    "id": "inv-002",
+    "academy_id": "acd-01",
+    "email": "onur.tas@kuzeyakademi.test",
+    "role": "mentor",
+    "code": "KUZEY-H5W3",
+    "created_at": "2026-11-24T08:00:00.000Z"
+  },
+  {
+    "id": "inv-003",
+    "academy_id": "acd-02",
+    "email": "sude.yavuz@egeveri.test",
+    "role": "mentee",
+    "code": "EGE-S6P1",
+    "created_at": "2026-11-13T08:00:00.000Z"
+  },
+  {
+    "id": "inv-004",
+    "academy_id": "acd-02",
+    "email": "mert.simsek@egeveri.test",
+    "role": "mentee",
+    "code": "EGE-M8K2",
+    "created_at": "2026-11-18T08:00:00.000Z"
+  },
+  {
+    "id": "inv-005",
+    "academy_id": "acd-02",
+    "email": "cem.ozer@egeveri.test",
+    "role": "mentee",
+    "code": "EGE-L7F2",
+    "created_at": "2026-11-28T08:00:00.000Z"
+  }
+]

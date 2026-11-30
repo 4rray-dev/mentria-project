@@ -1,0 +1,652 @@
+[
+  {
+    "id": "ses-001",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-006",
+    "scheduled_at": "2026-09-07T15:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "completed",
+    "created_at": "2026-09-02T09:00:00.000Z"
+  },
+  {
+    "id": "ses-002",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-004",
+    "scheduled_at": "2026-09-08T16:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "completed",
+    "created_at": "2026-09-03T09:00:00.000Z"
+  },
+  {
+    "id": "ses-003",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-005",
+    "scheduled_at": "2026-09-10T16:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "completed",
+    "created_at": "2026-09-05T09:00:00.000Z"
+  },
+  {
+    "id": "ses-004",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-015",
+    "scheduled_at": "2026-09-15T17:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "completed",
+    "created_at": "2026-09-10T09:00:00.000Z"
+  },
+  {
+    "id": "ses-005",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-007",
+    "scheduled_at": "2026-09-16T17:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "completed",
+    "created_at": "2026-09-11T09:00:00.000Z"
+  },
+  {
+    "id": "ses-006",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-008",
+    "scheduled_at": "2026-09-19T07:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "completed",
+    "created_at": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "ses-007",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-016",
+    "scheduled_at": "2026-09-19T08:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "completed",
+    "created_at": "2026-09-14T09:00:00.000Z"
+  },
+  {
+    "id": "ses-008",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-006",
+    "scheduled_at": "2026-09-21T15:00:00.000Z",
+    "topic": "Öğrenme planı",
+    "status": "completed",
+    "created_at": "2026-09-16T09:00:00.000Z"
+  },
+  {
+    "id": "ses-009",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-004",
+    "scheduled_at": "2026-09-22T16:00:00.000Z",
+    "topic": "Öğrenme planı",
+    "status": "completed",
+    "created_at": "2026-09-17T09:00:00.000Z"
+  },
+  {
+    "id": "ses-010",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-005",
+    "scheduled_at": "2026-09-24T16:00:00.000Z",
+    "topic": "Öğrenme planı",
+    "status": "completed",
+    "created_at": "2026-09-19T09:00:00.000Z"
+  },
+  {
+    "id": "ses-011",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-009",
+    "scheduled_at": "2026-09-26T08:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "completed",
+    "created_at": "2026-09-21T09:00:00.000Z"
+  },
+  {
+    "id": "ses-012",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-015",
+    "scheduled_at": "2026-09-29T17:00:00.000Z",
+    "topic": "Öğrenme planı",
+    "status": "completed",
+    "created_at": "2026-09-24T09:00:00.000Z"
+  },
+  {
+    "id": "ses-013",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-007",
+    "scheduled_at": "2026-09-30T17:00:00.000Z",
+    "topic": "Öğrenme planı",
+    "status": "completed",
+    "created_at": "2026-09-25T09:00:00.000Z"
+  },
+  {
+    "id": "ses-014",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-008",
+    "scheduled_at": "2026-10-03T07:00:00.000Z",
+    "topic": "Öğrenme planı",
+    "status": "completed",
+    "created_at": "2026-09-28T09:00:00.000Z"
+  },
+  {
+    "id": "ses-015",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-016",
+    "scheduled_at": "2026-10-03T08:00:00.000Z",
+    "topic": "Öğrenme planı",
+    "status": "completed",
+    "created_at": "2026-09-28T09:00:00.000Z"
+  },
+  {
+    "id": "ses-016",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-006",
+    "scheduled_at": "2026-10-05T15:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "cancelled",
+    "created_at": "2026-09-30T09:00:00.000Z"
+  },
+  {
+    "id": "ses-017",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-013",
+    "mentee_id": "usr-017",
+    "scheduled_at": "2026-10-05T16:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "completed",
+    "created_at": "2026-09-30T09:00:00.000Z"
+  },
+  {
+    "id": "ses-018",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-004",
+    "scheduled_at": "2026-10-06T16:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "completed",
+    "created_at": "2026-10-01T09:00:00.000Z"
+  },
+  {
+    "id": "ses-019",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-014",
+    "mentee_id": "usr-018",
+    "scheduled_at": "2026-10-07T15:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "completed",
+    "created_at": "2026-10-02T09:00:00.000Z"
+  },
+  {
+    "id": "ses-020",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-005",
+    "scheduled_at": "2026-10-08T16:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "completed",
+    "created_at": "2026-10-03T09:00:00.000Z"
+  },
+  {
+    "id": "ses-021",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-009",
+    "scheduled_at": "2026-10-10T08:00:00.000Z",
+    "topic": "Öğrenme planı",
+    "status": "completed",
+    "created_at": "2026-10-05T09:00:00.000Z"
+  },
+  {
+    "id": "ses-022",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-015",
+    "scheduled_at": "2026-10-13T17:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "completed",
+    "created_at": "2026-10-08T09:00:00.000Z"
+  },
+  {
+    "id": "ses-023",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-007",
+    "scheduled_at": "2026-10-14T17:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "completed",
+    "created_at": "2026-10-09T09:00:00.000Z"
+  },
+  {
+    "id": "ses-024",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-008",
+    "scheduled_at": "2026-10-17T07:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "completed",
+    "created_at": "2026-10-12T09:00:00.000Z"
+  },
+  {
+    "id": "ses-025",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-016",
+    "scheduled_at": "2026-10-17T08:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "cancelled",
+    "created_at": "2026-10-12T09:00:00.000Z"
+  },
+  {
+    "id": "ses-026",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-006",
+    "scheduled_at": "2026-10-19T15:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "completed",
+    "created_at": "2026-10-14T09:00:00.000Z"
+  },
+  {
+    "id": "ses-027",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-013",
+    "mentee_id": "usr-017",
+    "scheduled_at": "2026-10-19T16:00:00.000Z",
+    "topic": "Öğrenme planı",
+    "status": "completed",
+    "created_at": "2026-10-14T09:00:00.000Z"
+  },
+  {
+    "id": "ses-028",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-004",
+    "scheduled_at": "2026-10-20T16:00:00.000Z",
+    "topic": "İlerleme değerlendirmesi",
+    "status": "cancelled",
+    "created_at": "2026-10-15T09:00:00.000Z"
+  },
+  {
+    "id": "ses-029",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-014",
+    "mentee_id": "usr-018",
+    "scheduled_at": "2026-10-21T15:00:00.000Z",
+    "topic": "Öğrenme planı",
+    "status": "completed",
+    "created_at": "2026-10-16T09:00:00.000Z"
+  },
+  {
+    "id": "ses-030",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-005",
+    "scheduled_at": "2026-10-22T16:00:00.000Z",
+    "topic": "İlerleme değerlendirmesi",
+    "status": "completed",
+    "created_at": "2026-10-17T09:00:00.000Z"
+  },
+  {
+    "id": "ses-031",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-009",
+    "scheduled_at": "2026-10-24T08:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "completed",
+    "created_at": "2026-10-19T09:00:00.000Z"
+  },
+  {
+    "id": "ses-032",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-015",
+    "scheduled_at": "2026-10-27T17:00:00.000Z",
+    "topic": "İlerleme değerlendirmesi",
+    "status": "completed",
+    "created_at": "2026-10-22T09:00:00.000Z"
+  },
+  {
+    "id": "ses-033",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-007",
+    "scheduled_at": "2026-10-28T17:00:00.000Z",
+    "topic": "İlerleme değerlendirmesi",
+    "status": "completed",
+    "created_at": "2026-10-23T09:00:00.000Z"
+  },
+  {
+    "id": "ses-034",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-008",
+    "scheduled_at": "2026-10-31T07:00:00.000Z",
+    "topic": "İlerleme değerlendirmesi",
+    "status": "completed",
+    "created_at": "2026-10-26T09:00:00.000Z"
+  },
+  {
+    "id": "ses-035",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-016",
+    "scheduled_at": "2026-10-31T08:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "completed",
+    "created_at": "2026-10-26T09:00:00.000Z"
+  },
+  {
+    "id": "ses-036",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-006",
+    "scheduled_at": "2026-11-02T15:00:00.000Z",
+    "topic": "İlerleme değerlendirmesi",
+    "status": "completed",
+    "created_at": "2026-10-28T09:00:00.000Z"
+  },
+  {
+    "id": "ses-037",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-013",
+    "mentee_id": "usr-017",
+    "scheduled_at": "2026-11-02T16:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "completed",
+    "created_at": "2026-10-28T09:00:00.000Z"
+  },
+  {
+    "id": "ses-038",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-004",
+    "scheduled_at": "2026-11-03T16:00:00.000Z",
+    "topic": "İlerleme değerlendirmesi",
+    "status": "completed",
+    "created_at": "2026-10-29T09:00:00.000Z"
+  },
+  {
+    "id": "ses-039",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-014",
+    "mentee_id": "usr-018",
+    "scheduled_at": "2026-11-04T15:00:00.000Z",
+    "topic": "Proje incelemesi",
+    "status": "completed",
+    "created_at": "2026-10-30T09:00:00.000Z"
+  },
+  {
+    "id": "ses-040",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-005",
+    "scheduled_at": "2026-11-05T16:00:00.000Z",
+    "topic": "Portfolyo ve CV",
+    "status": "completed",
+    "created_at": "2026-10-31T09:00:00.000Z"
+  },
+  {
+    "id": "ses-041",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-009",
+    "scheduled_at": "2026-11-07T08:00:00.000Z",
+    "topic": "İlerleme değerlendirmesi",
+    "status": "completed",
+    "created_at": "2026-11-02T09:00:00.000Z"
+  },
+  {
+    "id": "ses-042",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-015",
+    "scheduled_at": "2026-11-10T17:00:00.000Z",
+    "topic": "Portfolyo ve CV",
+    "status": "completed",
+    "created_at": "2026-11-05T09:00:00.000Z"
+  },
+  {
+    "id": "ses-043",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-007",
+    "scheduled_at": "2026-11-11T17:00:00.000Z",
+    "topic": "Portfolyo ve CV",
+    "status": "completed",
+    "created_at": "2026-11-06T09:00:00.000Z"
+  },
+  {
+    "id": "ses-044",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-008",
+    "scheduled_at": "2026-11-14T07:00:00.000Z",
+    "topic": "Portfolyo ve CV",
+    "status": "completed",
+    "created_at": "2026-11-09T09:00:00.000Z"
+  },
+  {
+    "id": "ses-045",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-016",
+    "scheduled_at": "2026-11-14T08:00:00.000Z",
+    "topic": "İlerleme değerlendirmesi",
+    "status": "completed",
+    "created_at": "2026-11-09T09:00:00.000Z"
+  },
+  {
+    "id": "ses-046",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-006",
+    "scheduled_at": "2026-11-16T15:00:00.000Z",
+    "topic": "Portfolyo ve CV",
+    "status": "completed",
+    "created_at": "2026-11-11T09:00:00.000Z"
+  },
+  {
+    "id": "ses-047",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-013",
+    "mentee_id": "usr-017",
+    "scheduled_at": "2026-11-16T16:00:00.000Z",
+    "topic": "İlerleme değerlendirmesi",
+    "status": "completed",
+    "created_at": "2026-11-11T09:00:00.000Z"
+  },
+  {
+    "id": "ses-048",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-004",
+    "scheduled_at": "2026-11-17T16:00:00.000Z",
+    "topic": "Portfolyo ve CV",
+    "status": "completed",
+    "created_at": "2026-11-12T09:00:00.000Z"
+  },
+  {
+    "id": "ses-049",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-014",
+    "mentee_id": "usr-018",
+    "scheduled_at": "2026-11-18T15:00:00.000Z",
+    "topic": "İlerleme değerlendirmesi",
+    "status": "completed",
+    "created_at": "2026-11-13T09:00:00.000Z"
+  },
+  {
+    "id": "ses-050",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-005",
+    "scheduled_at": "2026-11-19T16:00:00.000Z",
+    "topic": "Mülakat hazırlığı",
+    "status": "completed",
+    "created_at": "2026-11-14T09:00:00.000Z"
+  },
+  {
+    "id": "ses-051",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-009",
+    "scheduled_at": "2026-11-21T08:00:00.000Z",
+    "topic": "Portfolyo ve CV",
+    "status": "cancelled",
+    "created_at": "2026-11-16T09:00:00.000Z"
+  },
+  {
+    "id": "ses-052",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-015",
+    "scheduled_at": "2026-11-24T17:00:00.000Z",
+    "topic": "Mülakat hazırlığı",
+    "status": "completed",
+    "created_at": "2026-11-19T09:00:00.000Z"
+  },
+  {
+    "id": "ses-053",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-007",
+    "scheduled_at": "2026-11-25T17:00:00.000Z",
+    "topic": "Mülakat hazırlığı",
+    "status": "completed",
+    "created_at": "2026-11-20T09:00:00.000Z"
+  },
+  {
+    "id": "ses-054",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-008",
+    "scheduled_at": "2026-11-28T07:00:00.000Z",
+    "topic": "Mülakat hazırlığı",
+    "status": "completed",
+    "created_at": "2026-11-23T09:00:00.000Z"
+  },
+  {
+    "id": "ses-055",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-016",
+    "scheduled_at": "2026-11-28T08:00:00.000Z",
+    "topic": "Portfolyo ve CV",
+    "status": "completed",
+    "created_at": "2026-11-23T09:00:00.000Z"
+  },
+  {
+    "id": "ses-056",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-006",
+    "scheduled_at": "2026-11-30T15:00:00.000Z",
+    "topic": "Mülakat hazırlığı",
+    "status": "scheduled",
+    "created_at": "2026-11-25T09:00:00.000Z"
+  },
+  {
+    "id": "ses-057",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-013",
+    "mentee_id": "usr-017",
+    "scheduled_at": "2026-11-30T16:00:00.000Z",
+    "topic": "Portfolyo ve CV",
+    "status": "scheduled",
+    "created_at": "2026-11-25T09:00:00.000Z"
+  },
+  {
+    "id": "ses-058",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-004",
+    "scheduled_at": "2026-12-01T16:00:00.000Z",
+    "topic": "Mülakat hazırlığı",
+    "status": "scheduled",
+    "created_at": "2026-11-26T09:00:00.000Z"
+  },
+  {
+    "id": "ses-059",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-014",
+    "mentee_id": "usr-018",
+    "scheduled_at": "2026-12-02T15:00:00.000Z",
+    "topic": "Portfolyo ve CV",
+    "status": "scheduled",
+    "created_at": "2026-11-27T09:00:00.000Z"
+  },
+  {
+    "id": "ses-060",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-001",
+    "mentee_id": "usr-005",
+    "scheduled_at": "2026-12-03T16:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "scheduled",
+    "created_at": "2026-11-28T09:00:00.000Z"
+  },
+  {
+    "id": "ses-061",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-009",
+    "scheduled_at": "2026-12-05T08:00:00.000Z",
+    "topic": "Portfolyo ve CV",
+    "status": "scheduled",
+    "created_at": "2026-11-28T09:00:00.000Z"
+  },
+  {
+    "id": "ses-062",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-015",
+    "scheduled_at": "2026-12-08T17:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "scheduled",
+    "created_at": "2026-11-28T09:00:00.000Z"
+  },
+  {
+    "id": "ses-063",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-002",
+    "mentee_id": "usr-007",
+    "scheduled_at": "2026-12-09T17:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "scheduled",
+    "created_at": "2026-11-28T09:00:00.000Z"
+  },
+  {
+    "id": "ses-064",
+    "academy_id": "acd-01",
+    "mentor_id": "usr-003",
+    "mentee_id": "usr-008",
+    "scheduled_at": "2026-12-12T07:00:00.000Z",
+    "topic": "Tanışma ve hedef belirleme",
+    "status": "scheduled",
+    "created_at": "2026-11-28T09:00:00.000Z"
+  },
+  {
+    "id": "ses-065",
+    "academy_id": "acd-02",
+    "mentor_id": "usr-012",
+    "mentee_id": "usr-016",
+    "scheduled_at": "2026-12-12T08:00:00.000Z",
+    "topic": "Mülakat hazırlığı",
+    "status": "scheduled",
+    "created_at": "2026-11-28T09:00:00.000Z"
+  }
+]
