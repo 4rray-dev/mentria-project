@@ -1,12 +1,12 @@
 import { Link, Outlet } from 'react-router-dom'
 import logo from '../assets/logo.svg'
-import { useTempSession } from '../hooks/useTempSession.js'
+import { useAuth } from '../hooks/useAuth.js'
 import { getHomePath } from '../utils/roles.js'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
 function PublicLayout() {
-  const { user } = useTempSession()
+  const { currentUser: user } = useAuth()
 
   return (
     <div className="flex min-h-screen flex-col">

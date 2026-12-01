@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import logo from '../assets/logo.svg'
 import { Avatar, ThemeToggle } from '../components/ui'
-import { useTempSession } from '../hooks/useTempSession.js'
+import { useAuth } from '../hooks/useAuth.js'
 import { cn } from '../utils/cn.js'
 import { ROLES, ROLE_LABELS, getHomePath } from '../utils/roles.js'
 
@@ -220,7 +220,7 @@ function UserMenu({ user, onSignOut }) {
 /* ---------- Layout ---------- */
 
 function AppLayout() {
-  const { user, signOut } = useTempSession()
+  const { currentUser: user, academy, logout } = useAuth()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const openButtonRef = useRef(null)
@@ -253,8 +253,8 @@ function AppLayout() {
     }
   }, [menuOpen])
 
-  const handleSignOut = () => {
-    signOut()
+  const handleSignOut = async () => {
+    await logout()
     navigate('/login', { replace: true })
   }
 
@@ -263,7 +263,9 @@ function AppLayout() {
 
   const items = MENUS[user.role] ?? []
   const homePath = getHomePath(user.role)
-  const academyName = user.academy_name ?? 'Platform Yönetimi'
+  // Süper admin platform geneli çalışır; diğer roller kendi akademisinin adını görür
+  const academyName =
+    user.role === ROLES.SUPER_ADMIN ? 'Platform Yönetimi' : (academy?.name ?? 'Akademi')
 
   return (
     <div className="min-h-screen">

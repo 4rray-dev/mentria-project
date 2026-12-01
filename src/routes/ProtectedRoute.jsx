@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
-import { useTempSession } from '../hooks/useTempSession.js'
+import { useAuth } from '../hooks/useAuth.js'
 import { getHomePath } from '../utils/roles.js'
 
 /**
@@ -9,14 +9,14 @@ import { getHomePath } from '../utils/roles.js'
  * <Route element={<ProtectedRoute roles={[ROLES.MENTOR]} />}>...</Route>
  */
 export function ProtectedRoute({ roles }) {
-  const { user } = useTempSession()
+  const { currentUser } = useAuth()
   const location = useLocation()
 
-  if (!user) {
+  if (!currentUser) {
     return <Navigate to="/login" replace state={{ from: location }} />
   }
 
-  if (roles && !roles.includes(user.role)) {
+  if (roles && !roles.includes(currentUser.role)) {
     return <Navigate to="/403" replace />
   }
 
@@ -27,10 +27,10 @@ export function ProtectedRoute({ roles }) {
  * Giriş / kayıt gibi sayfalar için: giriş yapmış kullanıcıyı kendi ana sayfasına gönderir.
  */
 export function GuestOnlyRoute() {
-  const { user } = useTempSession()
+  const { currentUser } = useAuth()
 
-  if (user) {
-    return <Navigate to={getHomePath(user.role)} replace />
+  if (currentUser) {
+    return <Navigate to={getHomePath(currentUser.role)} replace />
   }
 
   return <Outlet />

@@ -1,9 +1,12 @@
+import { useState } from 'react'
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
 import PublicLayout from '../layouts/PublicLayout.jsx'
 import StyleGuide from '../pages/StyleGuide.jsx'
 import { Button } from '../components/ui'
-import { signInAs, useTempSession } from '../hooks/useTempSession.js'
+import { useAuth } from '../hooks/useAuth.js'
+import { toast } from '../hooks/useToast.js'
+import { DEMO_ACCOUNTS } from '../services/auth.js'
 import { ROLES, ROLE_LABELS, getHomePath } from '../utils/roles.js'
 import { GuestOnlyRoute, ProtectedRoute } from './ProtectedRoute.jsx'
 
@@ -49,13 +52,21 @@ function LandingPlaceholder() {
   )
 }
 
-// GEÇİCİ: Asıl giriş formu FE-13'te. Şimdilik rolleri test etmek için tek tıkla giriş.
+// GEÇİCİ: Asıl giriş formu FE-13'te. Şimdilik demo hesaplarla tek tıkla giriş (AuthContext üzerinden).
 function TempLogin() {
   const navigate = useNavigate()
+  const { login } = useAuth()
+  const [pendingRole, setPendingRole] = useState(null)
 
-  const handleSignIn = (role) => {
-    signInAs(role)
-    navigate(getHomePath(role), { replace: true })
+  const handleSignIn = async (account) => {
+    setPendingRole(account.role)
+    try {
+      await login({ email: account.email, password: account.password })
+      navigate(getHomePath(account.role), { replace: true })
+    } catch (error) {
+      toast.error(error.message)
+      setPendingRole(null)
+    }
   }
 
   return (
@@ -64,15 +75,22 @@ function TempLogin() {
         <div className="space-y-2">
           <h1 className="text-h1">Giriş Yap</h1>
           <p className="text-muted">
-            Geçici giriş ekranı. Asıl form FE-13 görevinde yapılacak. Test etmek istediğin rolü seç:
+            Geçici giriş ekranı. Asıl form FE-13 görevinde yapılacak. Demo hesaplardan birini seç
+            (şifre: mentria123):
           </p>
         </div>
         <ul className="space-y-3">
-          {[MENTEE, MENTOR, ACADEMY_ADMIN, SUPER_ADMIN].map((role) => (
-            <li key={role}>
-              <Button fullWidth onClick={() => handleSignIn(role)}>
-                {ROLE_LABELS[role]} olarak giriş yap
+          {DEMO_ACCOUNTS.map((account) => (
+            <li key={account.role}>
+              <Button
+                fullWidth
+                loading={pendingRole === account.role}
+                disabled={pendingRole !== null}
+                onClick={() => handleSignIn(account)}
+              >
+                {ROLE_LABELS[account.role]} olarak giriş yap
               </Button>
+              <p className="mt-1 text-center text-small text-muted">{account.email}</p>
             </li>
           ))}
         </ul>
@@ -83,7 +101,7 @@ function TempLogin() {
 
 // Hata sayfalarının son hali FE-29 görevinde yapılacak.
 function ErrorPage({ code, message }) {
-  const { user } = useTempSession()
+  const { currentUser: user } = useAuth()
   return (
     <PublicPage>
       <div className="flex flex-col items-center gap-3 py-10 text-center">
