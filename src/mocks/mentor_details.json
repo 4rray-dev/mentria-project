@@ -6,6 +6,8 @@
     "expertise": ["Frontend", "Mülakat Hazırlığı"],
     "bio": "8 yıldır web arayüzleri geliştiriyorum. Junior geliştiricilerin ilk işlerine hazırlanmasına yardım ediyorum.",
     "experience_years": 8,
+    "title": "Kıdemli Frontend Geliştirici",
+    "max_mentees": 3,
     "created_at": "2026-08-12T07:00:00.000Z"
   },
   {
@@ -15,6 +17,8 @@
     "expertise": ["Backend", "DevOps"],
     "bio": "Ölçeklenebilir backend sistemleri ve bulut altyapısı üzerine çalışıyorum.",
     "experience_years": 10,
+    "title": "Backend Takım Lideri",
+    "max_mentees": 2,
     "created_at": "2026-08-12T07:00:00.000Z"
   },
   {
@@ -24,6 +28,8 @@
     "expertise": ["UI/UX", "Frontend"],
     "bio": "Kullanıcı odaklı ürün tasarımı ve tasarım sistemleri konusunda deneyimliyim.",
     "experience_years": 6,
+    "title": "Ürün Tasarımcısı",
+    "max_mentees": 3,
     "created_at": "2026-08-14T07:00:00.000Z"
   },
   {
@@ -33,6 +39,8 @@
     "expertise": ["Veri Bilimi", "Makine Öğrenmesi"],
     "bio": "Makine öğrenmesi modellerini üretime taşıyan bir veri bilimciyim.",
     "experience_years": 9,
+    "title": "Veri Bilimci",
+    "max_mentees": 2,
     "created_at": "2026-08-18T07:00:00.000Z"
   },
   {
@@ -42,6 +50,8 @@
     "expertise": ["Veri Analizi", "SQL"],
     "bio": "Finans sektöründe veri analizi yapıyorum. SQL ve raporlama konularında yardımcı olabilirim.",
     "experience_years": 7,
+    "title": "Kıdemli Veri Analisti",
+    "max_mentees": 3,
     "created_at": "2026-08-19T07:00:00.000Z"
   },
   {
@@ -51,6 +61,8 @@
     "expertise": ["Veri Mühendisliği", "Python"],
     "bio": "Veri hatları ve ETL süreçleri kuruyorum.",
     "experience_years": 5,
+    "title": "Veri Mühendisi",
+    "max_mentees": 2,
     "created_at": "2026-08-21T07:00:00.000Z"
   }
 ]
