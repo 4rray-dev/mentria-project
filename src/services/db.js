@@ -121,7 +121,6 @@ export function createCrudService(name) {
   }
 }
 
-
 /**
  * Akademi filtresi OLMADAN arama yapar.
  * Yalnızca akademinin henüz bilinmediği durumlar için: giriş, davet koduyla kayıt (auth.js)
