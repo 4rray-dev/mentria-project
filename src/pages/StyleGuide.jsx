@@ -11,6 +11,7 @@ import {
   Select,
   StatusTag,
   Textarea,
+  ThemeToggle,
 } from '../components/ui'
 
 const colors = [
@@ -177,14 +178,6 @@ function ComponentShowcase() {
 }
 
 function StyleGuide() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
-
-  const toggleTheme = () => {
-    const next = !dark
-    document.documentElement.classList.toggle('dark', next)
-    setDark(next)
-  }
-
   return (
     <main className="mx-auto max-w-5xl space-y-12 p-6 md:p-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
@@ -195,13 +188,7 @@ function StyleGuide() {
             <p className="text-muted">MENTRIA tasarım tokenları</p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={toggleTheme}
-          className="rounded-full bg-ink px-5 py-2.5 text-small text-page"
-        >
-          {dark ? 'Açık temaya geç' : 'Koyu temaya geç'}
-        </button>
+        <ThemeToggle showLabels />
       </header>
 
       <Section title="Renkler">
