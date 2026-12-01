@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Bell, ChevronDown, Menu, X } from 'lucide-react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import logo from '../assets/logo.svg'
 import { Avatar, ThemeToggle } from '../components/ui'
@@ -44,51 +45,6 @@ const MENUS = {
 
 // Profil sayfası yalnızca mentor ve mentee için var (sayfa haritası · Bölüm 5)
 const ROLES_WITH_PROFILE = [ROLES.MENTOR, ROLES.MENTEE]
-
-/* ---------- Küçük ikonlar (FE-11'de Lucide ile değiştirilecek) ---------- */
-
-function Icon({ children }) {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {children}
-    </svg>
-  )
-}
-
-const MenuIcon = () => (
-  <Icon>
-    <path d="M4 6h16M4 12h16M4 18h16" />
-  </Icon>
-)
-
-const CloseIcon = () => (
-  <Icon>
-    <path d="M6 6l12 12M18 6L6 18" />
-  </Icon>
-)
-
-const BellIcon = () => (
-  <Icon>
-    <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-  </Icon>
-)
-
-const ChevronIcon = () => (
-  <Icon>
-    <path d="M6 9l6 6 6-6" />
-  </Icon>
-)
 
 /* ---------- Parçalar ---------- */
 
@@ -170,7 +126,7 @@ function UserMenu({ user, onSignOut }) {
         <span className="hidden text-small sm:block">
           {user.first_name} {user.last_name}
         </span>
-        <ChevronIcon />
+        <ChevronDown size={20} aria-hidden="true" />
         <span className="sr-only">Kullanıcı menüsü</span>
       </button>
 
@@ -313,7 +269,7 @@ function AppLayout() {
                 }}
                 className="rounded-full p-2 hover:bg-page focus-ring"
               >
-                <CloseIcon />
+                <X size={22} aria-hidden="true" />
                 <span className="sr-only">Menüyü kapat</span>
               </button>
             </div>
@@ -338,7 +294,7 @@ function AppLayout() {
             aria-controls="mobile-menu"
             className="rounded-full p-2 hover:bg-page focus-ring md:hidden"
           >
-            <MenuIcon />
+            <Menu size={22} aria-hidden="true" />
             <span className="sr-only">Menüyü aç</span>
           </button>
 
@@ -360,7 +316,7 @@ function AppLayout() {
             </div>
             {/* Okunmamış sayısı FE-28'de eklenecek */}
             <Link to="/notifications" className="rounded-full p-2 hover:bg-page focus-ring">
-              <BellIcon />
+              <Bell size={22} aria-hidden="true" />
               <span className="sr-only">Bildirimler</span>
             </Link>
             <UserMenu user={user} onSignOut={handleSignOut} />

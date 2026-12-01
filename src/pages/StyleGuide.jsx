@@ -9,6 +9,7 @@ import {
   DatePicker,
   Dropdown,
   EmptyState,
+  Icon3D,
   Input,
   Loader,
   Modal,
@@ -493,6 +494,66 @@ function ComponentShowcase2() {
   )
 }
 
+// 3D ikon adları (FE-11) · ayrıntılar: docs/ikon-listesi.md
+const icon3dNames = [
+  'alarm-clock',
+  'bar-chart',
+  'bell',
+  'books',
+  'building',
+  'bullseye',
+  'calendar',
+  'chart-increasing',
+  'check-mark',
+  'compass',
+  'envelope',
+  'gear',
+  'graduation-cap',
+  'handshake',
+  'hourglass',
+  'laptop',
+  'light-bulb',
+  'locked',
+  'magnifying-glass',
+  'memo',
+  'mentee',
+  'mentor',
+  'party-popper',
+  'rocket',
+  'seedling',
+  'sparkles',
+  'speech-balloon',
+  'star',
+  'trophy',
+  'waving-hand',
+]
+
+function IconShowcase() {
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-6">
+        {icon3dNames.map((name) => (
+          <div
+            key={name}
+            className="flex flex-col items-center gap-2 rounded-card border border-line bg-surface p-4"
+          >
+            <Icon3D name={name} size={48} alt="" />
+            <code className="text-small text-muted">{name}</code>
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-end gap-6">
+        {[32, 48, 64, 96].map((size) => (
+          <div key={size} className="flex flex-col items-center gap-2">
+            <Icon3D name="rocket" size={size} alt="" />
+            <span className="text-small text-muted">{size}px</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function StyleGuide() {
   return (
     <main className="mx-auto max-w-5xl space-y-12 p-6 md:p-10">
@@ -555,6 +616,10 @@ function StyleGuide() {
 
       <Section title="Bileşenler II">
         <ComponentShowcase2 />
+      </Section>
+
+      <Section title="3D ikonlar">
+        <IconShowcase />
       </Section>
 
       <Section title="Şekil ve gölge">

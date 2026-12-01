@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { cn } from '../../utils/cn.js'
 import { Field } from './Field.jsx'
+import { ChevronDownIcon } from './icons.jsx'
 import { controlBase, controlBorder, controlSizes } from './styles.js'
 
 /**
@@ -63,20 +64,10 @@ export default function Select({
                 ))
               : children}
           </select>
-          <svg
-            className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted"
-            viewBox="0 0 20 20"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M5 7.5 10 12.5 15 7.5"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <ChevronDownIcon
+            size={16}
+            className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-muted"
+          />
         </div>
       )}
     </Field>
