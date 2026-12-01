@@ -94,7 +94,7 @@ export async function signInWithPassword({ email, password }) {
   const normalized = normalizeEmail(email)
   const demo = findDemoAccount(normalized)
 
-  let profile = null
+  let profile
 
   if (demo) {
     if (password !== demo.password) throw new Error('E-posta veya şifre hatalı.')
