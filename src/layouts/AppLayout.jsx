@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import logo from '../assets/logo.svg'
-import { Avatar } from '../components/ui'
+import { Avatar, ThemeToggle } from '../components/ui'
 import { useTempSession } from '../hooks/useTempSession.js'
 import { cn } from '../utils/cn.js'
 import { ROLES, ROLE_LABELS, getHomePath } from '../utils/roles.js'
@@ -316,6 +316,10 @@ function AppLayout() {
               </button>
             </div>
             <SidebarNav items={items} onNavigate={closeMenu} />
+            <div className="flex items-center justify-between px-6 pb-3 sm:hidden">
+              <span className="text-small text-muted">Tema</span>
+              <ThemeToggle />
+            </div>
             <p className="px-6 pb-5 text-small text-muted">{ROLE_LABELS[user.role]}</p>
           </div>
         </div>
@@ -348,6 +352,10 @@ function AppLayout() {
           </div>
 
           <div className="ml-auto flex items-center gap-1">
+            {/* Tema seçici: 640px üstünde üst barda, altında mobil menünün içinde */}
+            <div className="mr-1 hidden sm:block">
+              <ThemeToggle />
+            </div>
             {/* Okunmamış sayısı FE-28'de eklenecek */}
             <Link to="/notifications" className="rounded-full p-2 hover:bg-page focus-ring">
               <BellIcon />
