@@ -1,70 +1,38 @@
-// Küçük arayüz ikonları (FE-11'de Lucide ile değiştirilecek)
-function Svg({ size = 18, className, children }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      {children}
-    </svg>
-  )
+// Küçük arayüz ikonları: Lucide React (FE-11). Yalnızca kullanılan ikonlar import edilir.
+// Eski adlar korunuyor (CloseIcon, SearchIcon...); bu ikonları kullanan bileşenler değişmeden çalışır.
+// Yeni bir ikon gerekiyorsa doğrudan lucide-react'ten import edilebilir: import { Bell } from 'lucide-react'
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  ChevronsUpDown,
+  Search,
+  X,
+} from 'lucide-react'
+
+export function CloseIcon({ size = 18, ...props }) {
+  return <X size={size} aria-hidden="true" {...props} />
 }
 
-export function CloseIcon(props) {
-  return (
-    <Svg {...props}>
-      <path d="M6 6l12 12M18 6L6 18" />
-    </Svg>
-  )
+export function ChevronDownIcon({ size = 18, ...props }) {
+  return <ChevronDown size={size} aria-hidden="true" {...props} />
 }
 
-export function ChevronDownIcon(props) {
-  return (
-    <Svg {...props}>
-      <path d="M6 9l6 6 6-6" />
-    </Svg>
-  )
+export function ChevronLeftIcon({ size = 18, ...props }) {
+  return <ChevronLeft size={size} aria-hidden="true" {...props} />
 }
 
-export function ChevronLeftIcon(props) {
-  return (
-    <Svg {...props}>
-      <path d="M15 18l-6-6 6-6" />
-    </Svg>
-  )
+export function ChevronRightIcon({ size = 18, ...props }) {
+  return <ChevronRight size={size} aria-hidden="true" {...props} />
 }
 
-export function ChevronRightIcon(props) {
-  return (
-    <Svg {...props}>
-      <path d="M9 18l6-6-6-6" />
-    </Svg>
-  )
-}
-
-export function SearchIcon(props) {
-  return (
-    <Svg {...props}>
-      <circle cx="11" cy="11" r="7" />
-      <path d="M20 20l-3.5-3.5" />
-    </Svg>
-  )
+export function SearchIcon({ size = 18, ...props }) {
+  return <Search size={size} aria-hidden="true" {...props} />
 }
 
 // direction: 'asc' | 'desc' | null (sıralanmamış)
-export function SortIcon({ direction, ...props }) {
-  return (
-    <Svg size={14} {...props}>
-      <path d="M8 9l4-4 4 4" opacity={direction === 'desc' ? 0.3 : 1} />
-      <path d="M16 15l-4 4-4-4" opacity={direction === 'asc' ? 0.3 : 1} />
-    </Svg>
-  )
+export function SortIcon({ direction, size = 14, ...props }) {
+  const Icon = direction === 'asc' ? ChevronUp : direction === 'desc' ? ChevronDown : ChevronsUpDown
+  return <Icon size={size} aria-hidden="true" {...props} />
 }
