@@ -3,6 +3,7 @@ import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
 import PublicLayout from '../layouts/PublicLayout.jsx'
 import StyleGuide from '../pages/StyleGuide.jsx'
+import MentorList from '../pages/mentee/MentorList.jsx'
 import { Button } from '../components/ui'
 import { useAuth } from '../hooks/useAuth.js'
 import { toast } from '../hooks/useToast.js'
@@ -175,10 +176,7 @@ function AppRoutes() {
           {/* Mentee */}
           <Route element={<ProtectedRoute roles={[MENTEE]} />}>
             <Route path="/mentee" element={<Placeholder title="Ana Sayfa" task="FE-31" />} />
-            <Route
-              path="/mentee/mentors"
-              element={<Placeholder title="Mentor Bul" task="FE-12" />}
-            />
+            <Route path="/mentee/mentors" element={<MentorList />} />
             <Route
               path="/mentee/mentors/:id"
               element={<Placeholder title="Mentor Detayı" task="FE-14" />}
