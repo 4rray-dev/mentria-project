@@ -120,3 +120,16 @@ export function createCrudService(name) {
     },
   }
 }
+
+
+/**
+ * Akademi filtresi OLMADAN arama yapar.
+ * Yalnızca akademinin henüz bilinmediği durumlar için: giriş, davet koduyla kayıt (auth.js)
+ * ve ileride süper admin paneli (FE-32). Sayfa bileşenleri bunu kullanmaz, createCrudService kullanır.
+ * Supabase'de karşılığı yetkili bir RPC / Edge Function olur.
+ */
+export async function findAcrossAcademies(name, filters = {}) {
+  await simulateLatency()
+  const rows = getTable(name).filter((record) => matchesFilters(record, filters))
+  return structuredClone(rows)
+}
