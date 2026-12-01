@@ -620,6 +620,9 @@ function StyleGuide() {
 
       <Section title="3D ikonlar">
         <IconShowcase />
+      </Section>
+
+      <Section title="Şekil ve gölge">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex h-24 w-40 items-center justify-center rounded-card border border-line bg-surface text-small shadow-soft dark:shadow-none">
             Kart · 20px
