@@ -116,11 +116,12 @@ function NotificationButton() {
 | Lucide ikonu                  | Nerede                                                                                                |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `X`                           | `components/ui/icons.jsx` → `CloseIcon` (Modal, Toaster, SearchInput); mobil menü kapatma (AppLayout) |
-| `ChevronDown`                 | `ChevronDownIcon` (Dropdown); kullanıcı menüsü (AppLayout); tablo sıralama                            |
+| `ChevronDown`                 | `ChevronDownIcon` (Dropdown, Select); kullanıcı menüsü (AppLayout); tablo sıralama                    |
 | `ChevronLeft`, `ChevronRight` | `ChevronLeftIcon`, `ChevronRightIcon` (Pagination)                                                    |
 | `ChevronUp`, `ChevronsUpDown` | `SortIcon` (Table)                                                                                    |
 | `Search`                      | `SearchIcon` (SearchInput)                                                                            |
 | `Menu`                        | Mobil hamburger menü (AppLayout)                                                                      |
 | `Bell`                        | Üst bardaki bildirim zili (AppLayout)                                                                 |
+| `Sun`, `Moon`, `Monitor`      | Tema seçici: Açık / Koyu / Sistem (ThemeToggle)                                                       |
 
 `components/ui/icons.jsx` eski adları (`CloseIcon`, `SearchIcon`…) korur; bu ikonları kullanan bileşenler değişmeden çalışır.
