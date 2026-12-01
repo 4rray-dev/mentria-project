@@ -5,14 +5,27 @@ import {
   Button,
   Card,
   Checkbox,
+  ConfirmDialog,
   DatePicker,
+  Dropdown,
+  EmptyState,
   Input,
+  Loader,
+  Modal,
+  Pagination,
+  ProgressBar,
   Radio,
+  SearchInput,
   Select,
+  Skeleton,
   StatusTag,
+  Table,
+  Tabs,
   Textarea,
   ThemeToggle,
 } from '../components/ui'
+import { useDataTable } from '../hooks/useDataTable.js'
+import { toast } from '../hooks/useToast.js'
 
 const colors = [
   { name: 'brand', className: 'bg-brand', note: 'Ana vurgu. Üzerine her zaman siyah yazı.' },
@@ -177,6 +190,309 @@ function ComponentShowcase() {
   )
 }
 
+/* ---------- Bileşenler II örnek verisi ---------- */
+
+const demoMentors = [
+  ['Elif Şahin', 'Frontend', 3, '2026-08-12'],
+  ['Burak Aydın', 'Backend', 2, '2026-08-20'],
+  ['Zeynep Kaya', 'Mobil', 4, '2026-09-01'],
+  ['Mert Öztürk', 'Veri Bilimi', 1, '2026-09-03'],
+  ['Selin Çelik', 'Frontend', 5, '2026-09-10'],
+  ['Can Yıldız', 'DevOps', 0, '2026-09-15'],
+  ['İrem Demir', 'UI/UX', 2, '2026-09-21'],
+  ['Ozan Arslan', 'Backend', 3, '2026-10-02'],
+  ['Deniz Koç', 'Frontend', 1, '2026-10-05'],
+  ['Ece Şimşek', 'Veri Bilimi', 4, '2026-10-11'],
+  ['Kaan Polat', 'Mobil', 2, '2026-10-18'],
+  ['Ayça Erdem', 'UI/UX', 3, '2026-10-22'],
+  ['Umut Güneş', 'DevOps', 1, '2026-10-30'],
+  ['Gizem Aksoy', 'Frontend', 0, '2026-11-04'],
+  ['Barış Uçar', 'Backend', 2, '2026-11-09'],
+  ['Ş. Nur Tekin', 'Mobil', 3, '2026-11-12'],
+  ['Hakan Kurt', 'Veri Bilimi', 5, '2026-11-15'],
+  ['Melis Bulut', 'UI/UX', 1, '2026-11-18'],
+  ['Onur Yalçın', 'Frontend', 2, '2026-11-20'],
+  ['Pelin Acar', 'Backend', 4, '2026-11-22'],
+  ['Emre Doğan', 'DevOps', 2, '2026-11-25'],
+  ['Cemre Özkan', 'Mobil', 0, '2026-11-27'],
+  ['Tolga Aslan', 'Frontend', 3, '2026-11-29'],
+].map(([name, expertise, mentees, joined], index) => ({
+  id: `demo-${index + 1}`,
+  name,
+  expertise,
+  mentees,
+  joined,
+}))
+
+const mentorColumns = [
+  {
+    key: 'name',
+    header: 'Mentor',
+    sortable: true,
+    render: (row) => (
+      <span className="flex items-center gap-3">
+        <Avatar name={row.name} size="sm" />
+        <span className="font-bold">{row.name}</span>
+      </span>
+    ),
+  },
+  { key: 'expertise', header: 'Uzmanlık', sortable: true },
+  { key: 'mentees', header: 'Mentee', sortable: true, align: 'right' },
+  {
+    key: 'joined',
+    header: 'Katılım',
+    sortable: true,
+    render: (row) => new Date(row.joined).toLocaleDateString('tr-TR'),
+  },
+  {
+    key: 'actions',
+    header: <span className="sr-only">İşlemler</span>,
+    align: 'right',
+    render: (row) => (
+      <Dropdown
+        label={`${row.name} için işlemler`}
+        trigger={<span aria-hidden="true">•••</span>}
+        items={[
+          { label: 'Profili gör', onSelect: () => toast.info(`${row.name} profili açılacak`) },
+          {
+            label: 'Kaldır',
+            danger: true,
+            onSelect: () => toast.warning(`${row.name} kaldırıldı`),
+          },
+        ]}
+      />
+    ),
+  },
+]
+
+function SearchEmptyIcon() {
+  return (
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" className="text-muted">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M20 20l-3.5-3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function ComponentShowcase2() {
+  const [modalOpen, setModalOpen] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [query, setQuery] = useState('')
+
+  const search = query.trim().toLocaleLowerCase('tr-TR')
+  const filteredMentors = demoMentors.filter(
+    (mentor) =>
+      mentor.name.toLocaleLowerCase('tr-TR').includes(search) ||
+      mentor.expertise.toLocaleLowerCase('tr-TR').includes(search),
+  )
+  const table = useDataTable({
+    rows: filteredMentors,
+    columns: mentorColumns,
+    pageSize: 5,
+    initialSort: { key: 'name', direction: 'asc' },
+  })
+
+  // Arama değişince 1. sayfaya dön
+  const updateQuery = (text) => {
+    setQuery(text)
+    table.setPage(1)
+  }
+
+  const handleDelete = () => {
+    setDeleting(true)
+    setTimeout(() => {
+      setDeleting(false)
+      setConfirmOpen(false)
+      toast.success('Talep reddedildi.')
+    }, 1200)
+  }
+
+  return (
+    <div className="space-y-8">
+      <div className="grid gap-5 md:grid-cols-2">
+        <Card className="space-y-4">
+          <h3 className="text-h3">Modal ve onay penceresi</h3>
+          <p className="text-small text-muted">ESC, dışarı tıklama veya × ile kapanır.</p>
+          <div className="flex flex-wrap gap-3">
+            <Button onClick={() => setModalOpen(true)}>Modal aç</Button>
+            <Button variant="danger" onClick={() => setConfirmOpen(true)}>
+              Talebi reddet
+            </Button>
+          </div>
+        </Card>
+
+        <Card className="space-y-4">
+          <h3 className="text-h3">Toast</h3>
+          <p className="text-small text-muted">
+            Her yerden tek satır: <code>toast.success(&apos;Kaydedildi&apos;)</code>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" onClick={() => toast.success('Profil kaydedildi.')}>
+              Başarılı
+            </Button>
+            <Button size="sm" variant="danger" onClick={() => toast.error('Bağlantı kurulamadı.')}>
+              Hata
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => toast.warning('Görüşmene 1 saat kaldı.', { title: 'Hatırlatma' })}
+            >
+              Uyarı
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => toast('Yeni bir mesajın var.')}>
+              Bilgi
+            </Button>
+          </div>
+        </Card>
+      </div>
+
+      <Card className="space-y-4">
+        <h3 className="text-h3">Tabs</h3>
+        <Tabs
+          label="Görüşmeler"
+          items={[
+            {
+              value: 'upcoming',
+              label: 'Yaklaşan',
+              count: 2,
+              content: <p>Salı 19:00 · Elif Şahin ile “Portfolyo incelemesi”</p>,
+            },
+            { value: 'past', label: 'Geçmiş', count: 8, content: <p>8 tamamlanmış görüşme.</p> },
+            {
+              value: 'cancelled',
+              label: 'İptal',
+              content: (
+                <EmptyState
+                  title="İptal edilen görüşme yok"
+                  description="İptal ettiğin görüşmeler burada listelenir."
+                />
+              ),
+            },
+          ]}
+        />
+      </Card>
+
+      <Card className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h3 className="text-h3">Tablo, arama ve sayfalama</h3>
+          <SearchInput
+            value={query}
+            onValueChange={updateQuery}
+            placeholder="İsim veya uzmanlık ara"
+            label="Mentor ara"
+            className="w-full sm:w-72"
+          />
+        </div>
+        <Table
+          caption="Mentor listesi"
+          columns={mentorColumns}
+          rows={table.rows}
+          sort={table.sort}
+          onSortChange={table.setSort}
+          emptyState={
+            <EmptyState
+              icon={<SearchEmptyIcon />}
+              title="Sonuç bulunamadı"
+              description={`“${query}” ile eşleşen mentor yok.`}
+              action={
+                <Button variant="ghost" onClick={() => updateQuery('')}>
+                  Aramayı temizle
+                </Button>
+              }
+            />
+          }
+        />
+        <Pagination
+          page={table.page}
+          pageCount={table.pageCount}
+          onPageChange={table.setPage}
+          totalItems={table.totalItems}
+          pageSize={table.pageSize}
+        />
+      </Card>
+
+      <div className="grid gap-5 md:grid-cols-3">
+        <Card className="space-y-4">
+          <h3 className="text-h3">Dropdown</h3>
+          <Dropdown
+            label="İşlemler"
+            align="start"
+            items={[
+              { label: 'Düzenle', onSelect: () => toast.info('Düzenle seçildi') },
+              { label: 'Kopyala', onSelect: () => toast.info('Kopyala seçildi') },
+              { label: 'Arşivle', disabled: true },
+              { label: 'Sil', danger: true, onSelect: () => toast.warning('Sil seçildi') },
+            ]}
+          />
+        </Card>
+
+        <Card className="space-y-4">
+          <h3 className="text-h3">Yükleniyor</h3>
+          <div className="flex items-center gap-3">
+            <Skeleton className="size-10 rounded-full" />
+            <div className="flex-1 space-y-2">
+              <Skeleton className="h-4 w-3/4" />
+              <Skeleton className="h-3 w-1/2" />
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <Loader size="sm" />
+            <Loader />
+            <Loader size="lg" />
+            <Loader showLabel />
+          </div>
+        </Card>
+
+        <Card className="space-y-4">
+          <h3 className="text-h3">ProgressBar</h3>
+          <ProgressBar label="React portfolyosu" value={3} max={5} />
+          <ProgressBar label="İngilizce mülakat" value={100} tone="success" />
+          <ProgressBar label="Gecikmiş adımlar" value={2} max={5} tone="danger" size="sm" />
+        </Card>
+      </div>
+
+      <Modal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        title="Hedef ekle"
+        description="Mentee ile birlikte yeni bir hedef belirle."
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setModalOpen(false)}>
+              Vazgeç
+            </Button>
+            <Button
+              onClick={() => {
+                setModalOpen(false)
+                toast.success('Hedef eklendi.')
+              }}
+            >
+              Kaydet
+            </Button>
+          </>
+        }
+      >
+        <div className="space-y-4">
+          <Input label="Hedef başlığı" placeholder="React ile portfolyo sitesi" />
+          <DatePicker label="Hedef tarihi" />
+        </div>
+      </Modal>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Talebi reddet?"
+        description="Mentee'ye bildirim gidecek. Bu işlem geri alınamaz."
+        confirmLabel="Reddet"
+        onConfirm={handleDelete}
+        onCancel={() => setConfirmOpen(false)}
+        loading={deleting}
+      />
+    </div>
+  )
+}
+
 function StyleGuide() {
   return (
     <main className="mx-auto max-w-5xl space-y-12 p-6 md:p-10">
@@ -235,6 +551,10 @@ function StyleGuide() {
 
       <Section title="Bileşenler">
         <ComponentShowcase />
+      </Section>
+
+      <Section title="Bileşenler II">
+        <ComponentShowcase2 />
       </Section>
 
       <Section title="Şekil ve gölge">
