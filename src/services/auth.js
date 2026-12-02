@@ -167,3 +167,31 @@ export async function signUp({
 export async function signOut() {
   writeJSON(SESSION_KEY, null)
 }
+
+/**
+ * Davet kodunu kayıt formunda önceden kontrol eder.
+ * Geçerliyse { role, academyName, email } döner, değilse null.
+ */
+export async function getInvitationByCode(code) {
+  const normalized = code?.trim().toUpperCase()
+  if (!normalized) return null
+  const [invitation] = await findAcrossAcademies('invitations', { code: normalized })
+  if (!invitation) return null
+  const academy = await getAcademy(invitation.academy_id)
+  return {
+    role: invitation.role,
+    academyName: academy?.name ?? '',
+    email: invitation.email ?? '',
+  }
+}
+
+/**
+ * Şifre sıfırlama bağlantısı gönderir (Supabase: auth.resetPasswordForEmail).
+ * ⚠️ Mock: e-posta gönderilmez. Güvenlik gereği hesap olsun olmasın aynı sonucu döner,
+ * böylece formdan hangi e-postaların kayıtlı olduğu öğrenilemez.
+ */
+export async function resetPasswordForEmail(email) {
+  if (!normalizeEmail(email)) throw new Error('E-posta adresini gir.')
+  await new Promise((resolve) => setTimeout(resolve, 400))
+  return { sent: true }
+}
