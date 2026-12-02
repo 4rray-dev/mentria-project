@@ -46,19 +46,22 @@ erDiagram
 | `first_name` | text        |                                                       |
 | `last_name`  | text        |                                                       |
 | `email`      | text        |                                                       |
+| `avatar_url` | text        | Profil fotoğrafı. Yoksa baş harfler gösterilir.       |
 | `created_at` | timestamptz |                                                       |
 
 ### mentor_details
 
-| Alan               | Tip         | Açıklama                      |
-| ------------------ | ----------- | ----------------------------- |
-| `id`               | uuid        |                               |
-| `academy_id`       | uuid        | → `academies.id`              |
-| `profile_id`       | uuid        | → `profiles.id` (rolü mentor) |
-| `expertise`        | text[]      | Uzmanlık alanları             |
-| `bio`              | text        |                               |
-| `experience_years` | int         | Deneyim (yıl)                 |
-| `created_at`       | timestamptz |                               |
+| Alan               | Tip         | Açıklama                                         |
+| ------------------ | ----------- | ------------------------------------------------ |
+| `id`               | uuid        |                                                  |
+| `academy_id`       | uuid        | → `academies.id`                                 |
+| `profile_id`       | uuid        | → `profiles.id` (rolü mentor)                    |
+| `expertise`        | text[]      | Uzmanlık alanları                                |
+| `bio`              | text        |                                                  |
+| `experience_years` | int         | Deneyim (yıl)                                    |
+| `title`            | text        | Ünvan                                            |
+| `max_mentees`      | int         | Kontenjan: aynı anda alabileceği en fazla mentee |
+| `created_at`       | timestamptz |                                                  |
 
 ### availability_slots
 
