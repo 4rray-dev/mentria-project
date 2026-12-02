@@ -1,14 +1,13 @@
-import { useState } from 'react'
-import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
 import PublicLayout from '../layouts/PublicLayout.jsx'
 import StyleGuide from '../pages/StyleGuide.jsx'
+import ForgotPassword from '../pages/auth/ForgotPassword.jsx'
+import Login from '../pages/auth/Login.jsx'
+import Register from '../pages/auth/Register.jsx'
 import MentorList from '../pages/mentee/MentorList.jsx'
-import { Button } from '../components/ui'
 import { useAuth } from '../hooks/useAuth.js'
-import { toast } from '../hooks/useToast.js'
-import { DEMO_ACCOUNTS } from '../services/auth.js'
-import { ROLES, ROLE_LABELS, getHomePath } from '../utils/roles.js'
+import { ROLES, getHomePath } from '../utils/roles.js'
 import { GuestOnlyRoute, ProtectedRoute } from './ProtectedRoute.jsx'
 
 // Rota listesi: docs/sayfa-haritasi.md · Bölüm 3 ve 5
@@ -53,53 +52,6 @@ function LandingPlaceholder() {
   )
 }
 
-// GEÇİCİ: Asıl giriş formu FE-13'te. Şimdilik demo hesaplarla tek tıkla giriş (AuthContext üzerinden).
-function TempLogin() {
-  const navigate = useNavigate()
-  const { login } = useAuth()
-  const [pendingRole, setPendingRole] = useState(null)
-
-  const handleSignIn = async (account) => {
-    setPendingRole(account.role)
-    try {
-      await login({ email: account.email, password: account.password })
-      navigate(getHomePath(account.role), { replace: true })
-    } catch (error) {
-      toast.error(error.message)
-      setPendingRole(null)
-    }
-  }
-
-  return (
-    <PublicPage>
-      <div className="mx-auto max-w-md space-y-6">
-        <div className="space-y-2">
-          <h1 className="text-h1">Giriş Yap</h1>
-          <p className="text-muted">
-            Geçici giriş ekranı. Asıl form FE-13 görevinde yapılacak. Demo hesaplardan birini seç
-            (şifre: mentria123):
-          </p>
-        </div>
-        <ul className="space-y-3">
-          {DEMO_ACCOUNTS.map((account) => (
-            <li key={account.role}>
-              <Button
-                fullWidth
-                loading={pendingRole === account.role}
-                disabled={pendingRole !== null}
-                onClick={() => handleSignIn(account)}
-              >
-                {ROLE_LABELS[account.role]} olarak giriş yap
-              </Button>
-              <p className="mt-1 text-center text-small text-muted">{account.email}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </PublicPage>
-  )
-}
-
 // Hata sayfalarının son hali FE-29 görevinde yapılacak.
 function ErrorPage({ code, message }) {
   const { currentUser: user } = useAuth()
@@ -132,23 +84,9 @@ function AppRoutes() {
         <Route path="/" element={<LandingPlaceholder />} />
 
         <Route element={<GuestOnlyRoute />}>
-          <Route path="/login" element={<TempLogin />} />
-          <Route
-            path="/register"
-            element={
-              <PublicPage>
-                <Placeholder title="Kayıt Ol" task="FE-13" />
-              </PublicPage>
-            }
-          />
-          <Route
-            path="/forgot-password"
-            element={
-              <PublicPage>
-                <Placeholder title="Şifremi Unuttum" task="FE-13" />
-              </PublicPage>
-            }
-          />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
         </Route>
 
         <Route
