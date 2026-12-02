@@ -5,6 +5,7 @@ import StyleGuide from '../pages/StyleGuide.jsx'
 import ForgotPassword from '../pages/auth/ForgotPassword.jsx'
 import Login from '../pages/auth/Login.jsx'
 import Register from '../pages/auth/Register.jsx'
+import MentorDetail from '../pages/mentee/MentorDetail.jsx'
 import MentorList from '../pages/mentee/MentorList.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { ROLES, getHomePath } from '../utils/roles.js'
@@ -115,10 +116,7 @@ function AppRoutes() {
           <Route element={<ProtectedRoute roles={[MENTEE]} />}>
             <Route path="/mentee" element={<Placeholder title="Ana Sayfa" task="FE-31" />} />
             <Route path="/mentee/mentors" element={<MentorList />} />
-            <Route
-              path="/mentee/mentors/:id"
-              element={<Placeholder title="Mentor Detayı" task="FE-14" />}
-            />
+            <Route path="/mentee/mentors/:id" element={<MentorDetail />} />
             <Route
               path="/mentee/requests"
               element={<Placeholder title="Taleplerim" task="FE-17" />}
