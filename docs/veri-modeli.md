@@ -38,16 +38,17 @@ erDiagram
 
 ### profiles
 
-| Alan         | Tip         | Açıklama                                              |
-| ------------ | ----------- | ----------------------------------------------------- |
-| `id`         | uuid        |                                                       |
-| `academy_id` | uuid        | → `academies.id`                                      |
-| `role`       | text        | `super_admin` / `academy_admin` / `mentor` / `mentee` |
-| `first_name` | text        |                                                       |
-| `last_name`  | text        |                                                       |
-| `email`      | text        |                                                       |
-| `avatar_url` | text        | Profil fotoğrafı. Yoksa baş harfler gösterilir.       |
-| `created_at` | timestamptz |                                                       |
+| Alan         | Tip         | Açıklama                                                                           |
+| ------------ | ----------- | ---------------------------------------------------------------------------------- |
+| `id`         | uuid        |                                                                                    |
+| `academy_id` | uuid        | → `academies.id`                                                                   |
+| `role`       | text        | `super_admin` / `academy_admin` / `mentor` / `mentee`                              |
+| `first_name` | text        |                                                                                    |
+| `last_name`  | text        |                                                                                    |
+| `email`      | text        |                                                                                    |
+| `avatar_url` | text        | Profil fotoğrafı. Yoksa baş harfler gösterilir.                                    |
+| `status`     | text        | `active` / `inactive`. Pasif kullanıcı giriş yapamaz. Alan yoksa `active` sayılır. |
+| `created_at` | timestamptz |                                                                                    |
 
 ### mentor_details
 
