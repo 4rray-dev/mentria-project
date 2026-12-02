@@ -1,6 +1,7 @@
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
 import PublicLayout from '../layouts/PublicLayout.jsx'
+import AdminDashboard from '../pages/admin/AdminDashboard.jsx'
 import StyleGuide from '../pages/StyleGuide.jsx'
 import ForgotPassword from '../pages/auth/ForgotPassword.jsx'
 import Login from '../pages/auth/Login.jsx'
@@ -139,7 +140,7 @@ function AppRoutes() {
 
           {/* Akademi Yöneticisi */}
           <Route element={<ProtectedRoute roles={[ACADEMY_ADMIN]} />}>
-            <Route path="/admin" element={<Placeholder title="Akademi Özeti" task="FE-15" />} />
+            <Route path="/admin" element={<AdminDashboard />} />
             <Route
               path="/admin/users"
               element={<Placeholder title="Kullanıcılar" task="FE-16" />}
