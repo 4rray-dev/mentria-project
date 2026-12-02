@@ -33,6 +33,8 @@ async function loadMentor(academyId, mentorId, menteeId) {
     hasPendingRequest: requests.some(
       (req) => req.mentee_id === menteeId && req.status === 'pending',
     ),
+    // Mentee bu mentorla zaten eşleşmişse yeni talep gönderemez
+    isMyMentor: requests.some((req) => req.mentee_id === menteeId && req.status === 'accepted'),
   }
 }
 
@@ -149,7 +151,11 @@ export default function MentorDetail() {
           <p className="text-small text-muted">
             Mentee: {mentor.menteeCount} / {mentor.capacity}
           </p>
-          {mentor.hasPendingRequest ? (
+          {mentor.isMyMentor ? (
+            <Button variant="secondary" disabled>
+              Mentorun
+            </Button>
+          ) : mentor.hasPendingRequest ? (
             <Button variant="secondary" disabled>
               Talep gönderildi
             </Button>

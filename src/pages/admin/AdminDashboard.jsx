@@ -36,7 +36,7 @@ async function loadDashboardData(academyId) {
 }
 
 // Hedef başına tamamlanan adım oranının ortalaması (%).
-// Adımlarda henüz durum bilgisi yok (FE-26 ile gelecek); yoksa null döner ve kartta "—" görünür.
+// Durum bilgisi olan adım yoksa null döner ve kartta "—" görünür.
 function averageGoalCompletion(milestones) {
   const tracked = milestones.filter((milestone) => typeof milestone.status === 'string')
   if (tracked.length === 0) return null
@@ -386,7 +386,7 @@ export default function AdminDashboard() {
               }
               hint={
                 dashboard.kpis.goalCompletion === null
-                  ? 'Adım durumları FE-26 ile gelecek'
+                  ? 'Henüz takip edilen adım yok'
                   : 'Hedef başına tamamlanan adımlar'
               }
             />

@@ -31,15 +31,22 @@ export default function RequestModal({ open, onClose, mentor, onSent }) {
 
     setSubmitting(true)
     try {
-      // Aynı mentora bekleyen talep varsa ikincisi oluşturulmaz (ör. iki sekmeden gönderim)
-      const pending = await getRequests(academyId, {
+      // Aynı mentora bekleyen talep varsa ya da zaten eşleşilmişse yeni talep oluşturulmaz
+      // (ör. iki sekmeden gönderim)
+      const existing = await getRequests(academyId, {
         mentee_id: currentUser.id,
         mentor_id: mentor.id,
-        status: 'pending',
       })
-      if (pending.length > 0) {
+      const accepted = existing.find((req) => req.status === 'accepted')
+      if (accepted) {
+        toast.warning('Bu mentor zaten senin mentorun.')
+        onClose()
+        return
+      }
+      const pending = existing.find((req) => req.status === 'pending')
+      if (pending) {
         toast.warning('Bu mentora zaten bekleyen bir talebin var.')
-        onSent(pending[0])
+        onSent(pending)
         return
       }
 

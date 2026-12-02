@@ -124,13 +124,14 @@ erDiagram
 
 ### milestones
 
-| Alan         | Tip         | Açıklama         |
-| ------------ | ----------- | ---------------- |
-| `id`         | uuid        |                  |
-| `academy_id` | uuid        | → `academies.id` |
-| `goal_id`    | uuid        | → `goals.id`     |
-| `title`      | text        |                  |
-| `created_at` | timestamptz |                  |
+| Alan         | Tip         | Açıklama                                             |
+| ------------ | ----------- | ---------------------------------------------------- |
+| `id`         | uuid        |                                                      |
+| `academy_id` | uuid        | → `academies.id`                                     |
+| `goal_id`    | uuid        | → `goals.id`                                         |
+| `title`      | text        |                                                      |
+| `status`     | text        | `todo` / `in_progress` / `pending_approval` / `done` |
+| `created_at` | timestamptz |                                                      |
 
 ### notifications
 
