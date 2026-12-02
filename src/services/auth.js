@@ -108,6 +108,10 @@ export async function signInWithPassword({ email, password }) {
   }
 
   if (!profile) throw new Error('Bu hesaba ait profil bulunamadı.')
+  // Akademi yöneticisi pasifleştirdiyse giriş yapılamaz (FE-16 · Kullanıcılar sayfası)
+  if (profile.status === 'inactive') {
+    throw new Error('Hesabın pasif durumda. Akademi yöneticinle iletişime geç.')
+  }
   return startSession(profile)
 }
 

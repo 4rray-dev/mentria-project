@@ -1,10 +1,13 @@
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
 import PublicLayout from '../layouts/PublicLayout.jsx'
+import AdminDashboard from '../pages/admin/AdminDashboard.jsx'
+import Users from '../pages/admin/Users.jsx'
 import StyleGuide from '../pages/StyleGuide.jsx'
 import ForgotPassword from '../pages/auth/ForgotPassword.jsx'
 import Login from '../pages/auth/Login.jsx'
 import Register from '../pages/auth/Register.jsx'
+import MentorDetail from '../pages/mentee/MentorDetail.jsx'
 import MentorList from '../pages/mentee/MentorList.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { ROLES, getHomePath } from '../utils/roles.js'
@@ -115,10 +118,7 @@ function AppRoutes() {
           <Route element={<ProtectedRoute roles={[MENTEE]} />}>
             <Route path="/mentee" element={<Placeholder title="Ana Sayfa" task="FE-31" />} />
             <Route path="/mentee/mentors" element={<MentorList />} />
-            <Route
-              path="/mentee/mentors/:id"
-              element={<Placeholder title="Mentor Detayı" task="FE-14" />}
-            />
+            <Route path="/mentee/mentors/:id" element={<MentorDetail />} />
             <Route
               path="/mentee/requests"
               element={<Placeholder title="Taleplerim" task="FE-17" />}
@@ -141,11 +141,8 @@ function AppRoutes() {
 
           {/* Akademi Yöneticisi */}
           <Route element={<ProtectedRoute roles={[ACADEMY_ADMIN]} />}>
-            <Route path="/admin" element={<Placeholder title="Akademi Özeti" task="FE-15" />} />
-            <Route
-              path="/admin/users"
-              element={<Placeholder title="Kullanıcılar" task="FE-16" />}
-            />
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/users" element={<Users />} />
             <Route
               path="/admin/matches"
               element={<Placeholder title="Eşleşmeler" task="FE-20" />}
