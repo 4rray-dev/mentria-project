@@ -122,7 +122,7 @@ function UserMenu({ user, onSignOut }) {
         aria-controls="user-menu"
         className="flex items-center gap-2 rounded-full p-1 pr-2 hover:bg-page focus-ring"
       >
-        <Avatar name={`${user.first_name} ${user.last_name}`} size="sm" />
+        <Avatar name={`${user.first_name} ${user.last_name}`} src={user.avatar_url} size="sm" />
         <span className="hidden text-small sm:block">
           {user.first_name} {user.last_name}
         </span>

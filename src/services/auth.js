@@ -167,6 +167,18 @@ export async function signUp({
   return startSession(profile)
 }
 
+/**
+ * Profil düzenlenince oturumdaki kullanıcı bilgisini günceller (ad, fotoğraf vb.).
+ * Supabase'de oturum profil tablosundan ayrıdır; orada profil yeniden okunur.
+ */
+export function updateSessionUser(user) {
+  const session = readJSON(SESSION_KEY)
+  if (!session?.user) return null
+  const next = { ...session, user }
+  writeJSON(SESSION_KEY, next)
+  return next
+}
+
 /** Oturumu kapatır. */
 export async function signOut() {
   writeJSON(SESSION_KEY, null)

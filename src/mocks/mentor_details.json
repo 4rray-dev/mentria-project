@@ -8,6 +8,7 @@
     "experience_years": 8,
     "title": "Kıdemli Frontend Geliştirici",
     "max_mentees": 3,
+    "company": "Pixelhane Yazılım",
     "created_at": "2026-08-12T07:00:00.000Z"
   },
   {
@@ -19,6 +20,7 @@
     "experience_years": 10,
     "title": "Backend Takım Lideri",
     "max_mentees": 2,
+    "company": "Bulutsu Teknoloji",
     "created_at": "2026-08-12T07:00:00.000Z"
   },
   {
@@ -30,6 +32,7 @@
     "experience_years": 6,
     "title": "Ürün Tasarımcısı",
     "max_mentees": 3,
+    "company": "Atölye Tasarım",
     "created_at": "2026-08-14T07:00:00.000Z"
   },
   {
@@ -41,6 +44,7 @@
     "experience_years": 9,
     "title": "Veri Bilimci",
     "max_mentees": 2,
+    "company": "Veriyolu Analitik",
     "created_at": "2026-08-18T07:00:00.000Z"
   },
   {
@@ -52,6 +56,7 @@
     "experience_years": 7,
     "title": "Kıdemli Veri Analisti",
     "max_mentees": 3,
+    "company": "Ege Veri Laboratuvarı",
     "created_at": "2026-08-19T07:00:00.000Z"
   },
   {
@@ -63,6 +68,7 @@
     "experience_years": 5,
     "title": "Veri Mühendisi",
     "max_mentees": 2,
+    "company": "Akış Mühendislik",
     "created_at": "2026-08-21T07:00:00.000Z"
   }
 ]

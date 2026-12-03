@@ -11,6 +11,8 @@ import MentorDetail from '../pages/mentee/MentorDetail.jsx'
 import MentorList from '../pages/mentee/MentorList.jsx'
 import MyRequests from '../pages/mentee/MyRequests.jsx'
 import IncomingRequests from '../pages/mentor/IncomingRequests.jsx'
+import EditProfile from '../pages/profile/EditProfile.jsx'
+import Profile from '../pages/profile/Profile.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { ROLES, getHomePath } from '../utils/roles.js'
 import { GuestOnlyRoute, ProtectedRoute } from './ProtectedRoute.jsx'
@@ -171,15 +173,12 @@ function AppRoutes() {
           <Route element={<ProtectedRoute roles={[MENTOR, MENTEE]} />}>
             <Route path="/sessions" element={<Placeholder title="Görüşmelerim" task="FE-24" />} />
             <Route path="/goals" element={<Placeholder title="Hedefler" task="FE-26" />} />
-            <Route path="/profile" element={<Placeholder title="Profilim" task="FE-18" />} />
-            <Route
-              path="/profile/edit"
-              element={<Placeholder title="Profili Düzenle" task="FE-18" />}
-            />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/profile/edit" element={<EditProfile />} />
           </Route>
 
           {/* Tüm roller */}
-          <Route path="/profile/:id" element={<Placeholder title="Profil" task="FE-18" />} />
+          <Route path="/profile/:id" element={<Profile />} />
           <Route path="/notifications" element={<Placeholder title="Bildirimler" task="FE-28" />} />
           <Route path="/settings" element={<Placeholder title="Ayarlar" task="FE-29" />} />
         </Route>
