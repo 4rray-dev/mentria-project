@@ -1,6 +1,12 @@
 import { useCallback, useMemo, useState } from 'react'
 import { AuthContext } from '../hooks/useAuth.js'
-import { getStoredSession, signInWithPassword, signOut, signUp } from '../services/auth.js'
+import {
+  getStoredSession,
+  signInWithPassword,
+  signOut,
+  signUp,
+  updateSessionUser,
+} from '../services/auth.js'
 
 // Oturum: services/auth.js üzerinden localStorage'da ('mentria:session') tutulur.
 // İlk açılışta kayıtlı oturum senkron okunur; böylece sayfa yenilenince kullanıcı /login'e düşmez.
@@ -21,6 +27,12 @@ export function AuthProvider({ children }) {
     return next.user
   }, [])
 
+  /** updateUser(profil) → profil kaydedilince üst bardaki ad ve fotoğraf hemen güncellenir */
+  const updateUser = useCallback((user) => {
+    const next = updateSessionUser(user)
+    if (next) setSession(next)
+  }, [])
+
   const logout = useCallback(async () => {
     await signOut()
     setSession(null)
@@ -36,8 +48,9 @@ export function AuthProvider({ children }) {
       login,
       register,
       logout,
+      updateUser,
     }),
-    [session, login, register, logout],
+    [session, login, register, logout, updateUser],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

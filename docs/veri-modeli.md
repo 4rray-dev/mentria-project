@@ -15,6 +15,7 @@ Veri modeli, Supabase'e (PostgreSQL) geçişte tablolar birebir oluşturulabilec
 erDiagram
     academies ||--o{ profiles : ""
     profiles ||--o| mentor_details : ""
+    profiles ||--o| mentee_details : ""
     profiles ||--o{ availability_slots : ""
     profiles ||--o{ mentorship_requests : ""
     profiles ||--o{ sessions : ""
@@ -38,17 +39,19 @@ erDiagram
 
 ### profiles
 
-| Alan         | Tip         | Açıklama                                                                           |
-| ------------ | ----------- | ---------------------------------------------------------------------------------- |
-| `id`         | uuid        |                                                                                    |
-| `academy_id` | uuid        | → `academies.id`                                                                   |
-| `role`       | text        | `super_admin` / `academy_admin` / `mentor` / `mentee`                              |
-| `first_name` | text        |                                                                                    |
-| `last_name`  | text        |                                                                                    |
-| `email`      | text        |                                                                                    |
-| `avatar_url` | text        | Profil fotoğrafı. Yoksa baş harfler gösterilir.                                    |
-| `status`     | text        | `active` / `inactive`. Pasif kullanıcı giriş yapamaz. Alan yoksa `active` sayılır. |
-| `created_at` | timestamptz |                                                                                    |
+| Alan           | Tip         | Açıklama                                                                           |
+| -------------- | ----------- | ---------------------------------------------------------------------------------- |
+| `id`           | uuid        |                                                                                    |
+| `academy_id`   | uuid        | → `academies.id`                                                                   |
+| `role`         | text        | `super_admin` / `academy_admin` / `mentor` / `mentee`                              |
+| `first_name`   | text        |                                                                                    |
+| `last_name`    | text        |                                                                                    |
+| `email`        | text        |                                                                                    |
+| `avatar_url`   | text        | Profil fotoğrafı. Yoksa baş harfler gösterilir.                                    |
+| `status`       | text        | `active` / `inactive`. Pasif kullanıcı giriş yapamaz. Alan yoksa `active` sayılır. |
+| `linkedin_url` | text        | LinkedIn profil adresi (opsiyonel)                                                 |
+| `github_url`   | text        | GitHub profil adresi (opsiyonel)                                                   |
+| `created_at`   | timestamptz |                                                                                    |
 
 ### mentor_details
 
@@ -61,8 +64,22 @@ erDiagram
 | `bio`              | text        |                                                  |
 | `experience_years` | int         | Deneyim (yıl)                                    |
 | `title`            | text        | Ünvan                                            |
+| `company`          | text        | Şirket (opsiyonel)                               |
 | `max_mentees`      | int         | Kontenjan: aynı anda alabileceği en fazla mentee |
 | `created_at`       | timestamptz |                                                  |
+
+### mentee_details
+
+| Alan          | Tip         | Açıklama                                 |
+| ------------- | ----------- | ---------------------------------------- |
+| `id`          | uuid        |                                          |
+| `academy_id`  | uuid        | → `academies.id`                         |
+| `profile_id`  | uuid        | → `profiles.id` (rolü mentee)            |
+| `bio`         | text        | Kısa bio (opsiyonel)                     |
+| `interests`   | text[]      | İlgi alanları                            |
+| `level`       | text        | `beginner` / `intermediate` / `advanced` |
+| `career_goal` | text        | Kariyer hedefi (opsiyonel)               |
+| `created_at`  | timestamptz |                                          |
 
 ### availability_slots
 
@@ -162,6 +179,7 @@ erDiagram
 | `academies.json`           | 2                        |
 | `profiles.json`            | 21 (6 mentor, 15 mentee) |
 | `mentor_details.json`      | 6                        |
+| `mentee_details.json`      | 15                       |
 | `availability_slots.json`  | 10                       |
 | `mentorship_requests.json` | 14                       |
 | `sessions.json`            | 65                       |

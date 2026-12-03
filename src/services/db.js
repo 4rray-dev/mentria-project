@@ -6,6 +6,7 @@ import academies from '../mocks/academies.json'
 import availabilitySlots from '../mocks/availability_slots.json'
 import goals from '../mocks/goals.json'
 import invitations from '../mocks/invitations.json'
+import menteeDetails from '../mocks/mentee_details.json'
 import mentorDetails from '../mocks/mentor_details.json'
 import mentorshipRequests from '../mocks/mentorship_requests.json'
 import milestones from '../mocks/milestones.json'
@@ -20,6 +21,7 @@ const seedData = {
   availability_slots: availabilitySlots,
   goals,
   invitations,
+  mentee_details: menteeDetails,
   mentor_details: mentorDetails,
   mentorship_requests: mentorshipRequests,
   milestones,
