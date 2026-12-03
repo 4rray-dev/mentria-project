@@ -10,6 +10,7 @@ import Register from '../pages/auth/Register.jsx'
 import MentorDetail from '../pages/mentee/MentorDetail.jsx'
 import MentorList from '../pages/mentee/MentorList.jsx'
 import MyRequests from '../pages/mentee/MyRequests.jsx'
+import Availability from '../pages/mentor/Availability.jsx'
 import IncomingRequests from '../pages/mentor/IncomingRequests.jsx'
 import EditProfile from '../pages/profile/EditProfile.jsx'
 import Profile from '../pages/profile/Profile.jsx'
@@ -131,10 +132,7 @@ function AppRoutes() {
           <Route element={<ProtectedRoute roles={[MENTOR]} />}>
             <Route path="/mentor" element={<Placeholder title="Ana Sayfa" task="FE-31" />} />
             <Route path="/mentor/requests" element={<IncomingRequests />} />
-            <Route
-              path="/mentor/availability"
-              element={<Placeholder title="Müsaitliğim" task="FE-19" />}
-            />
+            <Route path="/mentor/availability" element={<Availability />} />
           </Route>
 
           {/* Akademi Yöneticisi */}
