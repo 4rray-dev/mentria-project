@@ -80,7 +80,7 @@ function KpiGrid({ kpis }) {
         icon="mentee"
         label="Katılmadı (no-show)"
         value={kpis.noShow}
-        hint={kpis.noShow === null ? 'Katılım takibi FE-24 ile gelecek' : undefined}
+        hint={kpis.noShow === null ? 'Henüz katılım kaydı yok' : undefined}
       />
       <KpiCard
         icon="handshake"
@@ -108,7 +108,7 @@ function KpiGrid({ kpis }) {
         value={kpis.ratingAverage === null ? null : `${formatRating(kpis.ratingAverage)} / 5`}
         hint={
           kpis.ratingAverage === null
-            ? 'Görüşme puanları FE-24 ile gelecek'
+            ? 'Henüz puanlanmış görüşme yok'
             : `${kpis.ratingCount} görüşme puanı`
         }
       />
