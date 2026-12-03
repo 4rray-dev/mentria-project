@@ -11,6 +11,7 @@
     "company": "Pixelhane Yazılım",
     "session_duration_minutes": 45,
     "blocked_dates": [],
+    "meeting_url": "https://meet.google.com/kzy-elfs-hnt",
     "created_at": "2026-08-12T07:00:00.000Z"
   },
   {
@@ -25,6 +26,7 @@
     "company": "Bulutsu Teknoloji",
     "session_duration_minutes": 60,
     "blocked_dates": [],
+    "meeting_url": "https://meet.google.com/bdm-krtq-pzx",
     "created_at": "2026-08-12T07:00:00.000Z"
   },
   {
@@ -39,6 +41,7 @@
     "company": "Atölye Tasarım",
     "session_duration_minutes": 30,
     "blocked_dates": [],
+    "meeting_url": "https://zoom.us/j/84213579021",
     "created_at": "2026-08-14T07:00:00.000Z"
   },
   {
@@ -53,6 +56,7 @@
     "company": "Veriyolu Analitik",
     "session_duration_minutes": 60,
     "blocked_dates": [],
+    "meeting_url": "https://meet.google.com/vrt-kerm-ozt",
     "created_at": "2026-08-18T07:00:00.000Z"
   },
   {
@@ -67,6 +71,7 @@
     "company": "Ege Veri Laboratuvarı",
     "session_duration_minutes": 45,
     "blocked_dates": [],
+    "meeting_url": "https://zoom.us/j/73019284456",
     "created_at": "2026-08-19T07:00:00.000Z"
   },
   {
@@ -81,6 +86,7 @@
     "company": "Akış Mühendislik",
     "session_duration_minutes": 30,
     "blocked_dates": [],
+    "meeting_url": null,
     "created_at": "2026-08-21T07:00:00.000Z"
   }
 ]

@@ -32,6 +32,14 @@ const dateText = new Intl.DateTimeFormat('tr-TR', {
 })
 const fromDateKey = (key) => new Date(`${key}T00:00:00`)
 
+function isWebUrl(text) {
+  try {
+    return ['http:', 'https:'].includes(new URL(text).protocol)
+  } catch {
+    return false
+  }
+}
+
 /* ---------- Veri ve işlemler ---------- */
 
 async function loadAvailability(academyId, mentorId) {
@@ -84,7 +92,9 @@ export default function Availability() {
   const [rangeError, setRangeError] = useState()
   const [blockDate, setBlockDate] = useState('')
   const [blockError, setBlockError] = useState()
-  const [busy, setBusy] = useState(null) // 'duration' | 'range' | 'block' | aralık/tarih anahtarı
+  const [linkDraft, setLinkDraft] = useState(null) // null → kayıtlı link gösterilir
+  const [linkError, setLinkError] = useState()
+  const [busy, setBusy] = useState(null) // 'duration' | 'range' | 'block' | 'link' | aralık/tarih anahtarı
 
   useEffect(() => {
     let ignore = false
@@ -236,6 +246,30 @@ export default function Availability() {
       'Tarih açılamadı.',
     )
 
+  // Görüşme linki (Meet / Zoom): yeni randevulara kopyalanır (FE-21)
+  const savedLink = details?.meeting_url ?? ''
+  const linkValue = linkDraft ?? savedLink
+  const saveMeetingLink = (event) => {
+    event.preventDefault()
+    const link = linkValue.trim()
+    const error =
+      link && !isWebUrl(link)
+        ? 'Geçerli bir bağlantı gir (ör. https://meet.google.com/abc-defg-hij).'
+        : undefined
+    setLinkError(error)
+    if (error) return
+
+    run(
+      'link',
+      async () => {
+        await updateDetails({ meeting_url: link || null })
+        setLinkDraft(null)
+        toast.success(link ? 'Görüşme linkin kaydedildi.' : 'Görüşme linkin kaldırıldı.')
+      },
+      'Görüşme linki kaydedilemedi.',
+    )
+  }
+
   const weekEnd = addDays(weekStart, 6)
 
   return (
@@ -258,6 +292,34 @@ export default function Availability() {
             ))}
           </div>
         </fieldset>
+      </Card>
+
+      <Card>
+        <form noValidate onSubmit={saveMeetingLink} className="space-y-4">
+          <h2 className="text-h3">Görüşme linkim</h2>
+          <Input
+            id="meeting-url"
+            label="Meet / Zoom linki"
+            type="url"
+            inputMode="url"
+            placeholder="https://meet.google.com/abc-defg-hij"
+            hint="Mentee'lerin yeni randevularına otomatik eklenir."
+            value={linkValue}
+            error={linkError}
+            onChange={(event) => {
+              setLinkDraft(event.target.value)
+              setLinkError(undefined)
+            }}
+          />
+          <Button
+            type="submit"
+            variant="secondary"
+            loading={busy === 'link'}
+            disabled={linkValue.trim() === savedLink}
+          >
+            Linki kaydet
+          </Button>
+        </form>
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">

@@ -67,6 +67,7 @@ erDiagram
 | `company`                  | text        | Şirket (opsiyonel)                                                                                                 |
 | `session_duration_minutes` | int         | Görüşme süresi: `30` / `45` / `60`. Müsaitlik aralıkları bu süreye göre slotlara bölünür. Alan yoksa `60` sayılır. |
 | `blocked_dates`            | date[]      | Mentorun kapattığı günler (izin). Bu tarihlerde slot gösterilmez. Alan yoksa boş liste sayılır.                    |
+| `meeting_url`              | text        | Mentorun görüşme linki (Meet / Zoom). Yeni randevulara kopyalanır. Opsiyonel                                       |
 | `max_mentees`              | int         | Kontenjan: aynı anda alabileceği en fazla mentee                                                                   |
 | `created_at`               | timestamptz |                                                                                                                    |
 
@@ -113,16 +114,19 @@ erDiagram
 
 ### sessions
 
-| Alan           | Tip         | Açıklama                                |
-| -------------- | ----------- | --------------------------------------- |
-| `id`           | uuid        |                                         |
-| `academy_id`   | uuid        | → `academies.id`                        |
-| `mentor_id`    | uuid        | → `profiles.id`                         |
-| `mentee_id`    | uuid        | → `profiles.id`                         |
-| `scheduled_at` | timestamptz | Görüşme zamanı                          |
-| `topic`        | text        | Konu                                    |
-| `status`       | text        | `scheduled` / `completed` / `cancelled` |
-| `created_at`   | timestamptz |                                         |
+| Alan               | Tip         | Açıklama                                                                     |
+| ------------------ | ----------- | ---------------------------------------------------------------------------- |
+| `id`               | uuid        |                                                                              |
+| `academy_id`       | uuid        | → `academies.id`                                                             |
+| `mentor_id`        | uuid        | → `profiles.id`                                                              |
+| `mentee_id`        | uuid        | → `profiles.id`                                                              |
+| `scheduled_at`     | timestamptz | Görüşme zamanı (başlangıç)                                                   |
+| `topic`            | text        | Konu                                                                         |
+| `duration_minutes` | int         | Görüşme süresi (dk). Randevu anındaki mentor süresi. Alan yoksa `60` sayılır |
+| `mentee_note`      | text        | Mentee'nin randevu notu (opsiyonel)                                          |
+| `meeting_url`      | text        | Görüşme linki (Meet / Zoom). Opsiyonel                                       |
+| `status`           | text        | `scheduled` / `completed` / `cancelled`                                      |
+| `created_at`       | timestamptz |                                                                              |
 
 ### session_notes
 

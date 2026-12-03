@@ -8,6 +8,7 @@ import StyleGuide from '../pages/StyleGuide.jsx'
 import ForgotPassword from '../pages/auth/ForgotPassword.jsx'
 import Login from '../pages/auth/Login.jsx'
 import Register from '../pages/auth/Register.jsx'
+import BookSession from '../pages/mentee/BookSession.jsx'
 import MentorDetail from '../pages/mentee/MentorDetail.jsx'
 import MentorList from '../pages/mentee/MentorList.jsx'
 import MyRequests from '../pages/mentee/MyRequests.jsx'
@@ -126,7 +127,7 @@ function AppRoutes() {
             <Route path="/mentee/mentors" element={<MentorList />} />
             <Route path="/mentee/mentors/:id" element={<MentorDetail />} />
             <Route path="/mentee/requests" element={<MyRequests />} />
-            <Route path="/mentee/book" element={<Placeholder title="Randevu Al" task="FE-21" />} />
+            <Route path="/mentee/book" element={<BookSession />} />
           </Route>
 
           {/* Mentor */}

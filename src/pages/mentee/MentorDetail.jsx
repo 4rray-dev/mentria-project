@@ -152,9 +152,17 @@ export default function MentorDetail() {
             Mentee: {mentor.menteeCount} / {mentor.capacity}
           </p>
           {mentor.isMyMentor ? (
-            <Button variant="secondary" disabled>
-              Mentorun
-            </Button>
+            <div className="flex flex-wrap gap-2 md:justify-end">
+              <Button variant="secondary" disabled>
+                Mentorun
+              </Button>
+              <Link
+                to={`/mentee/book?mentor=${mentor.id}`}
+                className="inline-flex h-11 items-center rounded-full bg-brand px-6 font-bold text-on-brand transition hover:brightness-95 focus-ring"
+              >
+                Randevu al
+              </Link>
+            </div>
           ) : mentor.hasPendingRequest ? (
             <Button variant="secondary" disabled>
               Talep gönderildi
