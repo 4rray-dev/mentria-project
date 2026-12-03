@@ -97,16 +97,19 @@ erDiagram
 
 ### mentorship_requests
 
-| Alan               | Tip         | Açıklama                              |
-| ------------------ | ----------- | ------------------------------------- |
-| `id`               | uuid        |                                       |
-| `academy_id`       | uuid        | → `academies.id`                      |
-| `mentee_id`        | uuid        | → `profiles.id`                       |
-| `mentor_id`        | uuid        | → `profiles.id`                       |
-| `message`          | text        |                                       |
-| `status`           | text        | `pending` / `accepted` / `rejected`   |
-| `rejection_reason` | text        | Reddederken yazılan opsiyonel gerekçe |
-| `created_at`       | timestamptz |                                       |
+| Alan               | Tip         | Açıklama                                                                                                               |
+| ------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `id`               | uuid        |                                                                                                                        |
+| `academy_id`       | uuid        | → `academies.id`                                                                                                       |
+| `mentee_id`        | uuid        | → `profiles.id`                                                                                                        |
+| `mentor_id`        | uuid        | → `profiles.id`                                                                                                        |
+| `message`          | text        |                                                                                                                        |
+| `status`           | text        | `pending` / `accepted` / `rejected` / `ended`. `accepted` = aktif eşleşme, `ended` = yöneticinin sonlandırdığı eşleşme |
+| `rejection_reason` | text        | Reddederken yazılan opsiyonel gerekçe                                                                                  |
+| `accepted_at`      | timestamptz | Eşleşmenin başladığı an. Yoksa `created_at` kullanılır                                                                 |
+| `ended_at`         | timestamptz | Eşleşmenin sonlandırıldığı an                                                                                          |
+| `end_reason`       | text        | Sonlandırma gerekçesi (zorunlu)                                                                                        |
+| `created_at`       | timestamptz |                                                                                                                        |
 
 ### sessions
 

@@ -13,6 +13,7 @@ const presets = {
   pending: { label: 'Beklemede', tone: 'warning' },
   accepted: { label: 'Onaylandı', tone: 'success' },
   rejected: { label: 'Reddedildi', tone: 'danger' },
+  ended: { label: 'Sonlandırıldı', tone: 'neutral' },
   scheduled: { label: 'Planlandı', tone: 'brand' },
   completed: { label: 'Tamamlandı', tone: 'success' },
   cancelled: { label: 'İptal edildi', tone: 'neutral' },

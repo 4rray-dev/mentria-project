@@ -2,6 +2,7 @@ import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
 import PublicLayout from '../layouts/PublicLayout.jsx'
 import AdminDashboard from '../pages/admin/AdminDashboard.jsx'
+import Matches from '../pages/admin/Matches.jsx'
 import Users from '../pages/admin/Users.jsx'
 import StyleGuide from '../pages/StyleGuide.jsx'
 import ForgotPassword from '../pages/auth/ForgotPassword.jsx'
@@ -139,10 +140,7 @@ function AppRoutes() {
           <Route element={<ProtectedRoute roles={[ACADEMY_ADMIN]} />}>
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/admin/users" element={<Users />} />
-            <Route
-              path="/admin/matches"
-              element={<Placeholder title="Eşleşmeler" task="FE-20" />}
-            />
+            <Route path="/admin/matches" element={<Matches />} />
             <Route
               path="/admin/settings"
               element={<Placeholder title="Akademi Ayarları" task="FE-32" />}
