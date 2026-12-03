@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { Avatar, EmptyState, Icon3D, Table } from '../../components/ui'
+import { useDataTable } from '../../hooks/useDataTable.js'
 
-const collator = new Intl.Collator('tr')
 const formatRating = (value) => value.toLocaleString('tr', { minimumFractionDigits: 1 })
 
 const columns = [
@@ -57,7 +57,13 @@ const columns = [
  */
 export default function MentorPerformanceTable({ rows }) {
   const headingId = useId()
-  const sortedRows = [...rows].sort((a, b) => collator.compare(a.name, b.name))
+  // Sıralama ok işaretiyle baştan görünsün: varsayılan isme göre A→Z (sayfalama yok, mentor sayısı az)
+  const table = useDataTable({
+    rows,
+    columns,
+    pageSize: Math.max(rows.length, 1),
+    initialSort: { key: 'name', direction: 'asc' },
+  })
 
   return (
     <section className="space-y-3" aria-labelledby={headingId}>
@@ -71,7 +77,9 @@ export default function MentorPerformanceTable({ rows }) {
       </div>
       <Table
         columns={columns}
-        rows={sortedRows}
+        rows={table.rows}
+        sort={table.sort}
+        onSortChange={table.setSort}
         caption="Mentor performans tablosu"
         emptyState={
           <EmptyState
