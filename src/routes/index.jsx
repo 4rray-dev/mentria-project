@@ -150,9 +150,7 @@ function AppRoutes() {
           </Route>
 
           {/* Raporlar: Akademi Yöneticisi + Süper Admin */}
-          <Route element={<ProtectedRoute roles={[ACADEMY_ADMIN, SUPER_ADMIN]} />}>
-            <Route path="/admin/reports" element={<Placeholder title="Raporlar" task="FE-22" />} />
-          </Route>
+          <Route path="/admin/reports" element={<Reports />} />
 
           {/* Süper Admin */}
           <Route element={<ProtectedRoute roles={[SUPER_ADMIN]} />}>
