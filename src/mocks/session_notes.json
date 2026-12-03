@@ -4,6 +4,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-001",
     "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "action_items": "Haftaya kadar portfolyo sayfasını yayına al.",
+    "rating": 4,
     "created_at": "2026-09-07T16:30:00.000Z"
   },
   {
@@ -11,6 +13,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-002",
     "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "action_items": "İki mülakat sorusunu yazılı olarak hazırla.",
+    "rating": 5,
     "created_at": "2026-09-08T17:30:00.000Z"
   },
   {
@@ -18,6 +22,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-003",
     "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "action_items": "Konuşulan konuyla ilgili küçük bir örnek proje yap.",
+    "rating": 4,
     "created_at": "2026-09-10T17:30:00.000Z"
   },
   {
@@ -25,6 +31,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-004",
     "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "action_items": null,
+    "rating": 3,
     "created_at": "2026-09-15T18:30:00.000Z"
   },
   {
@@ -32,6 +40,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-005",
     "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "action_items": "Okuma listesindeki ilk bölümü bitir.",
+    "rating": 5,
     "created_at": "2026-09-16T18:30:00.000Z"
   },
   {
@@ -39,6 +49,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-006",
     "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "action_items": "Kodunu GitHub'a yükleyip linkini paylaş.",
+    "rating": 4,
     "created_at": "2026-09-19T08:30:00.000Z"
   },
   {
@@ -46,6 +58,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-007",
     "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "action_items": null,
+    "rating": 5,
     "created_at": "2026-09-19T09:30:00.000Z"
   },
   {
@@ -53,6 +67,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-008",
     "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "action_items": "Bir sonraki görüşmeye kadar hedef adımlarını güncelle.",
+    "rating": 4,
     "created_at": "2026-09-21T16:30:00.000Z"
   },
   {
@@ -60,6 +76,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-009",
     "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "action_items": "Haftaya kadar portfolyo sayfasını yayına al.",
+    "rating": 3,
     "created_at": "2026-09-22T17:30:00.000Z"
   },
   {
@@ -67,6 +85,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-010",
     "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "action_items": "İki mülakat sorusunu yazılı olarak hazırla.",
+    "rating": 5,
     "created_at": "2026-09-24T17:30:00.000Z"
   },
   {
@@ -74,6 +94,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-011",
     "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "action_items": "Konuşulan konuyla ilgili küçük bir örnek proje yap.",
+    "rating": 4,
     "created_at": "2026-09-26T09:30:00.000Z"
   },
   {
@@ -81,6 +103,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-012",
     "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "action_items": null,
+    "rating": 4,
     "created_at": "2026-09-29T18:30:00.000Z"
   },
   {
@@ -88,6 +112,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-013",
     "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "action_items": "Okuma listesindeki ilk bölümü bitir.",
+    "rating": 5,
     "created_at": "2026-09-30T18:30:00.000Z"
   },
   {
@@ -95,6 +121,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-014",
     "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "action_items": "Kodunu GitHub'a yükleyip linkini paylaş.",
+    "rating": 4,
     "created_at": "2026-10-03T08:30:00.000Z"
   },
   {
@@ -102,6 +130,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-015",
     "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "action_items": null,
+    "rating": 3,
     "created_at": "2026-10-03T09:30:00.000Z"
   },
   {
@@ -109,6 +139,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-017",
     "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "action_items": "Bir sonraki görüşmeye kadar hedef adımlarını güncelle.",
+    "rating": 5,
     "created_at": "2026-10-05T17:30:00.000Z"
   },
   {
@@ -116,6 +148,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-018",
     "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "action_items": "Haftaya kadar portfolyo sayfasını yayına al.",
+    "rating": 4,
     "created_at": "2026-10-06T17:30:00.000Z"
   },
   {
@@ -123,6 +157,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-019",
     "content": "Mevcut seviye, beklentiler ve önümüzdeki üç ayın hedefleri konuşuldu.",
+    "action_items": "İki mülakat sorusunu yazılı olarak hazırla.",
+    "rating": 5,
     "created_at": "2026-10-07T16:30:00.000Z"
   },
   {
@@ -130,6 +166,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-020",
     "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "action_items": "Konuşulan konuyla ilgili küçük bir örnek proje yap.",
+    "rating": 4,
     "created_at": "2026-10-08T17:30:00.000Z"
   },
   {
@@ -137,6 +175,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-021",
     "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "action_items": null,
+    "rating": 3,
     "created_at": "2026-10-10T09:30:00.000Z"
   },
   {
@@ -144,6 +184,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-022",
     "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "action_items": "Okuma listesindeki ilk bölümü bitir.",
+    "rating": 5,
     "created_at": "2026-10-13T18:30:00.000Z"
   },
   {
@@ -151,6 +193,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-023",
     "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "action_items": "Kodunu GitHub'a yükleyip linkini paylaş.",
+    "rating": 4,
     "created_at": "2026-10-14T18:30:00.000Z"
   },
   {
@@ -158,6 +202,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-024",
     "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "action_items": null,
+    "rating": 4,
     "created_at": "2026-10-17T08:30:00.000Z"
   },
   {
@@ -165,6 +211,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-026",
     "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "action_items": "Bir sonraki görüşmeye kadar hedef adımlarını güncelle.",
+    "rating": 5,
     "created_at": "2026-10-19T16:30:00.000Z"
   },
   {
@@ -172,6 +220,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-027",
     "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "action_items": "Haftaya kadar portfolyo sayfasını yayına al.",
+    "rating": 4,
     "created_at": "2026-10-19T17:30:00.000Z"
   },
   {
@@ -179,6 +229,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-029",
     "content": "Hedeflere göre haftalık çalışma planı oluşturuldu ve kaynaklar paylaşıldı.",
+    "action_items": "İki mülakat sorusunu yazılı olarak hazırla.",
+    "rating": 3,
     "created_at": "2026-10-21T16:30:00.000Z"
   },
   {
@@ -186,6 +238,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-030",
     "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "action_items": "Konuşulan konuyla ilgili küçük bir örnek proje yap.",
+    "rating": 5,
     "created_at": "2026-10-22T17:30:00.000Z"
   },
   {
@@ -193,6 +247,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-031",
     "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "action_items": null,
+    "rating": 4,
     "created_at": "2026-10-24T09:30:00.000Z"
   },
   {
@@ -200,6 +256,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-032",
     "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "action_items": "Okuma listesindeki ilk bölümü bitir.",
+    "rating": 5,
     "created_at": "2026-10-27T18:30:00.000Z"
   },
   {
@@ -207,6 +265,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-033",
     "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "action_items": "Kodunu GitHub'a yükleyip linkini paylaş.",
+    "rating": 4,
     "created_at": "2026-10-28T18:30:00.000Z"
   },
   {
@@ -214,6 +274,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-034",
     "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "action_items": null,
+    "rating": 3,
     "created_at": "2026-10-31T08:30:00.000Z"
   },
   {
@@ -221,6 +283,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-035",
     "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "action_items": "Bir sonraki görüşmeye kadar hedef adımlarını güncelle.",
+    "rating": 5,
     "created_at": "2026-10-31T09:30:00.000Z"
   },
   {
@@ -228,6 +292,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-036",
     "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "action_items": "Haftaya kadar portfolyo sayfasını yayına al.",
+    "rating": 4,
     "created_at": "2026-11-02T16:30:00.000Z"
   },
   {
@@ -235,6 +301,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-037",
     "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "action_items": "İki mülakat sorusunu yazılı olarak hazırla.",
+    "rating": 4,
     "created_at": "2026-11-02T17:30:00.000Z"
   },
   {
@@ -242,6 +310,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-038",
     "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "action_items": "Konuşulan konuyla ilgili küçük bir örnek proje yap.",
+    "rating": 5,
     "created_at": "2026-11-03T17:30:00.000Z"
   },
   {
@@ -249,6 +319,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-039",
     "content": "Mentee’nin projesi birlikte incelendi, iyileştirme noktaları belirlendi.",
+    "action_items": null,
+    "rating": 4,
     "created_at": "2026-11-04T16:30:00.000Z"
   },
   {
@@ -256,6 +328,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-040",
     "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "action_items": "Okuma listesindeki ilk bölümü bitir.",
+    "rating": 3,
     "created_at": "2026-11-05T17:30:00.000Z"
   },
   {
@@ -263,6 +337,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-041",
     "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "action_items": "Kodunu GitHub'a yükleyip linkini paylaş.",
+    "rating": 5,
     "created_at": "2026-11-07T09:30:00.000Z"
   },
   {
@@ -270,6 +346,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-042",
     "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "action_items": null,
+    "rating": 4,
     "created_at": "2026-11-10T18:30:00.000Z"
   },
   {
@@ -277,6 +355,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-043",
     "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "action_items": "Bir sonraki görüşmeye kadar hedef adımlarını güncelle.",
+    "rating": 5,
     "created_at": "2026-11-11T18:30:00.000Z"
   },
   {
@@ -284,6 +364,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-044",
     "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "action_items": "Haftaya kadar portfolyo sayfasını yayına al.",
+    "rating": 4,
     "created_at": "2026-11-14T08:30:00.000Z"
   },
   {
@@ -291,6 +373,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-045",
     "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "action_items": "İki mülakat sorusunu yazılı olarak hazırla.",
+    "rating": 3,
     "created_at": "2026-11-14T09:30:00.000Z"
   },
   {
@@ -298,6 +382,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-046",
     "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "action_items": "Konuşulan konuyla ilgili küçük bir örnek proje yap.",
+    "rating": 5,
     "created_at": "2026-11-16T16:30:00.000Z"
   },
   {
@@ -305,6 +391,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-047",
     "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "action_items": null,
+    "rating": 4,
     "created_at": "2026-11-16T17:30:00.000Z"
   },
   {
@@ -312,6 +400,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-048",
     "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "action_items": "Okuma listesindeki ilk bölümü bitir.",
+    "rating": 4,
     "created_at": "2026-11-17T17:30:00.000Z"
   },
   {
@@ -319,6 +409,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-049",
     "content": "Önceki görüşmeden bu yana yapılanlar gözden geçirildi, eksikler konuşuldu.",
+    "action_items": "Kodunu GitHub'a yükleyip linkini paylaş.",
+    "rating": 5,
     "created_at": "2026-11-18T16:30:00.000Z"
   },
   {
@@ -326,6 +418,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-050",
     "content": "Deneme mülakatı yapıldı, güçlü ve gelişmeye açık yönler konuşuldu.",
+    "action_items": null,
+    "rating": 4,
     "created_at": "2026-11-19T17:30:00.000Z"
   },
   {
@@ -333,6 +427,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-052",
     "content": "Deneme mülakatı yapıldı, güçlü ve gelişmeye açık yönler konuşuldu.",
+    "action_items": "Bir sonraki görüşmeye kadar hedef adımlarını güncelle.",
+    "rating": 3,
     "created_at": "2026-11-24T18:30:00.000Z"
   },
   {
@@ -340,6 +436,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-053",
     "content": "Deneme mülakatı yapıldı, güçlü ve gelişmeye açık yönler konuşuldu.",
+    "action_items": "Haftaya kadar portfolyo sayfasını yayına al.",
+    "rating": 5,
     "created_at": "2026-11-25T18:30:00.000Z"
   },
   {
@@ -347,6 +445,8 @@
     "academy_id": "acd-01",
     "session_id": "ses-054",
     "content": "Deneme mülakatı yapıldı, güçlü ve gelişmeye açık yönler konuşuldu.",
+    "action_items": "İki mülakat sorusunu yazılı olarak hazırla.",
+    "rating": 4,
     "created_at": "2026-11-28T08:30:00.000Z"
   },
   {
@@ -354,6 +454,8 @@
     "academy_id": "acd-02",
     "session_id": "ses-055",
     "content": "Portfolyodaki projelerin anlatımı ve CV düzeni üzerinden geçildi.",
+    "action_items": "Konuşulan konuyla ilgili küçük bir örnek proje yap.",
+    "rating": 5,
     "created_at": "2026-11-28T09:30:00.000Z"
   }
 ]

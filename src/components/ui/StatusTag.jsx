@@ -17,6 +17,7 @@ const presets = {
   scheduled: { label: 'Planlandı', tone: 'brand' },
   completed: { label: 'Tamamlandı', tone: 'success' },
   cancelled: { label: 'İptal edildi', tone: 'neutral' },
+  no_show: { label: 'Katılmadı', tone: 'danger' },
 }
 
 /**
