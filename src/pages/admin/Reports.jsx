@@ -2,18 +2,31 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Card, EmptyState, Icon3D, Skeleton } from '../../components/ui'
 import KpiCard from '../../features/admin/KpiCard.jsx'
+import AtRiskTable from '../../features/reports/AtRiskTable.jsx'
+import MentorPerformanceTable from '../../features/reports/MentorPerformanceTable.jsx'
 import ReportFilters from '../../features/reports/ReportFilters.jsx'
+import GoalCompletionChart from '../../features/reports/charts/GoalCompletionChart.jsx'
+import MentorLoadChart from '../../features/reports/charts/MentorLoadChart.jsx'
+import SessionStatusChart from '../../features/reports/charts/SessionStatusChart.jsx'
+import WeeklySessionsChart from '../../features/reports/charts/WeeklySessionsChart.jsx'
 import { useAuth } from '../../hooks/useAuth.js'
 import { toast } from '../../hooks/useToast.js'
 import { findAcrossAcademies } from '../../services/db.js'
 import { getGoals } from '../../services/goals.js'
 import { getMentorDetails } from '../../services/mentorDetails.js'
+import { getRequests } from '../../services/mentorshipRequests.js'
 import { getMilestones } from '../../services/milestones.js'
 import { getProfiles } from '../../services/profiles.js'
 import { getSessionNotes } from '../../services/sessionNotes.js'
 import { getSessions } from '../../services/sessions.js'
 import {
+  computeAtRiskMentees,
+  computeGoalCompletionByExpertise,
+  computeMentorLoad,
+  computeMentorPerformance,
   computeReportKpis,
+  computeStatusDistribution,
+  computeWeeklyTrend,
   expertiseOptions,
   formatRange,
   parseReportFilters,
@@ -28,15 +41,17 @@ const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 /* ---------- Veri ---------- */
 
 async function loadReportData(academyId) {
-  const [profiles, mentorDetails, sessions, sessionNotes, goals, milestones] = await Promise.all([
-    getProfiles(academyId),
-    getMentorDetails(academyId),
-    getSessions(academyId),
-    getSessionNotes(academyId),
-    getGoals(academyId),
-    getMilestones(academyId),
-  ])
-  return { profiles, mentorDetails, sessions, sessionNotes, goals, milestones }
+  const [profiles, mentorDetails, sessions, sessionNotes, goals, milestones, requests] =
+    await Promise.all([
+      getProfiles(academyId),
+      getMentorDetails(academyId),
+      getSessions(academyId),
+      getSessionNotes(academyId),
+      getGoals(academyId),
+      getMilestones(academyId),
+      getRequests(academyId),
+    ])
+  return { profiles, mentorDetails, sessions, sessionNotes, goals, milestones, requests }
 }
 
 // Süper admin tüm akademilerin raporunu görebilir (sayfa haritası · Karar 3)
@@ -61,6 +76,31 @@ function ReportsSkeleton() {
       ))}
     </div>
   )
+}
+
+function ChartsSkeleton() {
+  return (
+    <div className="grid gap-4 lg:grid-cols-2" aria-busy="true">
+      {Array.from({ length: 4 }, (_, index) => (
+        <Card key={index} className="space-y-4">
+          <Skeleton className="h-5 w-48" />
+          <Skeleton className="h-56 w-full" />
+        </Card>
+      ))}
+    </div>
+  )
+}
+
+// Grafik ve tablo verileri: KPI'larla aynı filtre ve aralıktan hesaplanır
+function buildReportDetails(data, filters, now) {
+  return {
+    weekly: computeWeeklyTrend(data, filters, now),
+    statuses: computeStatusDistribution(data, filters, now),
+    mentorLoad: computeMentorLoad(data, filters, now),
+    goalsByExpertise: computeGoalCompletionByExpertise(data, filters, now),
+    mentorPerformance: computeMentorPerformance(data, filters, now),
+    atRisk: computeAtRiskMentees(data, filters, now),
+  }
 }
 
 function KpiGrid({ kpis }) {
@@ -190,6 +230,7 @@ export default function Reports() {
 
   // Filtre her değiştiğinde tüm değerler yeniden hesaplanır (hesap hafif, bellekleme gerekmiyor)
   const kpis = ready ? computeReportKpis(ready.data, filters, ready.now) : null
+  const details = ready ? buildReportDetails(ready.data, filters, ready.now) : null
 
   const setFilters = (next) => {
     const params = toSearchParams({ ...next, academy: isSuperAdmin ? next.academy : '' })
@@ -234,6 +275,27 @@ export default function Reports() {
             </p>
             {kpis ? <KpiGrid kpis={kpis} /> : <ReportsSkeleton />}
           </div>
+
+          <div className="space-y-3">
+            <h2 className="text-h3">Grafikler</h2>
+            {details ? (
+              <div className="grid gap-4 lg:grid-cols-2">
+                <WeeklySessionsChart weeks={details.weekly} />
+                <SessionStatusChart items={details.statuses} />
+                <MentorLoadChart mentors={details.mentorLoad} />
+                <GoalCompletionChart groups={details.goalsByExpertise} />
+              </div>
+            ) : (
+              <ChartsSkeleton />
+            )}
+          </div>
+
+          {details && (
+            <>
+              <MentorPerformanceTable rows={details.mentorPerformance} />
+              <AtRiskTable rows={details.atRisk} />
+            </>
+          )}
         </>
       )}
     </section>

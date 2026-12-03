@@ -203,3 +203,248 @@ export function computeReportKpis(data, filters, now) {
     ratingCount: ratings.length,
   }
 }
+
+/* ---------- Grafikler ve tablolar (FE-25) ---------- */
+
+// Bu kadar gündür tamamlanmış görüşmesi olmayan eşleşmiş mentee "risk altında" (FE-15 dashboard ile aynı eşik)
+export const AT_RISK_DAYS = 14
+// Adımlarda bitiş tarihi alanı yok: tarihi (due_date) varsa o, yoksa oluşturulduktan bu kadar gün sonra
+// hâlâ yapılacak / devam ediyor durumundaki adım "gecikmiş" sayılır
+export const OVERDUE_STEP_DAYS = 30
+
+const DAY_MS = 24 * 60 * 60 * 1000
+const MATCH_ACCEPTED = 'accepted'
+
+export const SESSION_STATUS_LABELS = {
+  [SESSION_STATUS.COMPLETED]: 'Tamamlandı',
+  [SESSION_STATUS.SCHEDULED]: 'Planlı',
+  [SESSION_STATUS.CANCELLED]: 'İptal',
+  [SESSION_STATUS.NO_SHOW]: 'Katılmadı',
+}
+
+const weekLabel = new Intl.DateTimeFormat('tr', { day: 'numeric', month: 'short' })
+const profileName = (profile) => `${profile.first_name} ${profile.last_name}`
+
+// Aralık + mentor/uzmanlık filtresine uyan görüşmeler (KPI'lar ile aynı kapsam)
+function reportScope(data, filters, now) {
+  const { start, end } = resolveDateRange(filters, now)
+  const mentorIds = filterMentorIds(data, filters)
+  const inRange = (iso) => {
+    const date = new Date(iso)
+    return date >= start && date < end
+  }
+  const sessions = data.sessions.filter(
+    (session) => mentorIds.has(session.mentor_id) && inRange(session.scheduled_at),
+  )
+  return { start, end, mentorIds, inRange, sessions }
+}
+
+// Hedefin tamamlanan adım oranı (0–1); durumu olan adımı yoksa null
+function goalRatio(goal, milestones) {
+  const steps = milestones.filter(
+    (milestone) => milestone.goal_id === goal.id && typeof milestone.status === 'string',
+  )
+  if (steps.length === 0) return null
+  return steps.filter((step) => step.status === 'done').length / steps.length
+}
+
+// Tamamlanmış görüşmelerin notlarındaki 1–5 puanlar
+function ratingsOf(sessions, sessionNotes) {
+  const completedIds = new Set(
+    sessions
+      .filter((session) => session.status === SESSION_STATUS.COMPLETED)
+      .map((session) => session.id),
+  )
+  return sessionNotes
+    .filter((note) => completedIds.has(note.session_id))
+    .map((note) => Number(note.rating))
+    .filter((rating) => rating >= 1 && rating <= 5)
+}
+
+const roundOne = (value) => (value === null ? null : Math.round(value * 10) / 10)
+
+/**
+ * Haftalık görüşme trendi: aralıktaki her hafta (pazartesi başlangıçlı) için görüşme sayısı.
+ * [{ key: '2026-09-07', label: '7 Eyl', total, completed }]
+ */
+export function computeWeeklyTrend(data, filters, now) {
+  const { start, end, sessions } = reportScope(data, filters, now)
+  const weeks = []
+  for (let week = startOfWeek(start); week < end; week = addDays(week, 7)) {
+    weeks.push({ key: toDateKey(week), label: weekLabel.format(week), total: 0, completed: 0 })
+  }
+  const byKey = new Map(weeks.map((week) => [week.key, week]))
+  for (const session of sessions) {
+    const week = byKey.get(toDateKey(startOfWeek(new Date(session.scheduled_at))))
+    if (!week) continue
+    week.total += 1
+    if (session.status === SESSION_STATUS.COMPLETED) week.completed += 1
+  }
+  return weeks
+}
+
+/** Görüşme durum dağılımı: [{ status, label, count }] (sıra sabit, KPI'lardaki sayılarla aynı) */
+export function computeStatusDistribution(data, filters, now) {
+  const { sessions } = reportScope(data, filters, now)
+  return Object.entries(SESSION_STATUS_LABELS).map(([status, label]) => ({
+    status,
+    label,
+    count: sessions.filter((session) => session.status === status).length,
+  }))
+}
+
+/**
+ * Mentor bazında yük: aralıktaki görüşme sayısı (iptaller hariç) + şu anki mentee / kontenjan.
+ * data.requests gerekir. Çoktan aza sıralı.
+ * [{ id, name, sessions, completed, menteeCount, capacity }]
+ */
+export function computeMentorLoad(data, filters, now) {
+  const { mentorIds, sessions } = reportScope(data, filters, now)
+  const accepted = (data.requests ?? []).filter((request) => request.status === MATCH_ACCEPTED)
+  const collator = new Intl.Collator('tr')
+
+  return data.profiles
+    .filter((profile) => mentorIds.has(profile.id))
+    .map((mentor) => {
+      const own = sessions.filter(
+        (session) => session.mentor_id === mentor.id && session.status !== SESSION_STATUS.CANCELLED,
+      )
+      return {
+        id: mentor.id,
+        name: profileName(mentor),
+        sessions: own.length,
+        completed: own.filter((session) => session.status === SESSION_STATUS.COMPLETED).length,
+        menteeCount: accepted.filter((request) => request.mentor_id === mentor.id).length,
+        capacity:
+          data.mentorDetails.find((detail) => detail.profile_id === mentor.id)?.max_mentees ?? 0,
+      }
+    })
+    .sort((a, b) => b.sessions - a.sessions || collator.compare(a.name, b.name))
+}
+
+/**
+ * Uzmanlık alanına göre hedef tamamlama: aralıkta oluşturulan hedefler, mentorun uzmanlık alanlarına göre.
+ * Birden çok alanı olan mentorun hedefi her alanında sayılır; uzmanlık filtresi seçiliyse yalnız o alan.
+ * [{ expertise, completion (%), goalCount }]
+ */
+export function computeGoalCompletionByExpertise(data, filters, now) {
+  const { mentorIds, inRange } = reportScope(data, filters, now)
+  const groups = new Map()
+
+  for (const goal of data.goals) {
+    if (!mentorIds.has(goal.mentor_id) || !inRange(goal.created_at)) continue
+    const ratio = goalRatio(goal, data.milestones)
+    if (ratio === null) continue
+    const expertise =
+      data.mentorDetails.find((detail) => detail.profile_id === goal.mentor_id)?.expertise ?? []
+    for (const area of expertise) {
+      if (filters.expertise && area !== filters.expertise) continue
+      if (!groups.has(area)) groups.set(area, [])
+      groups.get(area).push(ratio)
+    }
+  }
+
+  return [...groups.entries()]
+    .map(([expertise, ratios]) => ({
+      expertise,
+      completion: Math.round(average(ratios) * 100),
+      goalCount: ratios.length,
+    }))
+    .sort((a, b) => a.expertise.localeCompare(b.expertise, 'tr'))
+}
+
+/**
+ * Mentor performans tablosu. data.requests gerekir.
+ * Mentee sayısı bugünkü eşleşmeler; görüşme ve puan seçilen aralıktan.
+ * [{ id, name, avatarUrl, expertise, menteeCount, capacity, sessions, completed, ratingAverage, ratingCount }]
+ */
+export function computeMentorPerformance(data, filters, now) {
+  const { mentorIds, sessions } = reportScope(data, filters, now)
+  const accepted = (data.requests ?? []).filter((request) => request.status === MATCH_ACCEPTED)
+
+  return data.profiles
+    .filter((profile) => mentorIds.has(profile.id))
+    .map((mentor) => {
+      const detail = data.mentorDetails.find((item) => item.profile_id === mentor.id)
+      const own = sessions.filter((session) => session.mentor_id === mentor.id)
+      const ratings = ratingsOf(own, data.sessionNotes)
+      return {
+        id: mentor.id,
+        name: profileName(mentor),
+        avatarUrl: mentor.avatar_url ?? null,
+        expertise: detail?.expertise ?? [],
+        menteeCount: accepted.filter((request) => request.mentor_id === mentor.id).length,
+        capacity: detail?.max_mentees ?? 0,
+        sessions: own.length,
+        completed: own.filter((session) => session.status === SESSION_STATUS.COMPLETED).length,
+        ratingAverage: roundOne(average(ratings)),
+        ratingCount: ratings.length,
+      }
+    })
+}
+
+// Adım gecikmiş mi: tamamlanmamış (yapılacak / devam ediyor) ve tarihi geçmiş
+function isOverdueStep(step, now) {
+  if (step.status === 'done' || step.status === 'pending_approval') return false
+  const due = step.due_date
+    ? addDays(new Date(step.due_date), 1)
+    : addDays(new Date(step.created_at), OVERDUE_STEP_DAYS)
+  return due <= now
+}
+
+/**
+ * Risk altındaki mentee'ler: eşleşmiş ve 14+ gündür (ya da hiç) tamamlanmış görüşmesi olmayanlar.
+ * Tarih aralığından bağımsız, bugünkü duruma göre; mentor/uzmanlık filtresi eşleştiği mentora uygulanır.
+ * data.requests gerekir. En uzun süredir görüşmeyen en üstte.
+ * [{ id, name, avatarUrl, mentors, lastSessionAt, days (null = hiç), overdueSteps }]
+ */
+export function computeAtRiskMentees(data, filters, now) {
+  const mentorIds = filterMentorIds(data, filters)
+  const profileById = new Map(data.profiles.map((profile) => [profile.id, profile]))
+  const accepted = (data.requests ?? []).filter((request) => request.status === MATCH_ACCEPTED)
+
+  const menteeIds = [
+    ...new Set(
+      accepted
+        .filter((request) => mentorIds.has(request.mentor_id))
+        .map((request) => request.mentee_id),
+    ),
+  ]
+
+  return menteeIds
+    .map((menteeId) => profileById.get(menteeId))
+    .filter(Boolean)
+    .map((mentee) => {
+      const completedDates = data.sessions
+        .filter(
+          (session) =>
+            session.mentee_id === mentee.id &&
+            session.status === SESSION_STATUS.COMPLETED &&
+            new Date(session.scheduled_at) <= now,
+        )
+        .map((session) => new Date(session.scheduled_at).getTime())
+      const last = completedDates.length > 0 ? Math.max(...completedDates) : null
+      const goalIds = new Set(
+        data.goals.filter((goal) => goal.mentee_id === mentee.id).map((goal) => goal.id),
+      )
+      const mentors = accepted
+        .filter((request) => request.mentee_id === mentee.id)
+        .map((request) => profileById.get(request.mentor_id))
+        .filter(Boolean)
+        .map(profileName)
+
+      return {
+        id: mentee.id,
+        name: profileName(mentee),
+        avatarUrl: mentee.avatar_url ?? null,
+        mentors,
+        lastSessionAt: last === null ? null : new Date(last).toISOString(),
+        days: last === null ? null : Math.floor((now.getTime() - last) / DAY_MS),
+        overdueSteps: data.milestones.filter(
+          (step) => goalIds.has(step.goal_id) && isOverdueStep(step, now),
+        ).length,
+      }
+    })
+    .filter((row) => row.days === null || row.days >= AT_RISK_DAYS)
+    .sort((a, b) => (b.days ?? Infinity) - (a.days ?? Infinity))
+}
