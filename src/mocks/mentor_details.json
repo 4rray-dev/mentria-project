@@ -9,6 +9,8 @@
     "title": "Kıdemli Frontend Geliştirici",
     "max_mentees": 3,
     "company": "Pixelhane Yazılım",
+    "session_duration_minutes": 45,
+    "blocked_dates": [],
     "created_at": "2026-08-12T07:00:00.000Z"
   },
   {
@@ -21,6 +23,8 @@
     "title": "Backend Takım Lideri",
     "max_mentees": 2,
     "company": "Bulutsu Teknoloji",
+    "session_duration_minutes": 60,
+    "blocked_dates": [],
     "created_at": "2026-08-12T07:00:00.000Z"
   },
   {
@@ -33,6 +37,8 @@
     "title": "Ürün Tasarımcısı",
     "max_mentees": 3,
     "company": "Atölye Tasarım",
+    "session_duration_minutes": 30,
+    "blocked_dates": [],
     "created_at": "2026-08-14T07:00:00.000Z"
   },
   {
@@ -45,6 +51,8 @@
     "title": "Veri Bilimci",
     "max_mentees": 2,
     "company": "Veriyolu Analitik",
+    "session_duration_minutes": 60,
+    "blocked_dates": [],
     "created_at": "2026-08-18T07:00:00.000Z"
   },
   {
@@ -57,6 +65,8 @@
     "title": "Kıdemli Veri Analisti",
     "max_mentees": 3,
     "company": "Ege Veri Laboratuvarı",
+    "session_duration_minutes": 45,
+    "blocked_dates": [],
     "created_at": "2026-08-19T07:00:00.000Z"
   },
   {
@@ -69,6 +79,8 @@
     "title": "Veri Mühendisi",
     "max_mentees": 2,
     "company": "Akış Mühendislik",
+    "session_duration_minutes": 30,
+    "blocked_dates": [],
     "created_at": "2026-08-21T07:00:00.000Z"
   }
 ]
