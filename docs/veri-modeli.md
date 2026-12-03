@@ -55,18 +55,20 @@ erDiagram
 
 ### mentor_details
 
-| Alan               | Tip         | Açıklama                                         |
-| ------------------ | ----------- | ------------------------------------------------ |
-| `id`               | uuid        |                                                  |
-| `academy_id`       | uuid        | → `academies.id`                                 |
-| `profile_id`       | uuid        | → `profiles.id` (rolü mentor)                    |
-| `expertise`        | text[]      | Uzmanlık alanları                                |
-| `bio`              | text        |                                                  |
-| `experience_years` | int         | Deneyim (yıl)                                    |
-| `title`            | text        | Ünvan                                            |
-| `company`          | text        | Şirket (opsiyonel)                               |
-| `max_mentees`      | int         | Kontenjan: aynı anda alabileceği en fazla mentee |
-| `created_at`       | timestamptz |                                                  |
+| Alan                       | Tip         | Açıklama                                                                                                           |
+| -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `id`                       | uuid        |                                                                                                                    |
+| `academy_id`               | uuid        | → `academies.id`                                                                                                   |
+| `profile_id`               | uuid        | → `profiles.id` (rolü mentor)                                                                                      |
+| `expertise`                | text[]      | Uzmanlık alanları                                                                                                  |
+| `bio`                      | text        |                                                                                                                    |
+| `experience_years`         | int         | Deneyim (yıl)                                                                                                      |
+| `title`                    | text        | Ünvan                                                                                                              |
+| `company`                  | text        | Şirket (opsiyonel)                                                                                                 |
+| `session_duration_minutes` | int         | Görüşme süresi: `30` / `45` / `60`. Müsaitlik aralıkları bu süreye göre slotlara bölünür. Alan yoksa `60` sayılır. |
+| `blocked_dates`            | date[]      | Mentorun kapattığı günler (izin). Bu tarihlerde slot gösterilmez. Alan yoksa boş liste sayılır.                    |
+| `max_mentees`              | int         | Kontenjan: aynı anda alabileceği en fazla mentee                                                                   |
+| `created_at`               | timestamptz |                                                                                                                    |
 
 ### mentee_details
 
