@@ -78,15 +78,16 @@ erDiagram
 
 ### mentorship_requests
 
-| Alan         | Tip         | Açıklama                            |
-| ------------ | ----------- | ----------------------------------- |
-| `id`         | uuid        |                                     |
-| `academy_id` | uuid        | → `academies.id`                    |
-| `mentee_id`  | uuid        | → `profiles.id`                     |
-| `mentor_id`  | uuid        | → `profiles.id`                     |
-| `message`    | text        |                                     |
-| `status`     | text        | `pending` / `accepted` / `rejected` |
-| `created_at` | timestamptz |                                     |
+| Alan               | Tip         | Açıklama                              |
+| ------------------ | ----------- | ------------------------------------- |
+| `id`               | uuid        |                                       |
+| `academy_id`       | uuid        | → `academies.id`                      |
+| `mentee_id`        | uuid        | → `profiles.id`                       |
+| `mentor_id`        | uuid        | → `profiles.id`                       |
+| `message`          | text        |                                       |
+| `status`           | text        | `pending` / `accepted` / `rejected`   |
+| `rejection_reason` | text        | Reddederken yazılan opsiyonel gerekçe |
+| `created_at`       | timestamptz |                                       |
 
 ### sessions
 
