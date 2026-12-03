@@ -43,7 +43,7 @@ function saveTable(name) {
 }
 
 // Gerçek bir sunucu isteğini taklit eder: 300–500 ms
-function simulateLatency() {
+export function simulateLatency() {
   const ms = 300 + Math.random() * 200
   return new Promise((resolve) => setTimeout(resolve, ms))
 }

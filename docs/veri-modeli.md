@@ -114,29 +114,31 @@ erDiagram
 
 ### sessions
 
-| Alan               | Tip         | Açıklama                                                                     |
-| ------------------ | ----------- | ---------------------------------------------------------------------------- |
-| `id`               | uuid        |                                                                              |
-| `academy_id`       | uuid        | → `academies.id`                                                             |
-| `mentor_id`        | uuid        | → `profiles.id`                                                              |
-| `mentee_id`        | uuid        | → `profiles.id`                                                              |
-| `scheduled_at`     | timestamptz | Görüşme zamanı (başlangıç)                                                   |
-| `topic`            | text        | Konu                                                                         |
-| `duration_minutes` | int         | Görüşme süresi (dk). Randevu anındaki mentor süresi. Alan yoksa `60` sayılır |
-| `mentee_note`      | text        | Mentee'nin randevu notu (opsiyonel)                                          |
-| `meeting_url`      | text        | Görüşme linki (Meet / Zoom). Opsiyonel                                       |
-| `status`           | text        | `scheduled` / `completed` / `cancelled`                                      |
-| `created_at`       | timestamptz |                                                                              |
+| Alan               | Tip         | Açıklama                                                                                                                 |
+| ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `id`               | uuid        |                                                                                                                          |
+| `academy_id`       | uuid        | → `academies.id`                                                                                                         |
+| `mentor_id`        | uuid        | → `profiles.id`                                                                                                          |
+| `mentee_id`        | uuid        | → `profiles.id`                                                                                                          |
+| `scheduled_at`     | timestamptz | Görüşme zamanı (başlangıç)                                                                                               |
+| `topic`            | text        | Konu                                                                                                                     |
+| `duration_minutes` | int         | Görüşme süresi (dk). Randevu anındaki mentor süresi. Alan yoksa `60` sayılır                                             |
+| `mentee_note`      | text        | Mentee'nin randevu notu (opsiyonel)                                                                                      |
+| `meeting_url`      | text        | Görüşme linki (Meet / Zoom). Opsiyonel                                                                                   |
+| `status`           | text        | `scheduled` / `completed` / `cancelled` / `no_show`. `no_show` = mentee katılmadı (mentor işaretler, raporlarda sayılır) |
+| `created_at`       | timestamptz |                                                                                                                          |
 
 ### session_notes
 
-| Alan         | Tip         | Açıklama         |
-| ------------ | ----------- | ---------------- |
-| `id`         | uuid        |                  |
-| `academy_id` | uuid        | → `academies.id` |
-| `session_id` | uuid        | → `sessions.id`  |
-| `content`    | text        | Görüşme notu     |
-| `created_at` | timestamptz |                  |
+| Alan           | Tip         | Açıklama                                                                                       |
+| -------------- | ----------- | ---------------------------------------------------------------------------------------------- |
+| `id`           | uuid        |                                                                                                |
+| `academy_id`   | uuid        | → `academies.id`                                                                               |
+| `session_id`   | uuid        | → `sessions.id`                                                                                |
+| `content`      | text        | Konuşulanlar (zorunlu)                                                                         |
+| `action_items` | text        | Verilen ödev / aksiyon (opsiyonel)                                                             |
+| `rating`       | int         | Mentee değerlendirmesi 1–5 (opsiyonel). Raporlardaki ortalama değerlendirme buradan hesaplanır |
+| `created_at`   | timestamptz |                                                                                                |
 
 ### goals
 

@@ -17,6 +17,8 @@ import Availability from '../pages/mentor/Availability.jsx'
 import IncomingRequests from '../pages/mentor/IncomingRequests.jsx'
 import EditProfile from '../pages/profile/EditProfile.jsx'
 import Profile from '../pages/profile/Profile.jsx'
+import Landing from '../pages/public/Landing.jsx'
+import Sessions from '../pages/Sessions.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { ROLES, getHomePath } from '../utils/roles.js'
 import { GuestOnlyRoute, ProtectedRoute } from './ProtectedRoute.jsx'
@@ -47,22 +49,6 @@ function PublicPage({ children }) {
   return <div className="mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-16">{children}</div>
 }
 
-function LandingPlaceholder() {
-  return (
-    <PublicPage>
-      <div className="flex flex-col items-center gap-4 py-10 text-center">
-        <h1 className="text-5xl font-extrabold">
-          <span className="highlight">MENTRIA</span>
-        </h1>
-        <p className="text-muted">Tanıtım sayfası FE-23 görevinde yapılacak.</p>
-        <Link to="/styleguide" className="link">
-          Stil rehberine git
-        </Link>
-      </div>
-    </PublicPage>
-  )
-}
-
 // Hata sayfalarının son hali FE-29 görevinde yapılacak.
 function ErrorPage({ code, message }) {
   const { currentUser: user } = useAuth()
@@ -90,10 +76,11 @@ function AppRoutes() {
       {/* Stil rehberi: kendi düzeni var, layout dışında (FE-04) */}
       <Route path="/styleguide" element={<StyleGuide />} />
 
+      {/* Tanıtım sayfası: kendi üst barı ve footer'ı var (FE-23) */}
+      <Route path="/" element={<Landing />} />
+
       {/* Herkese açık sayfalar */}
       <Route element={<PublicLayout />}>
-        <Route path="/" element={<LandingPlaceholder />} />
-
         <Route element={<GuestOnlyRoute />}>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
@@ -150,6 +137,7 @@ function AppRoutes() {
           </Route>
 
           {/* Raporlar: Akademi Yöneticisi + Süper Admin */}
+          {/* Raporlar: Akademi Yöneticisi + Süper Admin */}
           <Route element={<ProtectedRoute roles={[ACADEMY_ADMIN, SUPER_ADMIN]} />}>
             <Route path="/admin/reports" element={<Reports />} />
           </Route>
@@ -169,7 +157,7 @@ function AppRoutes() {
 
           {/* Mentor + Mentee */}
           <Route element={<ProtectedRoute roles={[MENTOR, MENTEE]} />}>
-            <Route path="/sessions" element={<Placeholder title="Görüşmelerim" task="FE-24" />} />
+            <Route path="/sessions" element={<Sessions />} />
             <Route path="/goals" element={<Placeholder title="Hedefler" task="FE-26" />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/edit" element={<EditProfile />} />
