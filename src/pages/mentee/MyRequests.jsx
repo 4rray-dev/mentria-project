@@ -7,7 +7,7 @@ import { useAuth } from '../../hooks/useAuth.js'
 import { toast } from '../../hooks/useToast.js'
 import { getMentorDetails } from '../../services/mentorDetails.js'
 import { deleteRequest, getRequestById, getRequests } from '../../services/mentorshipRequests.js'
-import { createNotification } from '../../services/notifications.js'
+import { notify } from '../../services/notifications.js'
 import { getMentors } from '../../services/profiles.js'
 
 const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
@@ -32,8 +32,9 @@ async function withdrawRequest(academyId, mentee, requestId) {
   }
 
   await deleteRequest(academyId, requestId)
-  await createNotification(academyId, {
+  await notify(academyId, {
     user_id: request.mentor_id,
+    type: 'request_withdrawn',
     message: `${fullName(mentee)} mentorluk talebini geri çekti.`,
   })
   return {}

@@ -6,7 +6,7 @@
 // Gerçek ortamda şifreleri Supabase Auth saklar; bu dosya o zaman Supabase istemcisini çağırır.
 
 import { getAcademy } from './academies.js'
-import { findAcrossAcademies } from './db.js'
+import { findAcrossAcademies, simulateLatency } from './db.js'
 import { deleteInvitation } from './invitations.js'
 import { createProfile, getProfileById } from './profiles.js'
 import { ROLES } from '../utils/roles.js'
@@ -14,6 +14,7 @@ import { readJSON, writeJSON } from '../utils/storage.js'
 
 const ACCOUNTS_KEY = 'auth_users' // davetle kayıt olan kullanıcılar (Supabase'de auth.users)
 const SESSION_KEY = 'session'
+const DEMO_PASSWORDS_KEY = 'demo_passwords' // Ayarlar'dan değiştirilen demo hesap şifreleri
 const MIN_PASSWORD_LENGTH = 8
 const DEMO_PASSWORD = 'mentria123'
 
@@ -50,6 +51,9 @@ const normalizeEmail = (email = '') => email.trim().toLowerCase()
 const readAccounts = () => readJSON(ACCOUNTS_KEY) ?? []
 
 const findDemoAccount = (email) => DEMO_ACCOUNTS.find((account) => account.email === email)
+
+// Demo hesabın güncel şifresi: Ayarlar'dan değiştirildiyse yenisi, değilse varsayılan
+const demoPasswordOf = (demo) => readJSON(DEMO_PASSWORDS_KEY)?.[demo.email] ?? demo.password
 
 async function findProfileByEmail(email) {
   const [profile] = await findAcrossAcademies('profiles', { email })
@@ -97,7 +101,7 @@ export async function signInWithPassword({ email, password }) {
   let profile
 
   if (demo) {
-    if (password !== demo.password) throw new Error('E-posta veya şifre hatalı.')
+    if (password !== demoPasswordOf(demo)) throw new Error('E-posta veya şifre hatalı.')
     profile = await getOrCreateDemoProfile(normalized)
   } else {
     const account = readAccounts().find((item) => item.email === normalized)
@@ -177,6 +181,33 @@ export function updateSessionUser(user) {
   const next = { ...session, user }
   writeJSON(SESSION_KEY, next)
   return next
+}
+
+/**
+ * Şifre değiştirme (Ayarlar · FE-29). Mevcut şifre doğrulanır, yenisi kaydedilir.
+ * Supabase'de: supabase.auth.updateUser({ password }) (mevcut şifre yeniden girişle doğrulanır).
+ */
+export async function updatePassword({ email, currentPassword, newPassword }) {
+  await simulateLatency()
+  const normalized = normalizeEmail(email)
+  if (!newPassword || newPassword.length < MIN_PASSWORD_LENGTH) {
+    throw new Error(`Şifre en az ${MIN_PASSWORD_LENGTH} karakter olmalı.`)
+  }
+
+  const demo = findDemoAccount(normalized)
+  if (demo) {
+    if (currentPassword !== demoPasswordOf(demo)) throw new Error('Mevcut şifren hatalı.')
+    writeJSON(DEMO_PASSWORDS_KEY, { ...readJSON(DEMO_PASSWORDS_KEY), [normalized]: newPassword })
+    return
+  }
+
+  const accounts = readAccounts()
+  const account = accounts.find((item) => item.email === normalized)
+  if (!account || account.password !== currentPassword) throw new Error('Mevcut şifren hatalı.')
+  writeJSON(
+    ACCOUNTS_KEY,
+    accounts.map((item) => (item === account ? { ...item, password: newPassword } : item)),
+  )
 }
 
 /** Oturumu kapatır. */

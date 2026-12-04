@@ -11,7 +11,7 @@ import {
   updateRequest,
 } from '../../services/mentorshipRequests.js'
 import { getMilestones } from '../../services/milestones.js'
-import { createNotification } from '../../services/notifications.js'
+import { notify } from '../../services/notifications.js'
 import { getProfileById, getProfiles } from '../../services/profiles.js'
 import { getSessions, updateSession } from '../../services/sessions.js'
 import { ROLES } from '../../utils/roles.js'
@@ -176,12 +176,14 @@ export async function createMatch(academyId, { menteeId, mentorId }) {
       })
 
   await Promise.all([
-    createNotification(academyId, {
+    notify(academyId, {
       user_id: menteeId,
+      type: 'match_created',
       message: `Akademi yöneticisi seni ${fullName(mentor)} ile eşleştirdi.`,
     }),
-    createNotification(academyId, {
+    notify(academyId, {
       user_id: mentorId,
+      type: 'match_created',
       message: `Akademi yöneticisi seni ${fullName(mentee)} ile eşleştirdi.`,
     }),
   ])
@@ -222,12 +224,14 @@ export async function endMatch(academyId, { matchId, reason }) {
     getProfileById(academyId, request.mentor_id),
   ])
   await Promise.all([
-    createNotification(academyId, {
+    notify(academyId, {
       user_id: request.mentee_id,
+      type: 'match_ended',
       message: `${mentor ? fullName(mentor) : 'Mentorun'} ile mentorluk eşleşmen sonlandırıldı.`,
     }),
-    createNotification(academyId, {
+    notify(academyId, {
       user_id: request.mentor_id,
+      type: 'match_ended',
       message: `${mentee ? fullName(mentee) : 'Mentee'} ile mentorluk eşleşmen sonlandırıldı.`,
     }),
   ])

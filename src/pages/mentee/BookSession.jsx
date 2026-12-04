@@ -33,7 +33,7 @@ import { toast } from '../../hooks/useToast.js'
 import { getAvailabilitySlots } from '../../services/availabilitySlots.js'
 import { getMentorDetails } from '../../services/mentorDetails.js'
 import { getRequests } from '../../services/mentorshipRequests.js'
-import { createNotification } from '../../services/notifications.js'
+import { notify } from '../../services/notifications.js'
 import { getMentors } from '../../services/profiles.js'
 import {
   createSession,
@@ -414,8 +414,9 @@ export default function BookSession() {
           return
         }
         await updateSession(academyId, rescheduling.id, changes)
-        await createNotification(academyId, {
+        await notify(academyId, {
           user_id: mentor.id,
+          type: 'session_rescheduled',
           message: `${me} "${changes.topic}" görüşmesini ${when} saatine taşıdı.`,
         })
         toast.success(`Görüşme ${when} saatine taşındı.`)
@@ -427,8 +428,9 @@ export default function BookSession() {
           meeting_url: check.meetingUrl,
           status: 'scheduled',
         })
-        await createNotification(academyId, {
+        await notify(academyId, {
           user_id: mentor.id,
+          type: 'session_scheduled',
           message: `${me} ${when} için görüşme oluşturdu: ${changes.topic}`,
         })
         toast.success(`Randevun oluşturuldu: ${when}`)
@@ -452,8 +454,9 @@ export default function BookSession() {
         toast.warning('Bu görüşme artık planlı değil; liste güncellendi.')
       } else {
         await updateSession(academyId, session.id, { status: 'cancelled' })
-        await createNotification(academyId, {
+        await notify(academyId, {
           user_id: session.mentor_id,
+          type: 'session_cancelled',
           message: `${fullName(currentUser)} ${formatSessionTime(session.scheduled_at)} görüşmesini iptal etti.`,
         })
         toast.success('Görüşme iptal edildi.')

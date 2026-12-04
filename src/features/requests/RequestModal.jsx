@@ -3,7 +3,7 @@ import { Button, Modal, Textarea } from '../../components/ui'
 import { useAuth } from '../../hooks/useAuth.js'
 import { toast } from '../../hooks/useToast.js'
 import { createRequest, getRequests } from '../../services/mentorshipRequests.js'
-import { createNotification } from '../../services/notifications.js'
+import { notify } from '../../services/notifications.js'
 
 const MIN_MESSAGE_LENGTH = 50
 const MESSAGE_ID = 'request-message'
@@ -56,8 +56,9 @@ export default function RequestModal({ open, onClose, mentor, onSent }) {
         message: message.trim(),
         status: 'pending',
       })
-      await createNotification(academyId, {
+      await notify(academyId, {
         user_id: mentor.id,
+        type: 'request_received',
         message: `${currentUser.first_name} ${currentUser.last_name} sana mentorluk talebi gönderdi.`,
       })
 
