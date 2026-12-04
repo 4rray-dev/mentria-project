@@ -4,24 +4,21 @@ import { Link } from 'react-router-dom'
 import { Button, Card, ConfirmDialog, EmptyState, Icon3D, Select, Skeleton } from '../components/ui'
 import GoalCard from '../features/goals/GoalCard.jsx'
 import GoalFormModal from '../features/goals/GoalFormModal.jsx'
-import { MILESTONE_STATUS, OPEN_STATUSES } from '../features/goals/goalProgress.js'
+import { MILESTONE_STATUS } from '../features/goals/goalProgress.js'
+import {
+  approveMilestone,
+  setOpenStatus,
+  submitForApproval,
+} from '../features/goals/milestoneActions.js'
 import { useAuth } from '../hooks/useAuth.js'
 import { toast } from '../hooks/useToast.js'
 import { createGoal, getGoals, updateGoal } from '../services/goals.js'
 import { getRequests } from '../services/mentorshipRequests.js'
-import {
-  createMilestone,
-  deleteMilestone,
-  getMilestoneById,
-  getMilestones,
-  updateMilestone,
-} from '../services/milestones.js'
+import { createMilestone, deleteMilestone, getMilestones } from '../services/milestones.js'
 import { getProfiles } from '../services/profiles.js'
 import { toDateKey } from '../utils/date.js'
 import { ROLES } from '../utils/roles.js'
 import { fullName } from '../utils/names.js'
-
-const STALE_MESSAGE = 'Bu adımın durumu değişmiş; liste güncellendi.'
 
 const newestFirst = (a, b) => b.created_at.localeCompare(a.created_at)
 const byDueDate = (a, b) => (a.due_date ?? '').localeCompare(b.due_date ?? '')
@@ -62,38 +59,6 @@ async function loadGoals(academyId, mentorId, menteeId) {
     goals: goals.sort(newestFirst),
     milestones: milestones.filter((milestone) => goalIds.has(milestone.goal_id)).sort(byDueDate),
   }
-}
-
-/* ---------- Adım işlemleri ---------- */
-
-// Adımın güncel durumu izin verilen durumlardan biriyse günceller; değilse uyarı döner.
-// Böylece eski ekrandan yapılan işlem (ör. iki kez onay) veriyi bozmaz.
-async function changeMilestone(academyId, milestoneId, allowedFrom, changes) {
-  const latest = await getMilestoneById(academyId, milestoneId)
-  if (!latest || !allowedFrom.includes(latest.status)) return { warning: STALE_MESSAGE }
-  await updateMilestone(academyId, milestoneId, changes)
-  return {}
-}
-
-// Mentee "Tamamladım" der: adım doğrudan tamamlanmaz, mentor onayına gider
-function submitForApproval(academyId, milestone) {
-  return changeMilestone(academyId, milestone.id, OPEN_STATUSES, {
-    status: MILESTONE_STATUS.PENDING_APPROVAL,
-  })
-}
-
-// Yalnızca mentor, onay bekleyen adımı tamamlar
-function approveMilestone(academyId, milestone, isMentor) {
-  if (!isMentor) return Promise.resolve({ warning: 'Adımları yalnızca mentor onaylayabilir.' })
-  return changeMilestone(academyId, milestone.id, [MILESTONE_STATUS.PENDING_APPROVAL], {
-    status: MILESTONE_STATUS.DONE,
-  })
-}
-
-// Yapılacak ↔ Devam ediyor (iki taraf da değiştirebilir)
-function setOpenStatus(academyId, milestone, status) {
-  if (!OPEN_STATUSES.includes(status)) return Promise.resolve({ warning: STALE_MESSAGE })
-  return changeMilestone(academyId, milestone.id, OPEN_STATUSES, { status })
 }
 
 /* ---------- Parçalar ---------- */
