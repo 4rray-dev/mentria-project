@@ -448,3 +448,45 @@ export function computeAtRiskMentees(data, filters, now) {
     .filter((row) => row.days === null || row.days >= AT_RISK_DAYS)
     .sort((a, b) => (b.days ?? Infinity) - (a.days ?? Infinity))
 }
+
+/* ---------- Dışa aktarma (FE-27) ---------- */
+
+const TURKISH_ASCII = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' }
+const dateTimeLabel = new Intl.DateTimeFormat('tr', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+
+/** "Kuzey Yazılım Akademisi" → "kuzey-yazilim-akademisi" (dosya adında güvenli) */
+export function slugify(text) {
+  const slug = text
+    .toLocaleLowerCase('tr')
+    .replace(/[çğıöşü]/g, (letter) => TURKISH_ASCII[letter])
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '') // aksan işaretleri (é → e)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return slug || 'akademi'
+}
+
+/** Dışa aktarılan dosyanın adı (uzantısız): akademi-adi_rapor_2026-12-04 */
+export function reportFileName(academyName, date) {
+  return `${slugify(academyName ?? '')}_rapor_${toDateKey(date)}`
+}
+
+/**
+ * Dosyaya yazılan filtre bilgisi (Excel özet sayfası ve PDF başlığı aynı listeyi kullanır).
+ * [{ label, value }]
+ */
+export function describeReportFilters({ academyName, range, mentorName, expertise, generatedAt }) {
+  return [
+    { label: 'Akademi', value: academyName },
+    { label: 'Tarih aralığı', value: formatRange(range) },
+    { label: 'Mentor', value: mentorName || 'Tüm mentorlar' },
+    { label: 'Uzmanlık', value: expertise || 'Tüm alanlar' },
+    { label: 'Rapor tarihi', value: dateTimeLabel.format(generatedAt) },
+  ]
+}
