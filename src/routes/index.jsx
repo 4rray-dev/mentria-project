@@ -18,6 +18,7 @@ import IncomingRequests from '../pages/mentor/IncomingRequests.jsx'
 import EditProfile from '../pages/profile/EditProfile.jsx'
 import Profile from '../pages/profile/Profile.jsx'
 import Landing from '../pages/public/Landing.jsx'
+import Goals from '../pages/Goals.jsx'
 import Sessions from '../pages/Sessions.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { ROLES, getHomePath } from '../utils/roles.js'
@@ -158,7 +159,7 @@ function AppRoutes() {
           {/* Mentor + Mentee */}
           <Route element={<ProtectedRoute roles={[MENTOR, MENTEE]} />}>
             <Route path="/sessions" element={<Sessions />} />
-            <Route path="/goals" element={<Placeholder title="Hedefler" task="FE-26" />} />
+            <Route path="/goals" element={<Goals />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/edit" element={<EditProfile />} />
           </Route>
