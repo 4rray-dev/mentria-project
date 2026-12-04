@@ -142,25 +142,28 @@ erDiagram
 
 ### goals
 
-| Alan         | Tip         | Açıklama         |
-| ------------ | ----------- | ---------------- |
-| `id`         | uuid        |                  |
-| `academy_id` | uuid        | → `academies.id` |
-| `mentor_id`  | uuid        | → `profiles.id`  |
-| `mentee_id`  | uuid        | → `profiles.id`  |
-| `title`      | text        |                  |
-| `created_at` | timestamptz |                  |
+| Alan          | Tip         | Açıklama                       |
+| ------------- | ----------- | ------------------------------ |
+| `id`          | uuid        |                                |
+| `academy_id`  | uuid        | → `academies.id`               |
+| `mentor_id`   | uuid        | → `profiles.id`                |
+| `mentee_id`   | uuid        | → `profiles.id`                |
+| `title`       | text        |                                |
+| `description` | text        | Hedefin açıklaması (opsiyonel) |
+| `target_date` | date        | Hedef tarih                    |
+| `created_at`  | timestamptz |                                |
 
 ### milestones
 
-| Alan         | Tip         | Açıklama                                             |
-| ------------ | ----------- | ---------------------------------------------------- |
-| `id`         | uuid        |                                                      |
-| `academy_id` | uuid        | → `academies.id`                                     |
-| `goal_id`    | uuid        | → `goals.id`                                         |
-| `title`      | text        |                                                      |
-| `status`     | text        | `todo` / `in_progress` / `pending_approval` / `done` |
-| `created_at` | timestamptz |                                                      |
+| Alan         | Tip         | Açıklama                                                             |
+| ------------ | ----------- | -------------------------------------------------------------------- |
+| `id`         | uuid        |                                                                      |
+| `academy_id` | uuid        | → `academies.id`                                                     |
+| `goal_id`    | uuid        | → `goals.id`                                                         |
+| `title`      | text        |                                                                      |
+| `status`     | text        | `todo` / `in_progress` / `pending_approval` / `done`                 |
+| `due_date`   | date        | Adımın son tarihi. Geçmişse ve adım tamamlanmadıysa gecikmiş sayılır |
+| `created_at` | timestamptz |                                                                      |
 
 ### notifications
 
