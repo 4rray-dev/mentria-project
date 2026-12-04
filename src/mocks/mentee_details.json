@@ -1,0 +1,152 @@
+[
+  {
+    "id": "mnd-001",
+    "academy_id": "acd-01",
+    "profile_id": "usr-004",
+    "bio": "Frontend geliştirici olmak için kendimi yetiştiriyorum. Küçük projelerle React öğreniyorum.",
+    "interests": ["Frontend", "React", "Portfolyo"],
+    "level": "intermediate",
+    "career_goal": "İlk junior frontend işimi bulmak.",
+    "created_at": "2026-08-25T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-002",
+    "academy_id": "acd-01",
+    "profile_id": "usr-005",
+    "bio": "Bilgisayar mühendisliği son sınıf öğrencisiyim.",
+    "interests": ["React", "JavaScript"],
+    "level": "intermediate",
+    "career_goal": "Büyük bir projede durum yönetimini rahatça kurabilmek.",
+    "created_at": "2026-08-26T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-003",
+    "academy_id": "acd-01",
+    "profile_id": "usr-006",
+    "bio": "Backend tarafını seviyorum, API tasarımına merak duyuyorum.",
+    "interests": ["Backend", "Node.js", "Veritabanı"],
+    "level": "intermediate",
+    "career_goal": "Node.js ile çalışan bir ekipte backend geliştirici olmak.",
+    "created_at": "2026-08-26T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-004",
+    "academy_id": "acd-01",
+    "profile_id": "usr-007",
+    "bio": "Yazılıma web geliştirmeyle başladım, şimdi dağıtım ve altyapıyı öğreniyorum.",
+    "interests": ["DevOps", "Docker", "Backend"],
+    "level": "beginner",
+    "career_goal": "Projelerimi kendim yayına alabilecek seviyeye gelmek.",
+    "created_at": "2026-08-28T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-005",
+    "academy_id": "acd-01",
+    "profile_id": "usr-008",
+    "bio": "Grafik tasarımdan UX alanına geçiş yapıyorum.",
+    "interests": ["UI/UX", "Kullanıcı Araştırması"],
+    "level": "intermediate",
+    "career_goal": "UX tasarımcı olarak ilk işimi almak.",
+    "created_at": "2026-09-01T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-006",
+    "academy_id": "acd-01",
+    "profile_id": "usr-009",
+    "bio": "Arayüz tasarımı ve tasarım sistemleri ilgimi çekiyor.",
+    "interests": ["UI/UX", "Figma"],
+    "level": "beginner",
+    "career_goal": "Tutarlı tasarım sistemleri kurabilen bir ürün tasarımcısı olmak.",
+    "created_at": "2026-09-02T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-007",
+    "academy_id": "acd-01",
+    "profile_id": "usr-010",
+    "bio": "Kodlamaya yeni başladım, HTML ve CSS çalışıyorum.",
+    "interests": ["Frontend", "HTML/CSS"],
+    "level": "beginner",
+    "career_goal": "Temel web teknolojilerini sağlam öğrenmek.",
+    "created_at": "2026-10-20T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-008",
+    "academy_id": "acd-01",
+    "profile_id": "usr-011",
+    "bio": "Mobil uygulamalara ilgim var, önce web temellerini öğreniyorum.",
+    "interests": ["Frontend", "Mobil"],
+    "level": "beginner",
+    "career_goal": "Mobil uygulama geliştirmeye geçebilmek.",
+    "created_at": "2026-09-03T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-009",
+    "academy_id": "acd-02",
+    "profile_id": "usr-015",
+    "bio": "İstatistik mezunuyum, makine öğrenmesi projeleri yapıyorum.",
+    "interests": ["Makine Öğrenmesi", "Python"],
+    "level": "advanced",
+    "career_goal": "Veri bilimci olarak çalışmak.",
+    "created_at": "2026-09-01T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-010",
+    "academy_id": "acd-02",
+    "profile_id": "usr-016",
+    "bio": "Excel ile başladığım veri analizini Python ile sürdürüyorum.",
+    "interests": ["Python", "Veri Analizi"],
+    "level": "beginner",
+    "career_goal": "Veri analisti olarak işe başlamak.",
+    "created_at": "2026-09-02T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-011",
+    "academy_id": "acd-02",
+    "profile_id": "usr-017",
+    "bio": "Raporlama ekibinde çalışıyorum, SQL bilgimi derinleştirmek istiyorum.",
+    "interests": ["SQL", "Veritabanı"],
+    "level": "intermediate",
+    "career_goal": "İleri seviye SQL ile karmaşık raporlar yazabilmek.",
+    "created_at": "2026-09-05T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-012",
+    "academy_id": "acd-02",
+    "profile_id": "usr-018",
+    "bio": "Veri mühendisliğine ilgi duyuyorum.",
+    "interests": ["Veri Mühendisliği", "Python", "SQL"],
+    "level": "intermediate",
+    "career_goal": "Veri hatları kurabilen bir veri mühendisi olmak.",
+    "created_at": "2026-09-08T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-013",
+    "academy_id": "acd-02",
+    "profile_id": "usr-019",
+    "bio": "Psikoloji mezunuyum, veri analizine geçiş yapıyorum.",
+    "interests": ["Veri Analizi", "İstatistik"],
+    "level": "beginner",
+    "career_goal": "Kullanıcı verilerini analiz edebilmek.",
+    "created_at": "2026-11-15T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-014",
+    "academy_id": "acd-02",
+    "profile_id": "usr-020",
+    "bio": "Python ile küçük otomasyonlar yazıyorum.",
+    "interests": ["Python", "Makine Öğrenmesi"],
+    "level": "beginner",
+    "career_goal": "Makine öğrenmesine sağlam bir giriş yapmak.",
+    "created_at": "2026-11-18T07:00:00.000Z"
+  },
+  {
+    "id": "mnd-015",
+    "academy_id": "acd-02",
+    "profile_id": "usr-021",
+    "bio": "Veri görselleştirmeyi seviyorum.",
+    "interests": ["Veri Görselleştirme", "Python"],
+    "level": "intermediate",
+    "career_goal": null,
+    "created_at": "2026-11-20T07:00:00.000Z"
+  }
+]
