@@ -118,10 +118,7 @@ function AppRoutes() {
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/admin/users" element={<Users />} />
             <Route path="/admin/matches" element={<Matches />} />
-            <Route
-              path="/admin/settings"
-              element={<Placeholder title="Akademi Ayarları" task="FE-32" />}
-            />
+            <Route path="/admin/settings" element={<AcademySettings />} />
           </Route>
 
           {/* Raporlar: Akademi Yöneticisi + Süper Admin */}
@@ -131,15 +128,10 @@ function AppRoutes() {
 
           {/* Süper Admin */}
           <Route element={<ProtectedRoute roles={[SUPER_ADMIN]} />}>
-            <Route path="/superadmin" element={<Placeholder title="Akademiler" task="FE-32" />} />
-            <Route
-              path="/superadmin/academies/new"
-              element={<Placeholder title="Yeni Akademi" task="FE-32" />}
-            />
-            <Route
-              path="/superadmin/academies/:id"
-              element={<Placeholder title="Akademi Düzenle" task="FE-32" />}
-            />
+            <Route path="/superadmin" element={<Academies />} />
+            {/* key: yeni ↔ düzenle arasında geçişte form sıfırdan başlar */}
+            <Route path="/superadmin/academies/new" element={<AcademyForm key="new" />} />
+            <Route path="/superadmin/academies/:id" element={<AcademyForm key="edit" />} />
           </Route>
 
           {/* Mentor + Mentee */}
