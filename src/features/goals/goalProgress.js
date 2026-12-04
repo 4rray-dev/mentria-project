@@ -27,3 +27,19 @@ export function goalProgress(milestones) {
 export function isOverdue(milestone, todayKey) {
   return isOpen(milestone) && Boolean(milestone.due_date) && milestone.due_date < todayKey
 }
+
+/**
+ * Eşleşmenin ilerlemesi: adımı olan hedeflerin tamamlanma oranlarının ortalaması (%).
+ * Hiç adım yoksa null. Eşleşmeler sayfasıyla (features/admin/matching.js) aynı hesap.
+ */
+export function matchProgress(goals, milestones) {
+  const ratios = goals
+    .map((goal) => milestones.filter((milestone) => milestone.goal_id === goal.id))
+    .filter((steps) => steps.length > 0)
+    .map(
+      (steps) =>
+        steps.filter((step) => step.status === MILESTONE_STATUS.DONE).length / steps.length,
+    )
+  if (ratios.length === 0) return null
+  return Math.round((ratios.reduce((sum, ratio) => sum + ratio, 0) / ratios.length) * 100)
+}
