@@ -41,9 +41,9 @@ import {
   getSessions,
   updateSession,
 } from '../../services/sessions.js'
+import { fullName } from '../../utils/names.js'
 
 const FIELD_IDS = { topic: 'booking-topic' }
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 const byTime = (a, b) => a.scheduled_at.localeCompare(b.scheduled_at)
 const isLate = (session, now) => hoursUntil(session.scheduled_at, now) < LATE_CANCEL_HOURS
 
@@ -116,7 +116,7 @@ async function checkSlot(academyId, { menteeId, mentorId, startsAt, ignoreSessio
 
 function BookingSkeleton() {
   return (
-    <div className="grid gap-6 lg:grid-cols-3" aria-busy="true">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3" aria-busy="true">
       <Card className="space-y-3 lg:col-span-2">
         <Skeleton className="h-6 w-1/3" />
         <Skeleton className="h-48 w-full" />
@@ -494,7 +494,7 @@ export default function BookSession() {
         )}
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           {mentor.ranges.length === 0 ? (
             <EmptyState

@@ -11,8 +11,8 @@ import { getProfiles } from '../services/profiles.js'
 import { createSessionNote, getSessionNotes } from '../services/sessionNotes.js'
 import { getSessionById, getSessions, updateSession } from '../services/sessions.js'
 import { ROLES } from '../utils/roles.js'
+import { fullName } from '../utils/names.js'
 
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 const byTimeAsc = (a, b) => a.scheduled_at.localeCompare(b.scheduled_at)
 const byTimeDesc = (a, b) => b.scheduled_at.localeCompare(a.scheduled_at)
 

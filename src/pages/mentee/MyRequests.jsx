@@ -9,8 +9,8 @@ import { getMentorDetails } from '../../services/mentorDetails.js'
 import { deleteRequest, getRequestById, getRequests } from '../../services/mentorshipRequests.js'
 import { notify } from '../../services/notifications.js'
 import { getMentors } from '../../services/profiles.js'
+import { fullName } from '../../utils/names.js'
 
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 const newestFirst = (a, b) => b.created_at.localeCompare(a.created_at)
 
 /* ---------- Veri ve işlemler ---------- */

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, Input } from '../../components/ui'
+import { Button, Input, PasswordInput } from '../../components/ui'
 import AuthCard from '../../features/auth/AuthCard.jsx'
 import FormAlert from '../../features/auth/FormAlert.jsx'
 import { useAuth } from '../../hooks/useAuth.js'
@@ -224,10 +224,9 @@ export default function Register() {
           hint="Davetin gönderildiği e-posta adresi"
           required
         />
-        <Input
+        <PasswordInput
           id={FIELD_IDS.password}
           label="Şifre"
-          type="password"
           autoComplete="new-password"
           value={values.password}
           onChange={update('password')}
@@ -235,10 +234,9 @@ export default function Register() {
           hint={`En az ${MIN_PASSWORD_LENGTH} karakter`}
           required
         />
-        <Input
+        <PasswordInput
           id={FIELD_IDS.passwordConfirm}
           label="Şifre (tekrar)"
-          type="password"
           autoComplete="new-password"
           value={values.passwordConfirm}
           onChange={update('passwordConfirm')}

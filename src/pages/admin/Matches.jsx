@@ -150,7 +150,7 @@ function UnmatchedTab({ mentees, onMatch }) {
         <EmptyState
           icon={<Icon3D name="check-mark" size={64} alt="" />}
           title="Eşleşmemiş mentee yok"
-          description="Akademindeki tüm mentee'lerin bir mentoru var."
+          description="Akademindeki tüm mentee'lerin en az bir mentoru var."
         />
       </Card>
     )

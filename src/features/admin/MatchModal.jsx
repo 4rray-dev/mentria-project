@@ -5,7 +5,8 @@ import { createMatch, hasPendingRequest } from './matching.js'
 
 /**
  * Manuel eşleşme: mentee seç → kontenjanı uygun mentor seç.
- * Kontenjanı dolu ya da pasif mentorlar seçilemez; kayıttan hemen önce kontenjan yeniden kontrol edilir.
+ * Mentee'nin başka mentorları olabilir; zaten mentoru olan, kontenjanı dolu ya da pasif mentorlar
+ * seçilemez. Kayıttan hemen önce kontenjan ve ikilinin durumu yeniden kontrol edilir.
  *
  * Açarken her seferinde temiz başlaması için üst bileşen key verir:
  * <MatchModal key={openCount} open={open} state={matchState} initialMenteeId={id} ... />
@@ -24,9 +25,18 @@ export default function MatchModal({
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
-  const menteeOptions = state.unmatchedMentees
-    .filter((mentee) => mentee.isActive)
-    .map((mentee) => ({ value: mentee.id, label: mentee.name }))
+  const menteeOptions = [...state.activeMentees]
+    .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
+    .map((mentee) => ({
+      value: mentee.id,
+      label:
+        mentee.mentorIds.length > 0
+          ? `${mentee.name} (${mentee.mentorIds.length} mentoru var)`
+          : mentee.name,
+    }))
+  const currentMentorIds = new Set(
+    state.activeMentees.find((mentee) => mentee.id === menteeId)?.mentorIds ?? [],
+  )
 
   // Boş kontenjanı en çok olan üstte; pasif mentorlar listede yok
   const mentors = state.mentorLoad
@@ -34,7 +44,12 @@ export default function MatchModal({
     .sort((a, b) => b.freeSlots - a.freeSlots || a.name.localeCompare(b.name, 'tr'))
 
   const selectedMentor = mentors.find((mentor) => mentor.id === mentorId)
-  const canSubmit = Boolean(menteeId && selectedMentor && selectedMentor.freeSlots > 0)
+  const canSubmit = Boolean(
+    menteeId &&
+    selectedMentor &&
+    selectedMentor.freeSlots > 0 &&
+    !currentMentorIds.has(selectedMentor.id),
+  )
 
   const handleClose = () => {
     if (!saving) onClose()
@@ -86,7 +101,7 @@ export default function MatchModal({
       <form id="match-form" onSubmit={handleSubmit} noValidate className="space-y-5">
         <Select
           label="1. Mentee"
-          placeholder={menteeOptions.length ? 'Mentee seç' : 'Eşleşmemiş aktif mentee yok'}
+          placeholder={menteeOptions.length ? 'Mentee seç' : 'Aktif mentee yok'}
           options={menteeOptions}
           value={menteeId}
           onChange={(event) => {
@@ -102,14 +117,16 @@ export default function MatchModal({
           {menteeId && (
             <ul className="grid max-h-80 gap-2 overflow-y-auto sm:grid-cols-2">
               {mentors.map((mentor) => {
+                const isCurrent = currentMentorIds.has(mentor.id)
                 const isFull = mentor.freeSlots === 0
+                const unavailable = isFull || isCurrent
                 const requested = hasPendingRequest(state.pendingPairs, menteeId, mentor.id)
                 return (
                   <li key={mentor.id}>
                     <label
                       className={cn(
                         'relative flex h-full items-center gap-3 rounded-input border p-3',
-                        isFull
+                        unavailable
                           ? 'cursor-not-allowed border-line opacity-60'
                           : 'cursor-pointer border-line hover:border-ink',
                         mentorId === mentor.id && 'border-ink ring-2 ring-brand',
@@ -120,7 +137,7 @@ export default function MatchModal({
                         name="mentor"
                         value={mentor.id}
                         checked={mentorId === mentor.id}
-                        disabled={isFull}
+                        disabled={unavailable}
                         onChange={() => {
                           setMentorId(mentor.id)
                           setError('')
@@ -135,10 +152,14 @@ export default function MatchModal({
                           {mentor.title || 'Mentor'}
                         </span>
                         <span className="mt-1 flex flex-wrap gap-1">
-                          <StatusTag
-                            label={`Kontenjan ${mentor.menteeCount} / ${mentor.capacity}`}
-                            tone={isFull ? 'danger' : 'success'}
-                          />
+                          {isCurrent ? (
+                            <StatusTag label="Zaten mentoru" tone="neutral" />
+                          ) : (
+                            <StatusTag
+                              label={`Kontenjan ${mentor.menteeCount} / ${mentor.capacity}`}
+                              tone={isFull ? 'danger' : 'success'}
+                            />
+                          )}
                           {requested && <StatusTag label="Talep göndermiş" tone="warning" />}
                         </span>
                       </span>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth.js'
 import { toast } from '../../hooks/useToast.js'
-import { DEMO_ACCOUNTS } from '../../services/auth.js'
+import { DEMO_ACCOUNTS, getDemoPassword } from '../../services/auth.js'
 import { cn } from '../../utils/cn.js'
 import { ROLE_LABELS, getHomePath } from '../../utils/roles.js'
 
@@ -21,7 +21,7 @@ function RoleSwitcher() {
   const switchTo = async (account) => {
     setPendingRole(account.role)
     try {
-      await login({ email: account.email, password: account.password })
+      await login({ email: account.email, password: getDemoPassword(account.email) })
       setOpen(false)
       navigate(getHomePath(account.role), { replace: true })
     } catch (error) {

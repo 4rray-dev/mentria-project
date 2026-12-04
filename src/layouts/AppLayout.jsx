@@ -3,7 +3,7 @@ import { ChevronDown, Menu, X } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import logo from '../assets/logo.svg'
 import ErrorBoundary from '../components/ErrorBoundary.jsx'
-import { Avatar, ThemeToggle } from '../components/ui'
+import { Avatar } from '../components/ui'
 import NotificationBell from '../features/notifications/NotificationBell.jsx'
 import NotificationsProvider from '../features/notifications/NotificationsProvider.jsx'
 import { useAuth } from '../hooks/useAuth.js'
@@ -11,6 +11,7 @@ import { cn } from '../utils/cn.js'
 import { ROLES, ROLE_LABELS, getHomePath } from '../utils/roles.js'
 
 // Rol bazlı menüler — docs/sayfa-haritasi.md · Bölüm 4
+// Profilim ve Ayarlar menüde yok; sağ üstteki kullanıcı menüsünden açılır.
 // end: true → yalnızca tam eşleşmede aktif (ör. /mentee, /mentee/mentors'ta aktif görünmesin)
 const MENUS = {
   [ROLES.MENTEE]: [
@@ -19,8 +20,6 @@ const MENUS = {
     { to: '/mentee/requests', label: 'Taleplerim' },
     { to: '/sessions', label: 'Görüşmelerim' },
     { to: '/goals', label: 'Hedeflerim' },
-    { to: '/profile', label: 'Profilim' },
-    { to: '/settings', label: 'Ayarlar' },
   ],
   [ROLES.MENTOR]: [
     { to: '/mentor', label: 'Ana Sayfa', end: true },
@@ -28,8 +27,6 @@ const MENUS = {
     { to: '/mentor/availability', label: 'Müsaitliğim' },
     { to: '/sessions', label: 'Görüşmelerim' },
     { to: '/goals', label: 'Hedefler' },
-    { to: '/profile', label: 'Profilim' },
-    { to: '/settings', label: 'Ayarlar' },
   ],
   [ROLES.ACADEMY_ADMIN]: [
     { to: '/admin', label: 'Ana Sayfa', end: true },
@@ -37,12 +34,10 @@ const MENUS = {
     { to: '/admin/matches', label: 'Eşleşmeler' },
     { to: '/admin/reports', label: 'Raporlar' },
     { to: '/admin/settings', label: 'Akademi Ayarları' },
-    { to: '/settings', label: 'Ayarlar' },
   ],
   [ROLES.SUPER_ADMIN]: [
     { to: '/superadmin', label: 'Akademiler' },
     { to: '/admin/reports', label: 'Raporlar' },
-    { to: '/settings', label: 'Ayarlar' },
   ],
 }
 
@@ -243,7 +238,6 @@ function AppLayout() {
             <Brand to={homePath} />
           </div>
           <SidebarNav items={items} />
-          <p className="px-6 pb-5 text-small text-muted">{ROLE_LABELS[user.role]}</p>
         </aside>
 
         {/* Mobil çekmece menü (768px altı) */}
@@ -279,11 +273,6 @@ function AppLayout() {
                 </button>
               </div>
               <SidebarNav items={items} onNavigate={closeMenu} />
-              <div className="flex items-center justify-between px-6 pb-3 sm:hidden">
-                <span className="text-small text-muted">Tema</span>
-                <ThemeToggle />
-              </div>
-              <p className="px-6 pb-5 text-small text-muted">{ROLE_LABELS[user.role]}</p>
             </div>
           </div>
         )}
@@ -314,11 +303,8 @@ function AppLayout() {
               <span className="truncate font-bold">{academyName}</span>
             </div>
 
+            {/* Tema seçimi Ayarlar sayfasında (Görünüm) */}
             <div className="ml-auto flex items-center gap-1">
-              {/* Tema seçici: 640px üstünde üst barda, altında mobil menünün içinde */}
-              <div className="mr-1 hidden sm:block">
-                <ThemeToggle />
-              </div>
               <NotificationBell />
               <UserMenu user={user} onSignOut={handleSignOut} />
             </div>

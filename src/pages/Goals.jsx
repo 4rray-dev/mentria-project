@@ -19,10 +19,10 @@ import {
 import { getProfiles } from '../services/profiles.js'
 import { toDateKey } from '../utils/date.js'
 import { ROLES } from '../utils/roles.js'
+import { fullName } from '../utils/names.js'
 
 const STALE_MESSAGE = 'Bu adımın durumu değişmiş; liste güncellendi.'
 
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 const newestFirst = (a, b) => b.created_at.localeCompare(a.created_at)
 const byDueDate = (a, b) => (a.due_date ?? '').localeCompare(b.due_date ?? '')
 

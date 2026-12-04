@@ -55,7 +55,7 @@ export const NOTIFICATION_TYPES = {
   session_no_show: { category: 'sessions', link: () => '/sessions' },
   session_reminder: { category: 'reminders', link: () => '/sessions' },
   session_note: { category: 'notes', link: () => '/sessions' },
-  account_freeze_request: { category: 'account', link: () => '/admin/users' },
+  account_freeze_request: { category: 'account', link: () => '/admin/users?status=freeze' },
 }
 
 const FALLBACK = { category: null, link: () => '/notifications' }
