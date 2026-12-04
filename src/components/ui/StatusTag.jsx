@@ -18,6 +18,10 @@ const presets = {
   completed: { label: 'Tamamlandı', tone: 'success' },
   cancelled: { label: 'İptal edildi', tone: 'neutral' },
   no_show: { label: 'Katılmadı', tone: 'danger' },
+  todo: { label: 'Yapılacak', tone: 'neutral' },
+  in_progress: { label: 'Devam ediyor', tone: 'brand' },
+  pending_approval: { label: 'Onay bekliyor', tone: 'warning' },
+  done: { label: 'Tamamlandı', tone: 'success' },
 }
 
 /**
