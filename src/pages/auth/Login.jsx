@@ -1,27 +1,22 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Button, Input } from '../../components/ui'
+import { Button, Input, PasswordInput } from '../../components/ui'
 import AuthCard from '../../features/auth/AuthCard.jsx'
 import FormAlert from '../../features/auth/FormAlert.jsx'
 import { useAuth } from '../../hooks/useAuth.js'
-import { DEMO_ACCOUNTS } from '../../services/auth.js'
-import { ROLE_LABELS, getHomePath } from '../../utils/roles.js'
+import { DEMO_ACCOUNTS, getDemoPassword } from '../../services/auth.js'
+import { ROLE_LABELS, canAccessPath, getHomePath } from '../../utils/roles.js'
 import { focusFirstError, validateEmail } from '../../utils/validation.js'
 
 const FIELD_IDS = { email: 'login-email', password: 'login-password' }
 
-// Her rolün girebildiği ortak sayfalar (docs/sayfa-haritasi.md · Bölüm 5)
-const SHARED_PATHS = ['/notifications', '/settings', '/profile/']
-
 /**
  * Giriş sonrası nereye gidilecek: kullanıcı korumalı bir sayfadan /login'e geldiyse ve o sayfa
- * kendi rolüne açıksa oraya, değilse rolünün ana sayfasına.
+ * kendi rolüne açıksa oraya (sorgu parametreleriyle birlikte), değilse rolünün ana sayfasına.
  */
 function getRedirectPath(role, from) {
-  const home = getHomePath(role)
-  if (!from) return home
-  const allowed = from.startsWith(home) || SHARED_PATHS.some((path) => from.startsWith(path))
-  return allowed ? from : home
+  if (!from?.pathname || !canAccessPath(role, from.pathname)) return getHomePath(role)
+  return from.pathname + (from.search ?? '')
 }
 
 function validate({ email, password }) {
@@ -61,8 +56,7 @@ export default function Login() {
     setFormError('')
     try {
       const user = await login(values)
-      const from = location.state?.from?.pathname
-      navigate(getRedirectPath(user.role, from), { replace: true })
+      navigate(getRedirectPath(user.role, location.state?.from), { replace: true })
     } catch (error) {
       setFormError(error.message)
       setSubmitting(false)
@@ -99,10 +93,9 @@ export default function Login() {
           required
         />
         <div className="space-y-2">
-          <Input
+          <PasswordInput
             id={FIELD_IDS.password}
             label="Şifre"
-            type="password"
             autoComplete="current-password"
             value={values.password}
             onChange={update('password')}
@@ -133,7 +126,7 @@ export default function Login() {
                 size="sm"
                 variant="ghost"
                 onClick={() => {
-                  setValues({ email: account.email, password: account.password })
+                  setValues({ email: account.email, password: getDemoPassword(account.email) })
                   setErrors({})
                   setFormError('')
                 }}

@@ -43,7 +43,12 @@ export default function Table({
   }
 
   return (
-    <div className={cn('overflow-x-auto rounded-card border border-line bg-surface', className)}>
+    <div
+      className={cn(
+        'relative overflow-x-auto rounded-card border border-line bg-surface',
+        className,
+      )}
+    >
       <table className="w-full min-w-max text-left">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead className="border-b border-line text-small text-muted">

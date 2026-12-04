@@ -52,7 +52,7 @@ erDiagram
 | `linkedin_url`             | text        | LinkedIn profil adresi (opsiyonel)                                                                                             |
 | `github_url`               | text        | GitHub profil adresi (opsiyonel)                                                                                               |
 | `notification_preferences` | jsonb       | Bildirim tercihleri: `{ requests, sessions, reminders, notes, account }` → `false` olan kategori kapalı. Alan yoksa hepsi açık |
-| `freeze_requested_at`      | timestamptz | Hesap dondurma talebi zamanı (Ayarlar). Talep yoksa `null`                                                                     |
+| `freeze_requested_at`      | timestamptz | Hesap dondurma talebi zamanı (Ayarlar). Talep yoksa `null`. Yönetici hesabı pasifleştirince talep kapanır (`null`)             |
 | `freeze_reason`            | text        | Dondurma talebi gerekçesi (opsiyonel)                                                                                          |
 | `created_at`               | timestamptz |                                                                                                                                |
 
@@ -110,10 +110,12 @@ erDiagram
 | `message`          | text        |                                                                                                                        |
 | `status`           | text        | `pending` / `accepted` / `rejected` / `ended`. `accepted` = aktif eşleşme, `ended` = yöneticinin sonlandırdığı eşleşme |
 | `rejection_reason` | text        | Reddederken yazılan opsiyonel gerekçe                                                                                  |
-| `accepted_at`      | timestamptz | Eşleşmenin başladığı an. Yoksa `created_at` kullanılır                                                                 |
+| `accepted_at`      | timestamptz | Eşleşmenin başladığı an (mentor kabul edince ya da yönetici eşleştirince). Yoksa `created_at` kullanılır               |
 | `ended_at`         | timestamptz | Eşleşmenin sonlandırıldığı an                                                                                          |
 | `end_reason`       | text        | Sonlandırma gerekçesi (zorunlu)                                                                                        |
 | `created_at`       | timestamptz |                                                                                                                        |
+
+Bir mentee birden fazla mentorla eşleşebilir (her mentor farklı bir alanda yardım eder). Aynı mentor–mentee ikilisinin aynı anda tek aktif (`accepted`) eşleşmesi olur.
 
 ### sessions
 
@@ -212,17 +214,19 @@ Bildirim türleri (`src/features/notifications/notificationTypes.js`):
 
 ## Mock veri
 
-| Dosya                      | Kayıt                    |
-| -------------------------- | ------------------------ |
-| `academies.json`           | 2                        |
-| `profiles.json`            | 21 (6 mentor, 15 mentee) |
-| `mentor_details.json`      | 6                        |
-| `mentee_details.json`      | 15                       |
-| `availability_slots.json`  | 10                       |
-| `mentorship_requests.json` | 14                       |
-| `sessions.json`            | 65                       |
-| `session_notes.json`       | 51                       |
-| `goals.json`               | 10                       |
-| `milestones.json`          | 24                       |
-| `notifications.json`       | 14                       |
-| `invitations.json`         | 5                        |
+Süper admin profili mock veride yoktur; demo hesabıyla ilk girişte oluşturulur (`src/services/auth.js`).
+
+| Dosya                      | Kayıt                                          |
+| -------------------------- | ---------------------------------------------- |
+| `academies.json`           | 2                                              |
+| `profiles.json`            | 23 (6 mentor, 15 mentee, 2 akademi yöneticisi) |
+| `mentor_details.json`      | 6                                              |
+| `mentee_details.json`      | 15                                             |
+| `availability_slots.json`  | 10                                             |
+| `mentorship_requests.json` | 14                                             |
+| `sessions.json`            | 65                                             |
+| `session_notes.json`       | 51                                             |
+| `goals.json`               | 10                                             |
+| `milestones.json`          | 24                                             |
+| `notifications.json`       | 18                                             |
+| `invitations.json`         | 5                                              |

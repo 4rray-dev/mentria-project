@@ -250,5 +250,29 @@
     "linkedin_url": null,
     "github_url": null,
     "created_at": "2026-11-20T07:00:00.000Z"
+  },
+  {
+    "id": "usr-022",
+    "academy_id": "acd-01",
+    "role": "academy_admin",
+    "first_name": "Kerem",
+    "last_name": "Yıldız",
+    "email": "yonetici@kuzeyakademi.test",
+    "avatar_url": null,
+    "linkedin_url": null,
+    "github_url": null,
+    "created_at": "2026-08-03T08:00:00.000Z"
+  },
+  {
+    "id": "usr-023",
+    "academy_id": "acd-02",
+    "role": "academy_admin",
+    "first_name": "Gizem",
+    "last_name": "Aktaş",
+    "email": "yonetici@egeveri.test",
+    "avatar_url": null,
+    "linkedin_url": null,
+    "github_url": null,
+    "created_at": "2026-08-10T08:00:00.000Z"
   }
 ]

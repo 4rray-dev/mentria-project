@@ -4,7 +4,7 @@ import {
   Card,
   Checkbox,
   ConfirmDialog,
-  Input,
+  PasswordInput,
   Textarea,
   ThemeToggle,
 } from '../components/ui'
@@ -99,7 +99,6 @@ function PasswordForm({ email }) {
 
   const bind = (field) => ({
     id: PASSWORD_IDS[field],
-    type: 'password',
     value: values[field],
     error: errors[field],
     onChange: (event) => {
@@ -151,10 +150,20 @@ function PasswordForm({ email }) {
       <form noValidate onSubmit={handleSubmit} className="space-y-4">
         {/* Şifre yöneticileri için gizli kullanıcı adı alanı */}
         <input type="email" name="username" autoComplete="username" value={email} readOnly hidden />
-        <Input label="Mevcut şifre" required autoComplete="current-password" {...bind('current')} />
+        <PasswordInput
+          label="Mevcut şifre"
+          required
+          autoComplete="current-password"
+          {...bind('current')}
+        />
         <div className="grid gap-4 sm:grid-cols-2">
-          <Input label="Yeni şifre" required autoComplete="new-password" {...bind('next')} />
-          <Input
+          <PasswordInput
+            label="Yeni şifre"
+            required
+            autoComplete="new-password"
+            {...bind('next')}
+          />
+          <PasswordInput
             label="Yeni şifre (tekrar)"
             required
             autoComplete="new-password"

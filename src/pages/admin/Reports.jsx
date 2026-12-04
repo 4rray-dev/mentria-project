@@ -39,10 +39,10 @@ import {
   toSearchParams,
 } from '../../utils/reportCalculations.js'
 import { ROLES } from '../../utils/roles.js'
+import { fullName } from '../../utils/names.js'
 
 const collator = new Intl.Collator('tr')
 const EMPTY_RANGE = { start: new Date(0), end: new Date(0) }
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 
 /* ---------- Veri ---------- */
 

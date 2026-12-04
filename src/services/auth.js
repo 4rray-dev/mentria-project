@@ -19,7 +19,7 @@ const MIN_PASSWORD_LENGTH = 8
 const DEMO_PASSWORD = 'mentria123'
 
 // Her rol için hazır demo hesaplar: geçici giriş ekranı, rol değiştirici ve README (FE-36) kullanır.
-// Mentor ve mentee mock verideki gerçek profillerdir; yönetici ve süper admin ilk girişte oluşturulur.
+// Mentor, mentee ve akademi yöneticisi mock verideki gerçek profillerdir; süper admin ilk girişte oluşturulur.
 export const DEMO_ACCOUNTS = [
   { role: ROLES.MENTEE, email: 'ece.polat@kuzeyakademi.test', password: DEMO_PASSWORD },
   { role: ROLES.MENTOR, email: 'elif.sahin@kuzeyakademi.test', password: DEMO_PASSWORD },
@@ -27,15 +27,9 @@ export const DEMO_ACCOUNTS = [
   { role: ROLES.SUPER_ADMIN, email: 'admin@mentria.test', password: DEMO_PASSWORD },
 ]
 
-// Mock veride yönetici ve süper admin profili yok; ilk girişte bu bilgilerle oluşturulur.
-// Süper admin platform geneli çalışır ama veri modeli gereği academy_id dolu olmalı.
+// Mock veride süper admin profili yok (platform geneli çalışır); ilk girişte bu bilgilerle oluşturulur.
+// Veri modeli gereği academy_id dolu olmalı.
 const DEMO_PROFILE_SEEDS = {
-  'yonetici@kuzeyakademi.test': {
-    academy_id: 'acd-01',
-    role: ROLES.ACADEMY_ADMIN,
-    first_name: 'Kerem',
-    last_name: 'Yıldız',
-  },
   'admin@mentria.test': {
     academy_id: 'acd-01',
     role: ROLES.SUPER_ADMIN,
@@ -55,12 +49,21 @@ const findDemoAccount = (email) => DEMO_ACCOUNTS.find((account) => account.email
 // Demo hesabın güncel şifresi: Ayarlar'dan değiştirildiyse yenisi, değilse varsayılan
 const demoPasswordOf = (demo) => readJSON(DEMO_PASSWORDS_KEY)?.[demo.email] ?? demo.password
 
+/**
+ * Demo hesabın güncel şifresi (giriş ekranındaki demo butonları ve rol değiştirici kullanır).
+ * Şifre Ayarlar'dan değiştirildiyse yenisini döner; demo hesap değilse null.
+ */
+export function getDemoPassword(email) {
+  const demo = findDemoAccount(normalizeEmail(email))
+  return demo ? demoPasswordOf(demo) : null
+}
+
 async function findProfileByEmail(email) {
   const [profile] = await findAcrossAcademies('profiles', { email })
   return profile ?? null
 }
 
-// Demo hesabın profilini bulur; yönetici / süper admin ise ve yoksa oluşturur.
+// Demo hesabın profilini bulur; süper admin ise ve yoksa oluşturur.
 async function getOrCreateDemoProfile(email) {
   const existing = await findProfileByEmail(email)
   if (existing) return existing

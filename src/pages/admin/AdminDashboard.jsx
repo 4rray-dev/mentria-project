@@ -11,6 +11,7 @@ import { getMilestones } from '../../services/milestones.js'
 import { getProfiles } from '../../services/profiles.js'
 import { getSessions } from '../../services/sessions.js'
 import { ROLES, ROLE_LABELS } from '../../utils/roles.js'
+import { fullName } from '../../utils/names.js'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 const INACTIVE_DAYS = 14 // bu kadar gündür görüşme yapmayan mentee "dikkat gerektirir"
@@ -18,8 +19,6 @@ const ACTIVITY_LIMIT = 8
 
 const relativeTime = new Intl.RelativeTimeFormat('tr', { numeric: 'auto' })
 const monthName = new Intl.DateTimeFormat('tr', { month: 'long' })
-
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 
 /* ---------- Veri ---------- */
 

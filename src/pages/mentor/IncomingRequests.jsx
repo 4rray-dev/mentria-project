@@ -9,12 +9,12 @@ import { getMentorDetails } from '../../services/mentorDetails.js'
 import { getRequestById, getRequests, updateRequest } from '../../services/mentorshipRequests.js'
 import { notify } from '../../services/notifications.js'
 import { getProfiles } from '../../services/profiles.js'
+import { fullName } from '../../utils/names.js'
 
 const CAPACITY_FULL_MESSAGE =
   'Kontenjanın dolu. Yeni talepleri kabul edebilmek için kontenjanında yer açılmalı.'
 const NOT_PENDING_MESSAGE = 'Bu talep artık beklemede değil; liste güncellendi.'
 
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 const newestFirst = (a, b) => b.created_at.localeCompare(a.created_at)
 
 /* ---------- Veri ve işlemler ---------- */
@@ -42,7 +42,11 @@ async function acceptRequest(academyId, mentor, requestId, capacity) {
   if (request?.status !== 'pending') return { warning: NOT_PENDING_MESSAGE }
   if (accepted.length >= capacity) return { warning: CAPACITY_FULL_MESSAGE }
 
-  await updateRequest(academyId, requestId, { status: 'accepted' })
+  // Eşleşmenin başladığı an (Eşleşmeler sayfasındaki "Başlangıç")
+  await updateRequest(academyId, requestId, {
+    status: 'accepted',
+    accepted_at: new Date().toISOString(),
+  })
   await notify(academyId, {
     user_id: request.mentee_id,
     type: 'request_accepted',
