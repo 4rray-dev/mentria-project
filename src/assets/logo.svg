@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="MENTRIA">
+  <defs>
+    <clipPath id="mentria-bowl"><circle cx="111" cy="110.5" r="17"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="284" height="284" rx="58" fill="#C6F432"/>
+  <!-- Mentee (küçük figür) -->
+  <circle cx="111" cy="110.5" r="21.5" fill="none" stroke="#111111" stroke-width="4"/>
+  <path clip-path="url(#mentria-bowl)" fill="#111111" fill-opacity="0.35"
+        d="M84.5 112 q5.5 -5 11 0 t11 0 t11 0 t11 0 t11 0 V132 H84.5 Z"/>
+  <path clip-path="url(#mentria-bowl)" fill="#111111"
+        d="M90 115 q5.5 -5 11 0 t11 0 t11 0 t11 0 V132 H90 Z"/>
+  <rect x="88" y="152" width="45" height="100" rx="22.5" fill="#111111"/>
+  <!-- Mentor (büyük figür) -->
+  <circle cx="179" cy="74.5" r="25" fill="#111111"/>
+  <rect x="157" y="115" width="44" height="137" rx="22" fill="#111111"/>
+</svg>
