@@ -1,4 +1,4 @@
-import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
 import PublicLayout from '../layouts/PublicLayout.jsx'
 import AdminDashboard from '../pages/admin/AdminDashboard.jsx'
@@ -18,10 +18,13 @@ import IncomingRequests from '../pages/mentor/IncomingRequests.jsx'
 import EditProfile from '../pages/profile/EditProfile.jsx'
 import Profile from '../pages/profile/Profile.jsx'
 import Landing from '../pages/public/Landing.jsx'
+import Forbidden from '../pages/errors/Forbidden.jsx'
+import NotFound from '../pages/errors/NotFound.jsx'
 import Goals from '../pages/Goals.jsx'
+import Notifications from '../pages/Notifications.jsx'
 import Sessions from '../pages/Sessions.jsx'
-import { useAuth } from '../hooks/useAuth.js'
-import { ROLES, getHomePath } from '../utils/roles.js'
+import Settings from '../pages/Settings.jsx'
+import { ROLES } from '../utils/roles.js'
 import { GuestOnlyRoute, ProtectedRoute } from './ProtectedRoute.jsx'
 
 // Rota listesi: docs/sayfa-haritasi.md · Bölüm 3 ve 5
@@ -50,25 +53,6 @@ function PublicPage({ children }) {
   return <div className="mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-16">{children}</div>
 }
 
-// Hata sayfalarının son hali FE-29 görevinde yapılacak.
-function ErrorPage({ code, message }) {
-  const { currentUser: user } = useAuth()
-  return (
-    <PublicPage>
-      <div className="flex flex-col items-center gap-3 py-10 text-center">
-        <p className="text-6xl font-extrabold">{code}</p>
-        <h1 className="text-h2">{message}</h1>
-        <Link
-          to={user ? getHomePath(user.role) : '/'}
-          className="mt-4 rounded-full bg-brand px-6 py-3 font-bold text-on-brand focus-ring"
-        >
-          Ana sayfaya dön
-        </Link>
-      </div>
-    </PublicPage>
-  )
-}
-
 /* ---------- Rotalar ---------- */
 
 function AppRoutes() {
@@ -88,11 +72,9 @@ function AppRoutes() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
         </Route>
 
-        <Route
-          path="/403"
-          element={<ErrorPage code="403" message="Bu sayfaya erişim yetkin yok" />}
-        />
-        <Route path="*" element={<ErrorPage code="404" message="Sayfa bulunamadı" />} />
+        {/* Hata sayfaları (FE-29) */}
+        <Route path="/403" element={<Forbidden />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
 
       {/* Mentee onboarding: tam ekran, sidebar yok */}
@@ -166,8 +148,8 @@ function AppRoutes() {
 
           {/* Tüm roller */}
           <Route path="/profile/:id" element={<Profile />} />
-          <Route path="/notifications" element={<Placeholder title="Bildirimler" task="FE-28" />} />
-          <Route path="/settings" element={<Placeholder title="Ayarlar" task="FE-29" />} />
+          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/settings" element={<Settings />} />
         </Route>
       </Route>
     </Routes>

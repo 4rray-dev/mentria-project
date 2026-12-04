@@ -7,7 +7,7 @@ import { useAuth } from '../../hooks/useAuth.js'
 import { toast } from '../../hooks/useToast.js'
 import { getMentorDetails } from '../../services/mentorDetails.js'
 import { getRequestById, getRequests, updateRequest } from '../../services/mentorshipRequests.js'
-import { createNotification } from '../../services/notifications.js'
+import { notify } from '../../services/notifications.js'
 import { getProfiles } from '../../services/profiles.js'
 
 const CAPACITY_FULL_MESSAGE =
@@ -43,8 +43,9 @@ async function acceptRequest(academyId, mentor, requestId, capacity) {
   if (accepted.length >= capacity) return { warning: CAPACITY_FULL_MESSAGE }
 
   await updateRequest(academyId, requestId, { status: 'accepted' })
-  await createNotification(academyId, {
+  await notify(academyId, {
     user_id: request.mentee_id,
+    type: 'request_accepted',
     message: `${fullName(mentor)} mentorluk talebini kabul etti.`,
   })
   return {}
@@ -58,8 +59,9 @@ async function rejectRequest(academyId, mentor, requestId, reason) {
     status: 'rejected',
     rejection_reason: reason || null,
   })
-  await createNotification(academyId, {
+  await notify(academyId, {
     user_id: request.mentee_id,
+    type: 'request_rejected',
     message: `${fullName(mentor)} mentorluk talebini reddetti.`,
   })
   return {}

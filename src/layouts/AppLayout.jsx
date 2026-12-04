@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bell, ChevronDown, Menu, X } from 'lucide-react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { ChevronDown, Menu, X } from 'lucide-react'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import logo from '../assets/logo.svg'
+import ErrorBoundary from '../components/ErrorBoundary.jsx'
 import { Avatar, ThemeToggle } from '../components/ui'
+import NotificationBell from '../features/notifications/NotificationBell.jsx'
+import NotificationsProvider from '../features/notifications/NotificationsProvider.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { cn } from '../utils/cn.js'
 import { ROLES, ROLE_LABELS, getHomePath } from '../utils/roles.js'
@@ -178,6 +181,7 @@ function UserMenu({ user, onSignOut }) {
 function AppLayout() {
   const { currentUser: user, academy, logout } = useAuth()
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const openButtonRef = useRef(null)
   const closeButtonRef = useRef(null)
@@ -224,110 +228,111 @@ function AppLayout() {
     user.role === ROLES.SUPER_ADMIN ? 'Platform Yönetimi' : (academy?.name ?? 'Akademi')
 
   return (
-    <div className="min-h-screen">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand"
-      >
-        İçeriğe geç
-      </a>
+    <NotificationsProvider>
+      <div className="min-h-screen">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand"
+        >
+          İçeriğe geç
+        </a>
 
-      {/* Masaüstü sidebar (768px ve üstü) */}
-      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-surface md:flex">
-        <div className="flex h-16 items-center px-6">
-          <Brand to={homePath} />
-        </div>
-        <SidebarNav items={items} />
-        <p className="px-6 pb-5 text-small text-muted">{ROLE_LABELS[user.role]}</p>
-      </aside>
-
-      {/* Mobil çekmece menü (768px altı) */}
-      {menuOpen && (
-        <div className="fixed inset-0 z-40 md:hidden">
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="Menüyü kapat"
-            onClick={closeMenu}
-            className="absolute inset-0 h-full w-full bg-black/50"
-          />
-          <div
-            id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Ana menü"
-            className="relative flex h-full w-72 max-w-[85%] flex-col bg-surface shadow-soft"
-          >
-            <div className="flex h-16 items-center justify-between px-4">
-              <Brand to={homePath} onNavigate={closeMenu} />
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={() => {
-                  closeMenu()
-                  openButtonRef.current?.focus()
-                }}
-                className="rounded-full p-2 hover:bg-page focus-ring"
-              >
-                <X size={22} aria-hidden="true" />
-                <span className="sr-only">Menüyü kapat</span>
-              </button>
-            </div>
-            <SidebarNav items={items} onNavigate={closeMenu} />
-            <div className="flex items-center justify-between px-6 pb-3 sm:hidden">
-              <span className="text-small text-muted">Tema</span>
-              <ThemeToggle />
-            </div>
-            <p className="px-6 pb-5 text-small text-muted">{ROLE_LABELS[user.role]}</p>
+        {/* Masaüstü sidebar (768px ve üstü) */}
+        <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-surface md:flex">
+          <div className="flex h-16 items-center px-6">
+            <Brand to={homePath} />
           </div>
-        </div>
-      )}
+          <SidebarNav items={items} />
+          <p className="px-6 pb-5 text-small text-muted">{ROLE_LABELS[user.role]}</p>
+        </aside>
 
-      <div className="md:pl-64">
-        {/* Üst bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-surface px-4 md:px-8">
-          <button
-            ref={openButtonRef}
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            className="rounded-full p-2 hover:bg-page focus-ring md:hidden"
-          >
-            <Menu size={22} aria-hidden="true" />
-            <span className="sr-only">Menüyü aç</span>
-          </button>
-
-          {/* Akademi logosu FE-32'de akademi ayarlarından gelecek */}
-          <div className="flex min-w-0 items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="flex size-9 shrink-0 items-center justify-center rounded-input bg-brand font-extrabold text-on-brand"
+        {/* Mobil çekmece menü (768px altı) */}
+        {menuOpen && (
+          <div className="fixed inset-0 z-40 md:hidden">
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-label="Menüyü kapat"
+              onClick={closeMenu}
+              className="absolute inset-0 h-full w-full bg-black/50"
+            />
+            <div
+              id="mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Ana menü"
+              className="relative flex h-full w-72 max-w-[85%] flex-col bg-surface shadow-soft"
             >
-              {academyName[0]}
-            </span>
-            <span className="truncate font-bold">{academyName}</span>
-          </div>
-
-          <div className="ml-auto flex items-center gap-1">
-            {/* Tema seçici: 640px üstünde üst barda, altında mobil menünün içinde */}
-            <div className="mr-1 hidden sm:block">
-              <ThemeToggle />
+              <div className="flex h-16 items-center justify-between px-4">
+                <Brand to={homePath} onNavigate={closeMenu} />
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={() => {
+                    closeMenu()
+                    openButtonRef.current?.focus()
+                  }}
+                  className="rounded-full p-2 hover:bg-page focus-ring"
+                >
+                  <X size={22} aria-hidden="true" />
+                  <span className="sr-only">Menüyü kapat</span>
+                </button>
+              </div>
+              <SidebarNav items={items} onNavigate={closeMenu} />
+              <div className="flex items-center justify-between px-6 pb-3 sm:hidden">
+                <span className="text-small text-muted">Tema</span>
+                <ThemeToggle />
+              </div>
+              <p className="px-6 pb-5 text-small text-muted">{ROLE_LABELS[user.role]}</p>
             </div>
-            {/* Okunmamış sayısı FE-28'de eklenecek */}
-            <Link to="/notifications" className="rounded-full p-2 hover:bg-page focus-ring">
-              <Bell size={22} aria-hidden="true" />
-              <span className="sr-only">Bildirimler</span>
-            </Link>
-            <UserMenu user={user} onSignOut={handleSignOut} />
           </div>
-        </header>
+        )}
 
-        <main id="main" className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8 md:py-8">
-          <Outlet />
-        </main>
+        <div className="md:pl-64">
+          {/* Üst bar */}
+          <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-surface px-4 md:px-8">
+            <button
+              ref={openButtonRef}
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className="rounded-full p-2 hover:bg-page focus-ring md:hidden"
+            >
+              <Menu size={22} aria-hidden="true" />
+              <span className="sr-only">Menüyü aç</span>
+            </button>
+
+            {/* Akademi logosu FE-32'de akademi ayarlarından gelecek */}
+            <div className="flex min-w-0 items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="flex size-9 shrink-0 items-center justify-center rounded-input bg-brand font-extrabold text-on-brand"
+              >
+                {academyName[0]}
+              </span>
+              <span className="truncate font-bold">{academyName}</span>
+            </div>
+
+            <div className="ml-auto flex items-center gap-1">
+              {/* Tema seçici: 640px üstünde üst barda, altında mobil menünün içinde */}
+              <div className="mr-1 hidden sm:block">
+                <ThemeToggle />
+              </div>
+              <NotificationBell />
+              <UserMenu user={user} onSignOut={handleSignOut} />
+            </div>
+          </header>
+
+          <main id="main" className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8 md:py-8">
+            {/* Sayfa çökerse menü ve üst bar yerinde kalır, yalnızca içerik hata sayfasına döner */}
+            <ErrorBoundary resetKey={pathname}>
+              <Outlet />
+            </ErrorBoundary>
+          </main>
+        </div>
       </div>
-    </div>
+    </NotificationsProvider>
   )
 }
 

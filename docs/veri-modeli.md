@@ -39,19 +39,22 @@ erDiagram
 
 ### profiles
 
-| Alan           | Tip         | Açıklama                                                                           |
-| -------------- | ----------- | ---------------------------------------------------------------------------------- |
-| `id`           | uuid        |                                                                                    |
-| `academy_id`   | uuid        | → `academies.id`                                                                   |
-| `role`         | text        | `super_admin` / `academy_admin` / `mentor` / `mentee`                              |
-| `first_name`   | text        |                                                                                    |
-| `last_name`    | text        |                                                                                    |
-| `email`        | text        |                                                                                    |
-| `avatar_url`   | text        | Profil fotoğrafı. Yoksa baş harfler gösterilir.                                    |
-| `status`       | text        | `active` / `inactive`. Pasif kullanıcı giriş yapamaz. Alan yoksa `active` sayılır. |
-| `linkedin_url` | text        | LinkedIn profil adresi (opsiyonel)                                                 |
-| `github_url`   | text        | GitHub profil adresi (opsiyonel)                                                   |
-| `created_at`   | timestamptz |                                                                                    |
+| Alan                       | Tip         | Açıklama                                                                                                                       |
+| -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `id`                       | uuid        |                                                                                                                                |
+| `academy_id`               | uuid        | → `academies.id`                                                                                                               |
+| `role`                     | text        | `super_admin` / `academy_admin` / `mentor` / `mentee`                                                                          |
+| `first_name`               | text        |                                                                                                                                |
+| `last_name`                | text        |                                                                                                                                |
+| `email`                    | text        |                                                                                                                                |
+| `avatar_url`               | text        | Profil fotoğrafı. Yoksa baş harfler gösterilir.                                                                                |
+| `status`                   | text        | `active` / `inactive`. Pasif kullanıcı giriş yapamaz. Alan yoksa `active` sayılır.                                             |
+| `linkedin_url`             | text        | LinkedIn profil adresi (opsiyonel)                                                                                             |
+| `github_url`               | text        | GitHub profil adresi (opsiyonel)                                                                                               |
+| `notification_preferences` | jsonb       | Bildirim tercihleri: `{ requests, sessions, reminders, notes, account }` → `false` olan kategori kapalı. Alan yoksa hepsi açık |
+| `freeze_requested_at`      | timestamptz | Hesap dondurma talebi zamanı (Ayarlar). Talep yoksa `null`                                                                     |
+| `freeze_reason`            | text        | Dondurma talebi gerekçesi (opsiyonel)                                                                                          |
+| `created_at`               | timestamptz |                                                                                                                                |
 
 ### mentor_details
 
@@ -167,13 +170,34 @@ erDiagram
 
 ### notifications
 
-| Alan         | Tip         | Açıklama                |
-| ------------ | ----------- | ----------------------- |
-| `id`         | uuid        |                         |
-| `academy_id` | uuid        | → `academies.id`        |
-| `user_id`    | uuid        | → `profiles.id` (alıcı) |
-| `message`    | text        |                         |
-| `created_at` | timestamptz |                         |
+| Alan         | Tip         | Açıklama                                                                                      |
+| ------------ | ----------- | --------------------------------------------------------------------------------------------- |
+| `id`         | uuid        |                                                                                               |
+| `academy_id` | uuid        | → `academies.id`                                                                              |
+| `user_id`    | uuid        | → `profiles.id` (alıcı)                                                                       |
+| `type`       | text        | Bildirim türü (aşağıdaki liste). Tıklanınca gidilecek sayfayı ve tercih kategorisini belirler |
+| `message`    | text        |                                                                                               |
+| `session_id` | uuid        | → `sessions.id` (görüşmeyle ilgili bildirimlerde, opsiyonel)                                  |
+| `is_read`    | boolean     | Okundu mu                                                                                     |
+| `read_at`    | timestamptz | Okunduğu an (okunmadıysa `null`)                                                              |
+| `created_at` | timestamptz |                                                                                               |
+
+Bildirim türleri (`src/features/notifications/notificationTypes.js`):
+
+| Tür                                                               | Alıcı              | Tercih kategorisi      | Tıklanınca             |
+| ----------------------------------------------------------------- | ------------------ | ---------------------- | ---------------------- |
+| `request_received`                                                | Mentor             | Talepler ve eşleşmeler | `/mentor/requests`     |
+| `request_withdrawn`                                               | Mentor             | Talepler ve eşleşmeler | `/mentor/requests`     |
+| `request_accepted` / `request_rejected`                           | Mentee             | Talepler ve eşleşmeler | `/mentee/requests`     |
+| `match_created`                                                   | Mentor, mentee     | Talepler ve eşleşmeler | `/goals`               |
+| `match_ended`                                                     | Mentor, mentee     | Talepler ve eşleşmeler | Rolün talepler sayfası |
+| `session_scheduled` / `session_rescheduled` / `session_cancelled` | Mentor, mentee     | Görüşme planlama       | `/sessions`            |
+| `session_no_show`                                                 | Mentee             | Görüşme planlama       | `/sessions`            |
+| `session_reminder`                                                | Mentor, mentee     | Görüşme hatırlatmaları | `/sessions`            |
+| `session_note`                                                    | Mentee             | Görüşme notları        | `/sessions`            |
+| `account_freeze_request`                                          | Akademi yöneticisi | Hesap talepleri        | `/admin/users`         |
+
+⚠️ Mock: görüşme hatırlatması (24 saatten az kalan planlı görüşme) kullanıcı uygulamayı açtığında oluşturulur. Supabase'de zamanlanmış bir fonksiyonla sunucuda yapılacak.
 
 ### invitations
 
