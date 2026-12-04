@@ -16,6 +16,8 @@ const ACCOUNTS_KEY = 'auth_users' // davetle kayıt olan kullanıcılar (Supabas
 const SESSION_KEY = 'session'
 const DEMO_PASSWORDS_KEY = 'demo_passwords' // Ayarlar'dan değiştirilen demo hesap şifreleri
 const MIN_PASSWORD_LENGTH = 8
+const INACTIVE = 'inactive' // academies.status
+const ACADEMY_INACTIVE_MESSAGE = 'Akademin pasif durumda. Platform yöneticisiyle iletişime geç.'
 const DEMO_PASSWORD = 'mentria123'
 
 // Her rol için hazır demo hesaplar: geçici giriş ekranı, rol değiştirici ve README (FE-36) kullanır.
@@ -75,11 +77,27 @@ async function getOrCreateDemoProfile(email) {
   return createProfile(academyId, { ...data, email })
 }
 
+// Oturumda tutulan akademi bilgisi: ad, marka (logo, renk) ve mentor varsayılan kontenjanı (FE-32)
+function toSessionAcademy(academy) {
+  return {
+    id: academy.id,
+    name: academy.name,
+    logo_url: academy.logo_url ?? null,
+    primary_color: academy.primary_color ?? null,
+    default_max_mentees: academy.default_max_mentees ?? null,
+  }
+}
+
+// Pasif akademinin kullanıcıları giriş yapamaz; süper admin platform geneli çalıştığı için etkilenmez
+const isBlockedByAcademy = (role, academy) =>
+  role !== ROLES.SUPER_ADMIN && academy?.status === INACTIVE
+
 async function startSession(profile) {
   const academy = await getAcademy(profile.academy_id)
+  if (isBlockedByAcademy(profile.role, academy)) throw new Error(ACADEMY_INACTIVE_MESSAGE)
   const session = {
     user: profile,
-    academy: academy ? { id: academy.id, name: academy.name } : null,
+    academy: academy ? toSessionAcademy(academy) : null,
   }
   writeJSON(SESSION_KEY, session)
   return session
@@ -149,6 +167,9 @@ export async function signUp({
   if (invitation.email && normalizeEmail(invitation.email) !== normalized) {
     throw new Error('Bu davet farklı bir e-posta adresine gönderilmiş.')
   }
+  if (isBlockedByAcademy(invitation.role, await getAcademy(invitation.academy_id))) {
+    throw new Error('Bu davetin akademisi pasif durumda. Platform yöneticisiyle iletişime geç.')
+  }
 
   const emailTaken =
     findDemoAccount(normalized) ||
@@ -184,6 +205,35 @@ export function updateSessionUser(user) {
   const next = { ...session, user }
   writeJSON(SESSION_KEY, next)
   return next
+}
+
+/**
+ * Akademi ayarları kaydedilince oturumdaki akademi bilgisini günceller (logo, renk, ad · FE-32).
+ */
+export function updateSessionAcademy(academy) {
+  const session = readJSON(SESSION_KEY)
+  if (!session?.user) return null
+  const next = { ...session, academy: toSessionAcademy(academy) }
+  writeJSON(SESSION_KEY, next)
+  return next
+}
+
+/**
+ * Kayıtlı oturumun akademi bilgisini yeniler (uygulama açılışında · AuthContext).
+ * Akademi düzenlendiyse yeni ad / logo / renk gelir. Akademi pasifleştirildiyse oturum kapanır
+ * (süper admin hariç). Dönen: { session (yoksa null), blocked }
+ */
+export async function refreshSession() {
+  const session = getStoredSession()
+  if (!session) return { session: null, blocked: false }
+  const academy = await getAcademy(session.user.academy_id)
+  if (isBlockedByAcademy(session.user.role, academy)) {
+    await signOut()
+    return { session: null, blocked: true }
+  }
+  const next = { ...session, academy: academy ? toSessionAcademy(academy) : session.academy }
+  writeJSON(SESSION_KEY, next)
+  return { session: next, blocked: false }
 }
 
 /**
