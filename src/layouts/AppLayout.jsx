@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import logo from '../assets/logo.svg'
 import ErrorBoundary from '../components/ErrorBoundary.jsx'
 import { Avatar } from '../components/ui'
+import { useAcademyBranding } from '../features/academies/useAcademyBranding.js'
 import NotificationBell from '../features/notifications/NotificationBell.jsx'
 import NotificationsProvider from '../features/notifications/NotificationsProvider.jsx'
 import { useAuth } from '../hooks/useAuth.js'
@@ -213,14 +214,18 @@ function AppLayout() {
     navigate('/login', { replace: true })
   }
 
+  // Akademi rengi (FE-32): süper admin platform geneli çalışır, MENTRIA renginde kalır
+  const isSuperAdmin = user?.role === ROLES.SUPER_ADMIN
+  useAcademyBranding(isSuperAdmin ? null : academy?.primary_color)
+
   // Çıkış anında kısa süre kullanıcı boş kalabilir; ProtectedRoute zaten /login'e yönlendirir
   if (!user) return null
 
   const items = MENUS[user.role] ?? []
   const homePath = getHomePath(user.role)
   // Süper admin platform geneli çalışır; diğer roller kendi akademisinin adını görür
-  const academyName =
-    user.role === ROLES.SUPER_ADMIN ? 'Platform Yönetimi' : (academy?.name ?? 'Akademi')
+  const academyName = isSuperAdmin ? 'Platform Yönetimi' : (academy?.name ?? 'Akademi')
+  const academyLogo = isSuperAdmin ? null : academy?.logo_url
 
   return (
     <NotificationsProvider>
@@ -292,14 +297,24 @@ function AppLayout() {
               <span className="sr-only">Menüyü aç</span>
             </button>
 
-            {/* Akademi logosu FE-32'de akademi ayarlarından gelecek */}
+            {/* Akademi logosu Akademi Ayarları'ndan gelir (FE-32); yoksa adın baş harfi */}
             <div className="flex min-w-0 items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="flex size-9 shrink-0 items-center justify-center rounded-input bg-brand font-extrabold text-on-brand"
-              >
-                {academyName[0]}
-              </span>
+              {academyLogo ? (
+                <img
+                  src={academyLogo}
+                  alt=""
+                  width="36"
+                  height="36"
+                  className="size-9 shrink-0 rounded-input object-contain"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-input bg-brand font-extrabold text-on-brand"
+                >
+                  {academyName[0]}
+                </span>
+              )}
               <span className="truncate font-bold">{academyName}</span>
             </div>
 

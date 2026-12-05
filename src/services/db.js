@@ -134,3 +134,17 @@ export async function findAcrossAcademies(name, filters = {}) {
   const rows = getTable(name).filter((record) => matchesFilters(record, filters))
   return structuredClone(rows)
 }
+
+/**
+ * Yeni akademi kaydı (yalnızca süper admin · FE-32).
+ * Veri modelinde akademinin academy_id değeri kendi id'sidir; genel create() id'yi ayrı ürettiği için
+ * akademi bu fonksiyonla oluşturulur. Supabase'de karşılığı yetkili bir insert / RPC olur.
+ */
+export async function createAcademyRecord(data) {
+  await simulateLatency()
+  const id = crypto.randomUUID()
+  const record = { ...data, id, academy_id: id, created_at: new Date().toISOString() }
+  getTable('academies').push(record)
+  saveTable('academies')
+  return structuredClone(record)
+}

@@ -35,6 +35,19 @@ function randomCodePart(length = 4) {
   return Array.from(values, (value) => CODE_ALPHABET[value % CODE_ALPHABET.length]).join('')
 }
 
+// Kod tüm akademilerde benzersiz olmalı (kayıtta akademi koddan bulunur)
+function codeGenerator(academyName, allInvitations) {
+  const usedCodes = new Set(allInvitations.map((invitation) => invitation.code))
+  const prefix = codePrefix(academyName)
+  return () => {
+    let code
+    do code = `${prefix}-${randomCodePart()}`
+    while (usedCodes.has(code))
+    usedCodes.add(code)
+    return code
+  }
+}
+
 function toRole(cell) {
   const value = cell.trim().toLocaleLowerCase('tr')
   return INVITABLE_ROLES.includes(value) ? value : null
@@ -95,16 +108,7 @@ export async function createInvites({ academyId, academyName, entries }) {
       .map((invitation) => normalizeEmail(invitation.email)),
   )
 
-  // Kod tüm akademilerde benzersiz olmalı (kayıtta akademi koddan bulunur)
-  const usedCodes = new Set(allInvitations.map((invitation) => invitation.code))
-  const prefix = codePrefix(academyName)
-  const newCode = () => {
-    let code
-    do code = `${prefix}-${randomCodePart()}`
-    while (usedCodes.has(code))
-    usedCodes.add(code)
-    return code
-  }
+  const newCode = codeGenerator(academyName, allInvitations)
 
   const toCreate = []
   for (const { raw, email, role } of entries) {
@@ -128,6 +132,40 @@ export async function createInvites({ academyId, academyName, entries }) {
   }
 
   return { created, invalid, skipped }
+}
+
+/**
+ * Akademi yöneticisi davetinin e-postasını kontrol eder (süper admin · FE-32).
+ * Kayıt kurallarıyla aynı: geçerli olmalı, hiçbir akademide hesabı ya da bekleyen daveti olmamalı.
+ * Sorun varsa Türkçe mesajlı Error fırlatır; yoksa küçük harfe çevrilmiş e-postayı döner.
+ */
+export async function checkAdminInviteEmail(email) {
+  const normalized = normalizeEmail(email)
+  if (!isValidEmail(normalized)) {
+    throw new Error('Geçerli bir e-posta adresi gir (ör. ad@ornek.com).')
+  }
+
+  const [profiles, invitations] = await Promise.all([
+    findAcrossAcademies('profiles', { email: normalized }),
+    findAcrossAcademies('invitations', { email: normalized }),
+  ])
+  if (profiles.length > 0 || DEMO_ACCOUNTS.some((account) => account.email === normalized)) {
+    throw new Error('Bu e-postayla zaten bir hesap var.')
+  }
+  if (invitations.length > 0) throw new Error('Bu e-postanın bekleyen bir daveti var.')
+  return normalized
+}
+
+/**
+ * Akademi yöneticisi daveti oluşturur. Kayıt sayfasında bu kodla kayıt olan kişi
+ * o akademinin yöneticisi olur (rol ve akademi davetten gelir · services/auth.js → signUp).
+ * Dönen: davet kaydı { email, role, code, ... }
+ */
+export async function createAdminInvite({ academyId, academyName, email }) {
+  const normalized = await checkAdminInviteEmail(email)
+  const allInvitations = await findAcrossAcademies('invitations')
+  const code = codeGenerator(academyName, allInvitations)()
+  return createInvitation(academyId, { email: normalized, role: ROLES.ACADEMY_ADMIN, code })
 }
 
 export async function copyText(text, successMessage = 'Kopyalandı') {

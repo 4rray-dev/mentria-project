@@ -81,7 +81,9 @@ async function loadForm(academyId, user) {
   }
 }
 
-function toFormValues(profile, details) {
+// defaultMaxMentees: akademinin mentor varsayılan kontenjanı (Akademi Ayarları · FE-32);
+// mentor kapasitesini henüz girmediyse alana bu sayı gelir
+function toFormValues(profile, details, defaultMaxMentees) {
   return {
     avatarUrl: profile.avatar_url ?? null,
     firstName: profile.first_name ?? '',
@@ -94,7 +96,7 @@ function toFormValues(profile, details) {
     company: details?.company ?? '',
     expertise: details?.expertise ?? [],
     experienceYears: details?.experience_years != null ? String(details.experience_years) : '',
-    maxMentees: details?.max_mentees != null ? String(details.max_mentees) : '',
+    maxMentees: String(details?.max_mentees ?? defaultMaxMentees ?? ''),
     // Mentee
     interests: details?.interests ?? [],
     level: details?.level ?? '',
@@ -218,7 +220,8 @@ function LevelField({ value, error, onChange }) {
 /* ---------- Sayfa ---------- */
 
 export default function EditProfile() {
-  const { academyId, currentUser, updateUser } = useAuth()
+  const { academyId, academy, currentUser, updateUser } = useAuth()
+  const defaultMaxMentees = academy?.default_max_mentees
   const navigate = useNavigate()
   const isMentor = currentUser.role === ROLES.MENTOR
 
@@ -233,7 +236,7 @@ export default function EditProfile() {
       .then((data) => {
         if (ignore) return
         setForm(data)
-        setValues(toFormValues(data.profile, data.details))
+        setValues(toFormValues(data.profile, data.details, defaultMaxMentees))
       })
       .catch(() => {
         if (!ignore) toast.error('Profil yüklenemedi. Lütfen sayfayı yenile.')
@@ -241,7 +244,7 @@ export default function EditProfile() {
     return () => {
       ignore = true
     }
-  }, [academyId, currentUser])
+  }, [academyId, currentUser, defaultMaxMentees])
 
   const title = <h1 className="text-h1">Profili düzenle</h1>
 

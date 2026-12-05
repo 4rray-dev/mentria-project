@@ -30,12 +30,16 @@ erDiagram
 
 ### academies
 
-| Alan         | Tip         | Açıklama                     |
-| ------------ | ----------- | ---------------------------- |
-| `id`         | uuid        |                              |
-| `academy_id` | uuid        | Akademinin kendi `id` değeri |
-| `name`       | text        | Akademi adı                  |
-| `created_at` | timestamptz |                              |
+| Alan                  | Tip          | Açıklama                                                                  |
+| --------------------- | ------------ | ------------------------------------------------------------------------- |
+| `id`                  | uuid         |                                                                           |
+| `academy_id`          | uuid         | Akademinin kendi `id` değeri                                              |
+| `name`                | text         | Akademi adı                                                               |
+| `logo_url`            | text \| null | Akademi logosu (Akademi Ayarları · FE-32)                                 |
+| `primary_color`       | text \| null | Ana renk, `#rrggbb`; arayüzdeki marka rengini (`--brand`) değiştirir      |
+| `status`              | text         | `active` \| `inactive` — pasif akademinin kullanıcıları giriş yapamaz     |
+| `default_max_mentees` | int          | Mentor varsayılan kontenjanı (mentor profilindeki kapasite alanına gelir) |
+| `created_at`          | timestamptz  |                                                                           |
 
 ### profiles
 
