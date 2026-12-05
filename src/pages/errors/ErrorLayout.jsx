@@ -18,7 +18,7 @@ export default function ErrorLayout({ icon, code, title, description, actions })
     >
       <Icon3D name={icon} size={128} alt="" loading="eager" />
       {code && (
-        <p className="text-6xl leading-none font-extrabold" aria-hidden="true">
+        <p className="text-6xl leading-none font-semibold tracking-tight" aria-hidden="true">
           {code}
         </p>
       )}

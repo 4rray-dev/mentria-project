@@ -5,7 +5,7 @@ export function SectionHeading({ id, eyebrow, title, description }) {
   return (
     <div className="mx-auto max-w-2xl space-y-3 text-center">
       <p className="text-small font-bold tracking-wide text-muted uppercase">{eyebrow}</p>
-      <h2 id={id} className="text-3xl font-extrabold md:text-4xl">
+      <h2 id={id} className="text-3xl font-semibold tracking-tight md:text-4xl">
         {title}
       </h2>
       {description && <p className="text-muted">{description}</p>}
