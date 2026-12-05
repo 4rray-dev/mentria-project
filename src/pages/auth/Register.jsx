@@ -132,7 +132,7 @@ export default function Register() {
         email: values.email,
         password: values.password,
       })
-      toast.success(`Hoş geldin, ${user.first_name}! Hesabın oluşturuldu.`)
+      toast.success(`Hoş geldin, ${user.first_name}. Hesabın oluşturuldu.`)
       navigate(getHomePath(user.role), { replace: true })
     } catch (error) {
       const fieldError = mapServerError(error.message)
