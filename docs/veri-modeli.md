@@ -30,30 +30,39 @@ erDiagram
 
 ### academies
 
-| Alan         | Tip         | Açıklama                     |
-| ------------ | ----------- | ---------------------------- |
-| `id`         | uuid        |                              |
-| `academy_id` | uuid        | Akademinin kendi `id` değeri |
-| `name`       | text        | Akademi adı                  |
-| `created_at` | timestamptz |                              |
+| Alan                  | Tip          | Açıklama                                                                  |
+| --------------------- | ------------ | ------------------------------------------------------------------------- |
+| `id`                  | uuid         |                                                                           |
+| `academy_id`          | uuid         | Akademinin kendi `id` değeri                                              |
+| `name`                | text         | Akademi adı                                                               |
+| `logo_url`            | text \| null | Akademi logosu (Akademi Ayarları · FE-32)                                 |
+| `primary_color`       | text \| null | Ana renk, `#rrggbb`; arayüzdeki marka rengini (`--brand`) değiştirir      |
+| `status`              | text         | `active` \| `inactive` — pasif akademinin kullanıcıları giriş yapamaz     |
+| `default_max_mentees` | int          | Mentor varsayılan kontenjanı (mentor profilindeki kapasite alanına gelir) |
+| `created_at`          | timestamptz  |                                                                           |
 
 ### profiles
 
-| Alan           | Tip         | Açıklama                                                                           |
-| -------------- | ----------- | ---------------------------------------------------------------------------------- |
-| `id`           | uuid        |                                                                                    |
-| `academy_id`   | uuid        | → `academies.id`                                                                   |
-| `role`         | text        | `super_admin` / `academy_admin` / `mentor` / `mentee`                              |
-| `first_name`   | text        |                                                                                    |
-| `last_name`    | text        |                                                                                    |
-| `email`        | text        |                                                                                    |
-| `avatar_url`   | text        | Profil fotoğrafı. Yoksa baş harfler gösterilir.                                    |
-| `status`       | text        | `active` / `inactive`. Pasif kullanıcı giriş yapamaz. Alan yoksa `active` sayılır. |
-| `linkedin_url` | text        | LinkedIn profil adresi (opsiyonel)                                                 |
-| `github_url`   | text        | GitHub profil adresi (opsiyonel)                                                   |
-| `created_at`   | timestamptz |                                                                                    |
+| Alan                       | Tip         | Açıklama                                                                                                                       |
+| -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `id`                       | uuid        |                                                                                                                                |
+| `academy_id`               | uuid        | → `academies.id`                                                                                                               |
+| `role`                     | text        | `super_admin` / `academy_admin` / `mentor` / `mentee`                                                                          |
+| `first_name`               | text        |                                                                                                                                |
+| `last_name`                | text        |                                                                                                                                |
+| `email`                    | text        |                                                                                                                                |
+| `avatar_url`               | text        | Profil fotoğrafı. Yoksa baş harfler gösterilir.                                                                                |
+| `status`                   | text        | `active` / `inactive`. Pasif kullanıcı giriş yapamaz. Alan yoksa `active` sayılır.                                             |
+| `linkedin_url`             | text        | LinkedIn profil adresi (opsiyonel)                                                                                             |
+| `github_url`               | text        | GitHub profil adresi (opsiyonel)                                                                                               |
+| `notification_preferences` | jsonb       | Bildirim tercihleri: `{ requests, sessions, reminders, notes, account }` → `false` olan kategori kapalı. Alan yoksa hepsi açık |
+| `freeze_requested_at`      | timestamptz | Hesap dondurma talebi zamanı (Ayarlar). Talep yoksa `null`. Yönetici hesabı pasifleştirince talep kapanır (`null`)             |
+| `freeze_reason`            | text        | Dondurma talebi gerekçesi (opsiyonel)                                                                                          |
+| `created_at`               | timestamptz |                                                                                                                                |
 
 ### mentor_details
+
+Mentor davetle kayıt olunca oluşturulur; kontenjan (`max_mentees`) akademinin varsayılanıyla başlar (`academies.default_max_mentees`, yoksa 5). Diğer alanları mentor profilini düzenleyince doldurur.
 
 | Alan                       | Tip         | Açıklama                                                                                                           |
 | -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -107,10 +116,12 @@ erDiagram
 | `message`          | text        |                                                                                                                        |
 | `status`           | text        | `pending` / `accepted` / `rejected` / `ended`. `accepted` = aktif eşleşme, `ended` = yöneticinin sonlandırdığı eşleşme |
 | `rejection_reason` | text        | Reddederken yazılan opsiyonel gerekçe                                                                                  |
-| `accepted_at`      | timestamptz | Eşleşmenin başladığı an. Yoksa `created_at` kullanılır                                                                 |
+| `accepted_at`      | timestamptz | Eşleşmenin başladığı an (mentor kabul edince ya da yönetici eşleştirince). Yoksa `created_at` kullanılır               |
 | `ended_at`         | timestamptz | Eşleşmenin sonlandırıldığı an                                                                                          |
 | `end_reason`       | text        | Sonlandırma gerekçesi (zorunlu)                                                                                        |
 | `created_at`       | timestamptz |                                                                                                                        |
+
+Bir mentee birden fazla mentorla eşleşebilir (her mentor farklı bir alanda yardım eder). Aynı mentor–mentee ikilisinin aynı anda tek aktif (`accepted`) eşleşmesi olur.
 
 ### sessions
 
@@ -167,13 +178,34 @@ erDiagram
 
 ### notifications
 
-| Alan         | Tip         | Açıklama                |
-| ------------ | ----------- | ----------------------- |
-| `id`         | uuid        |                         |
-| `academy_id` | uuid        | → `academies.id`        |
-| `user_id`    | uuid        | → `profiles.id` (alıcı) |
-| `message`    | text        |                         |
-| `created_at` | timestamptz |                         |
+| Alan         | Tip         | Açıklama                                                                                      |
+| ------------ | ----------- | --------------------------------------------------------------------------------------------- |
+| `id`         | uuid        |                                                                                               |
+| `academy_id` | uuid        | → `academies.id`                                                                              |
+| `user_id`    | uuid        | → `profiles.id` (alıcı)                                                                       |
+| `type`       | text        | Bildirim türü (aşağıdaki liste). Tıklanınca gidilecek sayfayı ve tercih kategorisini belirler |
+| `message`    | text        |                                                                                               |
+| `session_id` | uuid        | → `sessions.id` (görüşmeyle ilgili bildirimlerde, opsiyonel)                                  |
+| `is_read`    | boolean     | Okundu mu                                                                                     |
+| `read_at`    | timestamptz | Okunduğu an (okunmadıysa `null`)                                                              |
+| `created_at` | timestamptz |                                                                                               |
+
+Bildirim türleri (`src/features/notifications/notificationTypes.js`):
+
+| Tür                                                               | Alıcı              | Tercih kategorisi      | Tıklanınca             |
+| ----------------------------------------------------------------- | ------------------ | ---------------------- | ---------------------- |
+| `request_received`                                                | Mentor             | Talepler ve eşleşmeler | `/mentor/requests`     |
+| `request_withdrawn`                                               | Mentor             | Talepler ve eşleşmeler | `/mentor/requests`     |
+| `request_accepted` / `request_rejected`                           | Mentee             | Talepler ve eşleşmeler | `/mentee/requests`     |
+| `match_created`                                                   | Mentor, mentee     | Talepler ve eşleşmeler | `/goals`               |
+| `match_ended`                                                     | Mentor, mentee     | Talepler ve eşleşmeler | Rolün talepler sayfası |
+| `session_scheduled` / `session_rescheduled` / `session_cancelled` | Mentor, mentee     | Görüşme planlama       | `/sessions`            |
+| `session_no_show`                                                 | Mentee             | Görüşme planlama       | `/sessions`            |
+| `session_reminder`                                                | Mentor, mentee     | Görüşme hatırlatmaları | `/sessions`            |
+| `session_note`                                                    | Mentee             | Görüşme notları        | `/sessions`            |
+| `account_freeze_request`                                          | Akademi yöneticisi | Hesap talepleri        | `/admin/users`         |
+
+⚠️ Mock: görüşme hatırlatması (24 saatten az kalan planlı görüşme) kullanıcı uygulamayı açtığında oluşturulur. Supabase'de zamanlanmış bir fonksiyonla sunucuda yapılacak.
 
 ### invitations
 
@@ -188,17 +220,21 @@ erDiagram
 
 ## Mock veri
 
-| Dosya                      | Kayıt                    |
-| -------------------------- | ------------------------ |
-| `academies.json`           | 2                        |
-| `profiles.json`            | 21 (6 mentor, 15 mentee) |
-| `mentor_details.json`      | 6                        |
-| `mentee_details.json`      | 15                       |
-| `availability_slots.json`  | 10                       |
-| `mentorship_requests.json` | 14                       |
-| `sessions.json`            | 65                       |
-| `session_notes.json`       | 51                       |
-| `goals.json`               | 10                       |
-| `milestones.json`          | 24                       |
-| `notifications.json`       | 14                       |
-| `invitations.json`         | 5                        |
+Süper admin profili mock veride yoktur; demo hesabıyla ilk girişte oluşturulur (`src/services/auth.js`).
+
+**Demo tarihleri:** Mock veri 30 Kasım – 6 Aralık 2026 haftası "bu hafta" olacak şekilde yazılmıştır (öncesinde 3 aylık görüşme geçmişi, sonrasında planlı görüşmeler). Uygulama başka bir hafta açılınca tüm tarihler tam hafta olarak o haftaya kaydırılır (`src/services/db.js`); haftanın günleri değişmez. Kayma miktarı tarayıcıda `mentria:demo_date_offset_days` anahtarında saklanır. Tarayıcıda önceden kaydedilmiş veri varsa kayma yapılmaz; güncel demo için `mentria:` anahtarları silinir. Supabase'e geçişte bu bölüm kaldırılır.
+
+| Dosya                      | Kayıt                                               |
+| -------------------------- | --------------------------------------------------- |
+| `academies.json`           | 2                                                   |
+| `profiles.json`            | 23 (6 mentor, 15 mentee, 2 akademi yöneticisi)      |
+| `mentor_details.json`      | 6                                                   |
+| `mentee_details.json`      | 15                                                  |
+| `availability_slots.json`  | 10                                                  |
+| `mentorship_requests.json` | 14                                                  |
+| `sessions.json`            | 65 (47 tamamlandı, 10 planlı, 4 iptal, 4 katılmadı) |
+| `session_notes.json`       | 47 (her tamamlanan görüşmeye bir not)               |
+| `goals.json`               | 10                                                  |
+| `milestones.json`          | 24                                                  |
+| `notifications.json`       | 18                                                  |
+| `invitations.json`         | 5                                                   |

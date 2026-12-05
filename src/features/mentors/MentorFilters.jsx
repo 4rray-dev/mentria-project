@@ -13,7 +13,7 @@ export default function MentorFilters({ filters, expertiseOptions, onChange }) {
   ]
 
   return (
-    <div className="grid gap-3 md:grid-cols-[1fr_16rem_auto] md:items-center">
+    <div className="grid gap-3 lg:grid-cols-[1fr_16rem_auto] lg:items-center">
       <SearchInput
         label="Mentor ara"
         placeholder="Ada göre ara"

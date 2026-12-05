@@ -2,45 +2,14 @@ import { useEffect, useMemo, useState } from 'react'
 import { Button, Card, EmptyState, Icon3D, Pagination, Skeleton } from '../../components/ui'
 import MentorCard from '../../features/mentors/MentorCard.jsx'
 import MentorFilters from '../../features/mentors/MentorFilters.jsx'
+import { loadMentors } from '../../features/mentors/loadMentors.js'
 import { useAuth } from '../../hooks/useAuth.js'
 import { useDataTable } from '../../hooks/useDataTable.js'
 import { toast } from '../../hooks/useToast.js'
-import { getMentorDetails } from '../../services/mentorDetails.js'
-import { getRequests } from '../../services/mentorshipRequests.js'
-import { getMentors } from '../../services/profiles.js'
 
 const PAGE_SIZE = 6
 const EMPTY_FILTERS = { query: '', expertise: '', onlyAvailable: false }
 const collator = new Intl.Collator('tr')
-
-// Mentor profili + mentor detayı + kabul edilmiş talepler → kartta gösterilen bilgi.
-// Mevcut mentee sayısı, mentorun kabul ettiği taleplerden hesaplanır.
-async function loadMentors(academyId) {
-  const [profiles, details, acceptedRequests] = await Promise.all([
-    getMentors(academyId),
-    getMentorDetails(academyId),
-    getRequests(academyId, { status: 'accepted' }),
-  ])
-
-  return profiles
-    .map((profile) => {
-      const detail = details.find((item) => item.profile_id === profile.id)
-      const capacity = detail?.max_mentees ?? 0
-      const menteeCount = acceptedRequests.filter((req) => req.mentor_id === profile.id).length
-
-      return {
-        id: profile.id,
-        name: `${profile.first_name} ${profile.last_name}`,
-        avatarUrl: profile.avatar_url,
-        title: detail?.title ?? '',
-        expertise: detail?.expertise ?? [],
-        capacity,
-        menteeCount,
-        freeSlots: Math.max(capacity - menteeCount, 0),
-      }
-    })
-    .sort((a, b) => collator.compare(a.name, b.name))
-}
 
 const normalize = (text) => text.trim().toLocaleLowerCase('tr')
 
@@ -57,7 +26,10 @@ function filterMentors(mentors, { query, expertise, onlyAvailable }) {
 
 function MentorListSkeleton() {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+    <ul
+      className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3"
+      aria-busy="true"
+    >
       {Array.from({ length: PAGE_SIZE }, (_, index) => (
         <li key={index}>
           <Card className="space-y-4">
@@ -150,7 +122,7 @@ export default function MentorList() {
         </Card>
       ) : (
         <>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
             {table.rows.map((mentor) => (
               <li key={mentor.id}>
                 <MentorCard mentor={mentor} />

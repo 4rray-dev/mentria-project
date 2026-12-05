@@ -1,54 +1,121 @@
+import {
+  AlarmClock,
+  Bell,
+  BookOpen,
+  Building2,
+  CalendarDays,
+  ChartColumn,
+  CircleCheck,
+  Compass,
+  GraduationCap,
+  Hand,
+  Handshake,
+  Hourglass,
+  Laptop,
+  Lightbulb,
+  Lock,
+  Mail,
+  MessageCircle,
+  NotebookPen,
+  PartyPopper,
+  Rocket,
+  Search,
+  Settings,
+  Sparkles,
+  Sprout,
+  Star,
+  Target,
+  TrendingUp,
+  Trophy,
+  UserRound,
+  UserStar,
+} from 'lucide-react'
 import { cn } from '../../utils/cn.js'
 
-// 3D ikonlar: Microsoft Fluent Emoji 3D (MIT) · liste ve kullanım yerleri: docs/ikon-listesi.md
-// Her ikonun iki dosyası var: ad.webp (64px) ve ad@2x.webp (128px).
-// ?no-inline: küçük dosyalar JS paketine gömülmesin, ayrı dosya olarak yalnızca gerektiğinde insin.
-const files = import.meta.glob('../../assets/icons3d/*.webp', {
-  eager: true,
-  query: '?no-inline',
-  import: 'default',
-})
-
-// { rocket: { x1: '/assets/rocket.webp', x2: '/assets/rocket@2x.webp' }, ... }
-const ICONS = {}
-for (const [path, url] of Object.entries(files)) {
-  const fileName = path.split('/').pop().replace('.webp', '')
-  const [name, density] = fileName.split('@')
-  ICONS[name] ??= {}
-  ICONS[name][density === '2x' ? 'x2' : 'x1'] = url
+// Tasarım dili: 3D illüstrasyon ve emoji kullanılmaz. Eski 3D ikon adları Lucide çizgi ikonlarına
+// eşlenir; böylece bileşeni kullanan sayfalar değişmeden yeni görünüme geçer. Liste: docs/ikon-listesi.md
+const ICONS = {
+  'alarm-clock': AlarmClock,
+  'bar-chart': ChartColumn,
+  bell: Bell,
+  books: BookOpen,
+  building: Building2,
+  bullseye: Target,
+  calendar: CalendarDays,
+  'chart-increasing': TrendingUp,
+  'check-mark': CircleCheck,
+  compass: Compass,
+  envelope: Mail,
+  gear: Settings,
+  'graduation-cap': GraduationCap,
+  handshake: Handshake,
+  hourglass: Hourglass,
+  laptop: Laptop,
+  'light-bulb': Lightbulb,
+  locked: Lock,
+  'magnifying-glass': Search,
+  memo: NotebookPen,
+  mentee: UserRound,
+  mentor: UserStar,
+  'party-popper': PartyPopper,
+  rocket: Rocket,
+  seedling: Sprout,
+  sparkles: Sparkles,
+  'speech-balloon': MessageCircle,
+  star: Star,
+  trophy: Trophy,
+  'waving-hand': Hand,
 }
 
+// Bu boyutun altındaki ikonlar (yazı içi, etiket) kutusuz, düz çizgi ikon olarak çizilir
+const MIN_BOX_SIZE = 28
+// Küçük kutular kontrol köşesinde, büyükler kart köşesinde
+const LARGE_BOX_SIZE = 56
+
 /**
- * Kullanım: <Icon3D name="rocket" size={48} alt="" />
+ * Kullanım: <Icon3D name="calendar" size={48} alt="" />
  *
+ * Açık limon kutu (bg-brand-soft) içinde koyu limon çizgi ikon; koyu temada kutu koyulaşır, ikon limon olur.
  * name: docs/ikon-listesi.md'deki adlardan biri
- * size: ekrandaki boyut (px) — ZORUNLU; genişlik/yükseklik baştan bilindiği için sayfa kaymaz
+ * size: kutunun ekrandaki boyutu (px) — ZORUNLU; 28 px'ten küçükse kutusuz ikon
  * alt: anlam taşıyorsa açıklama ("Hedef tamamlandı"), süsse boş metin ("")
- * loading: varsayılan 'lazy'; ilk ekranda görünen büyük ikonlarda 'eager' verilebilir
+ * (Eski 3D ikonlardan kalan loading prop'u kabul edilir, etkisi yoktur.)
  */
-export default function Icon3D({ name, size, alt, loading = 'lazy', className }) {
-  const icon = ICONS[name]
+export default function Icon3D({ name, size, alt, className }) {
+  const Icon = ICONS[name]
 
   if (import.meta.env.DEV) {
-    if (!icon) console.warn(`Icon3D: "${name}" adında ikon yok. Liste: docs/ikon-listesi.md`)
+    if (!Icon) console.warn(`Icon3D: "${name}" adında ikon yok. Liste: docs/ikon-listesi.md`)
     if (!size) console.warn(`Icon3D: "${name}" için size zorunlu (sayfa kaymasını önler).`)
     if (alt === undefined) console.warn(`Icon3D: "${name}" için alt zorunlu (süsse alt="").`)
   }
 
-  if (!icon) return null
+  if (!Icon) return null
+
+  const label = alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true }
+
+  if (size < MIN_BOX_SIZE) {
+    return (
+      <Icon
+        size={size}
+        strokeWidth={1.75}
+        {...label}
+        className={cn('inline-block shrink-0 text-brand-ink', className)}
+      />
+    )
+  }
 
   return (
-    <img
-      src={icon.x1}
-      srcSet={icon.x2 ? `${icon.x1} 64w, ${icon.x2} 128w` : undefined}
-      sizes={`${size}px`}
-      width={size}
-      height={size}
-      alt={alt ?? ''}
-      loading={loading}
-      decoding="async"
-      draggable={false}
-      className={cn('inline-block shrink-0 select-none', className)}
-    />
+    <span
+      {...label}
+      style={{ width: size, height: size }}
+      className={cn(
+        'inline-flex shrink-0 items-center justify-center bg-brand-soft text-brand-ink',
+        size >= LARGE_BOX_SIZE ? 'rounded-card' : 'rounded-input',
+        className,
+      )}
+    >
+      <Icon size={Math.round(size * 0.5)} strokeWidth={1.75} aria-hidden="true" />
+    </span>
   )
 }

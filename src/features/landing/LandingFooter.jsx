@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import logo from '../../assets/logo.svg'
+import SiteCredit from '../../components/SiteCredit.jsx'
 import { NAV_LINKS } from './content.js'
-
-const CURRENT_YEAR = new Date().getFullYear()
 
 export default function LandingFooter() {
   return (
@@ -41,9 +40,11 @@ export default function LandingFooter() {
           </ul>
         </nav>
       </div>
-      <p className="border-t border-line py-6 text-center text-small text-muted">
-        © {CURRENT_YEAR} MENTRIA
-      </p>
+      <div className="border-t border-line py-6">
+        <p className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 text-small text-muted sm:flex-row sm:justify-between md:px-8">
+          <SiteCredit />
+        </p>
+      </div>
     </footer>
   )
 }

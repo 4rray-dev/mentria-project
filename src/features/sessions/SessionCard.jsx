@@ -62,16 +62,14 @@ export default function SessionCard({
           title={formatters.full.format(start)}
           className="flex size-16 shrink-0 flex-col items-center justify-center rounded-input bg-line"
         >
-          <span className="text-h2 leading-none font-extrabold">
-            {formatters.day.format(start)}
-          </span>
+          <span className="text-h2 leading-none tabular-nums">{formatters.day.format(start)}</span>
           <span className="text-small font-bold uppercase">
             {formatters.month.format(start).toLocaleUpperCase('tr')}
           </span>
         </time>
 
         <div className="min-w-0 flex-1 space-y-1">
-          <h3 className="font-bold">Konu: {session.topic}</h3>
+          <h2 className="font-bold">Konu: {session.topic}</h2>
           <p className="text-small text-muted">
             <span className="sr-only">{formatters.full.format(start)}, </span>
             {formatTimeRange(session)} ·{' '}

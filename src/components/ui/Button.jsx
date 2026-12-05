@@ -3,7 +3,7 @@ import { cn } from '../../utils/cn.js'
 const variants = {
   primary: 'bg-brand text-on-brand hover:brightness-95',
   secondary: 'bg-ink text-page hover:opacity-90',
-  ghost: 'bg-transparent text-ink hover:bg-line',
+  ghost: 'bg-transparent text-ink hover:bg-sand',
   danger: 'bg-danger text-page hover:opacity-90',
 }
 
@@ -43,7 +43,7 @@ export default function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap transition select-none focus-ring disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,color,opacity,filter] duration-150 ease-out select-none focus-ring disabled:cursor-not-allowed disabled:opacity-50',
         variants[variant],
         sizes[size],
         fullWidth && 'w-full',

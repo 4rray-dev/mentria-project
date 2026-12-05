@@ -1,0 +1,8 @@
+# Tasarım dili dosyalarındaki değişiklikler tasarım sorumlusunun onayıyla birleşir (docs/tasarim-dili.md).
+# Zorunlu olması için: Settings → Branches → dev kuralı → "Require review from Code Owners".
+/src/index.css @eoksuz0
+/src/components/ui/ @eoksuz0
+/src/layouts/ @eoksuz0
+/docs/tasarim-dili.md @eoksuz0
+/scripts/check-design.js @eoksuz0
+/AGENTS.md @eoksuz0

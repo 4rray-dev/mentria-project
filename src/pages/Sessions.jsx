@@ -6,13 +6,13 @@ import SessionCard from '../features/sessions/SessionCard.jsx'
 import SessionNoteForm from '../features/sessions/SessionNoteForm.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { toast } from '../hooks/useToast.js'
-import { createNotification } from '../services/notifications.js'
+import { notify } from '../services/notifications.js'
 import { getProfiles } from '../services/profiles.js'
 import { createSessionNote, getSessionNotes } from '../services/sessionNotes.js'
 import { getSessionById, getSessions, updateSession } from '../services/sessions.js'
 import { ROLES } from '../utils/roles.js'
+import { fullName } from '../utils/names.js'
 
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 const byTimeAsc = (a, b) => a.scheduled_at.localeCompare(b.scheduled_at)
 const byTimeDesc = (a, b) => b.scheduled_at.localeCompare(a.scheduled_at)
 
@@ -195,8 +195,8 @@ export default function Sessions() {
     return false
   }
 
-  const notifyMentee = (session, message) =>
-    createNotification(academyId, { user_id: session.mentee_id, message })
+  const notifyMentee = (session, type, message) =>
+    notify(academyId, { user_id: session.mentee_id, type, session_id: session.id, message })
 
   const completeSession = async (note) => {
     const session = noteFor
@@ -206,6 +206,7 @@ export default function Sessions() {
       await updateSession(academyId, session.id, { status: 'completed' })
       await notifyMentee(
         session,
+        'session_note',
         `${fullName(currentUser)} "${session.topic}" görüşmesinin notunu ekledi.`,
       )
       toast.success('Görüşme tamamlandı; geçmiş görüşmelere taşındı.')
@@ -223,7 +224,11 @@ export default function Sessions() {
     try {
       if (!(await stillScheduled(session))) return true
       await updateSession(academyId, session.id, { status: 'no_show' })
-      await notifyMentee(session, `"${session.topic}" görüşmesine katılmadın olarak işaretlendi.`)
+      await notifyMentee(
+        session,
+        'session_no_show',
+        `"${session.topic}" görüşmesine katılmadın olarak işaretlendi.`,
+      )
       toast.success('Görüşme "Katılmadı" olarak kaydedildi.')
       setNoteFor(null)
       await reload()

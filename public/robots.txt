@@ -1,0 +1,4 @@
+# MENTRIA – tüm sayfalar taranabilir. Uygulama sayfaları zaten giriş gerektirir;
+# taranmaları engellenirse Lighthouse SEO denetimi "dizine eklenmeye kapalı" diye puan düşürür.
+User-agent: *
+Allow: /

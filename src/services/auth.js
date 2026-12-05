@@ -5,20 +5,25 @@
 // ⚠️ Mock: hesaplar ve şifreler tarayıcının localStorage'ında düz metin tutulur.
 // Gerçek ortamda şifreleri Supabase Auth saklar; bu dosya o zaman Supabase istemcisini çağırır.
 
+import { DEFAULT_MAX_MENTEES } from '../features/academies/academyBranding.js'
 import { getAcademy } from './academies.js'
-import { findAcrossAcademies } from './db.js'
+import { findAcrossAcademies, simulateLatency } from './db.js'
 import { deleteInvitation } from './invitations.js'
+import { createMentorDetails } from './mentorDetails.js'
 import { createProfile, getProfileById } from './profiles.js'
 import { ROLES } from '../utils/roles.js'
 import { readJSON, writeJSON } from '../utils/storage.js'
 
 const ACCOUNTS_KEY = 'auth_users' // davetle kayıt olan kullanıcılar (Supabase'de auth.users)
 const SESSION_KEY = 'session'
+const DEMO_PASSWORDS_KEY = 'demo_passwords' // Ayarlar'dan değiştirilen demo hesap şifreleri
 const MIN_PASSWORD_LENGTH = 8
+const INACTIVE = 'inactive' // academies.status
+const ACADEMY_INACTIVE_MESSAGE = 'Akademin pasif durumda. Platform yöneticisiyle iletişime geç.'
 const DEMO_PASSWORD = 'mentria123'
 
 // Her rol için hazır demo hesaplar: geçici giriş ekranı, rol değiştirici ve README (FE-36) kullanır.
-// Mentor ve mentee mock verideki gerçek profillerdir; yönetici ve süper admin ilk girişte oluşturulur.
+// Mentor, mentee ve akademi yöneticisi mock verideki gerçek profillerdir; süper admin ilk girişte oluşturulur.
 export const DEMO_ACCOUNTS = [
   { role: ROLES.MENTEE, email: 'ece.polat@kuzeyakademi.test', password: DEMO_PASSWORD },
   { role: ROLES.MENTOR, email: 'elif.sahin@kuzeyakademi.test', password: DEMO_PASSWORD },
@@ -26,15 +31,9 @@ export const DEMO_ACCOUNTS = [
   { role: ROLES.SUPER_ADMIN, email: 'admin@mentria.test', password: DEMO_PASSWORD },
 ]
 
-// Mock veride yönetici ve süper admin profili yok; ilk girişte bu bilgilerle oluşturulur.
-// Süper admin platform geneli çalışır ama veri modeli gereği academy_id dolu olmalı.
+// Mock veride süper admin profili yok (platform geneli çalışır); ilk girişte bu bilgilerle oluşturulur.
+// Veri modeli gereği academy_id dolu olmalı.
 const DEMO_PROFILE_SEEDS = {
-  'yonetici@kuzeyakademi.test': {
-    academy_id: 'acd-01',
-    role: ROLES.ACADEMY_ADMIN,
-    first_name: 'Kerem',
-    last_name: 'Yıldız',
-  },
   'admin@mentria.test': {
     academy_id: 'acd-01',
     role: ROLES.SUPER_ADMIN,
@@ -51,12 +50,24 @@ const readAccounts = () => readJSON(ACCOUNTS_KEY) ?? []
 
 const findDemoAccount = (email) => DEMO_ACCOUNTS.find((account) => account.email === email)
 
+// Demo hesabın güncel şifresi: Ayarlar'dan değiştirildiyse yenisi, değilse varsayılan
+const demoPasswordOf = (demo) => readJSON(DEMO_PASSWORDS_KEY)?.[demo.email] ?? demo.password
+
+/**
+ * Demo hesabın güncel şifresi (giriş ekranındaki demo butonları ve rol değiştirici kullanır).
+ * Şifre Ayarlar'dan değiştirildiyse yenisini döner; demo hesap değilse null.
+ */
+export function getDemoPassword(email) {
+  const demo = findDemoAccount(normalizeEmail(email))
+  return demo ? demoPasswordOf(demo) : null
+}
+
 async function findProfileByEmail(email) {
   const [profile] = await findAcrossAcademies('profiles', { email })
   return profile ?? null
 }
 
-// Demo hesabın profilini bulur; yönetici / süper admin ise ve yoksa oluşturur.
+// Demo hesabın profilini bulur; süper admin ise ve yoksa oluşturur.
 async function getOrCreateDemoProfile(email) {
   const existing = await findProfileByEmail(email)
   if (existing) return existing
@@ -68,11 +79,27 @@ async function getOrCreateDemoProfile(email) {
   return createProfile(academyId, { ...data, email })
 }
 
+// Oturumda tutulan akademi bilgisi: ad, marka (logo, renk) ve mentor varsayılan kontenjanı (FE-32)
+function toSessionAcademy(academy) {
+  return {
+    id: academy.id,
+    name: academy.name,
+    logo_url: academy.logo_url ?? null,
+    primary_color: academy.primary_color ?? null,
+    default_max_mentees: academy.default_max_mentees ?? null,
+  }
+}
+
+// Pasif akademinin kullanıcıları giriş yapamaz; süper admin platform geneli çalıştığı için etkilenmez
+const isBlockedByAcademy = (role, academy) =>
+  role !== ROLES.SUPER_ADMIN && academy?.status === INACTIVE
+
 async function startSession(profile) {
   const academy = await getAcademy(profile.academy_id)
+  if (isBlockedByAcademy(profile.role, academy)) throw new Error(ACADEMY_INACTIVE_MESSAGE)
   const session = {
     user: profile,
-    academy: academy ? { id: academy.id, name: academy.name } : null,
+    academy: academy ? toSessionAcademy(academy) : null,
   }
   writeJSON(SESSION_KEY, session)
   return session
@@ -97,7 +124,7 @@ export async function signInWithPassword({ email, password }) {
   let profile
 
   if (demo) {
-    if (password !== demo.password) throw new Error('E-posta veya şifre hatalı.')
+    if (password !== demoPasswordOf(demo)) throw new Error('E-posta veya şifre hatalı.')
     profile = await getOrCreateDemoProfile(normalized)
   } else {
     const account = readAccounts().find((item) => item.email === normalized)
@@ -142,6 +169,10 @@ export async function signUp({
   if (invitation.email && normalizeEmail(invitation.email) !== normalized) {
     throw new Error('Bu davet farklı bir e-posta adresine gönderilmiş.')
   }
+  const academy = await getAcademy(invitation.academy_id)
+  if (isBlockedByAcademy(invitation.role, academy)) {
+    throw new Error('Bu davetin akademisi pasif durumda. Platform yöneticisiyle iletişime geç.')
+  }
 
   const emailTaken =
     findDemoAccount(normalized) ||
@@ -161,6 +192,23 @@ export async function signUp({
     { user_id: profile.id, academy_id: profile.academy_id, email: normalized, password },
   ])
 
+  // Mentor kayıt olur olmaz eşleştirilebilsin: kontenjan akademinin varsayılanıyla başlar
+  // (Akademi Ayarları · FE-32). Uzmanlık, unvan vb. mentor profilini doldurunca eklenir.
+  if (profile.role === ROLES.MENTOR) {
+    await createMentorDetails(profile.academy_id, {
+      profile_id: profile.id,
+      title: '',
+      bio: '',
+      expertise: [],
+      experience_years: null,
+      company: '',
+      max_mentees: academy?.default_max_mentees ?? DEFAULT_MAX_MENTEES,
+      session_duration_minutes: null,
+      blocked_dates: [],
+      meeting_url: null,
+    })
+  }
+
   // Davet tek kullanımlık: kullanılınca silinir (bekleyen davetler listesinden de düşer)
   await deleteInvitation(invitation.academy_id, invitation.id)
 
@@ -177,6 +225,62 @@ export function updateSessionUser(user) {
   const next = { ...session, user }
   writeJSON(SESSION_KEY, next)
   return next
+}
+
+/**
+ * Akademi ayarları kaydedilince oturumdaki akademi bilgisini günceller (logo, renk, ad · FE-32).
+ */
+export function updateSessionAcademy(academy) {
+  const session = readJSON(SESSION_KEY)
+  if (!session?.user) return null
+  const next = { ...session, academy: toSessionAcademy(academy) }
+  writeJSON(SESSION_KEY, next)
+  return next
+}
+
+/**
+ * Kayıtlı oturumun akademi bilgisini yeniler (uygulama açılışında · AuthContext).
+ * Akademi düzenlendiyse yeni ad / logo / renk gelir. Akademi pasifleştirildiyse oturum kapanır
+ * (süper admin hariç). Dönen: { session (yoksa null), blocked }
+ */
+export async function refreshSession() {
+  const session = getStoredSession()
+  if (!session) return { session: null, blocked: false }
+  const academy = await getAcademy(session.user.academy_id)
+  if (isBlockedByAcademy(session.user.role, academy)) {
+    await signOut()
+    return { session: null, blocked: true }
+  }
+  const next = { ...session, academy: academy ? toSessionAcademy(academy) : session.academy }
+  writeJSON(SESSION_KEY, next)
+  return { session: next, blocked: false }
+}
+
+/**
+ * Şifre değiştirme (Ayarlar · FE-29). Mevcut şifre doğrulanır, yenisi kaydedilir.
+ * Supabase'de: supabase.auth.updateUser({ password }) (mevcut şifre yeniden girişle doğrulanır).
+ */
+export async function updatePassword({ email, currentPassword, newPassword }) {
+  await simulateLatency()
+  const normalized = normalizeEmail(email)
+  if (!newPassword || newPassword.length < MIN_PASSWORD_LENGTH) {
+    throw new Error(`Şifre en az ${MIN_PASSWORD_LENGTH} karakter olmalı.`)
+  }
+
+  const demo = findDemoAccount(normalized)
+  if (demo) {
+    if (currentPassword !== demoPasswordOf(demo)) throw new Error('Mevcut şifren hatalı.')
+    writeJSON(DEMO_PASSWORDS_KEY, { ...readJSON(DEMO_PASSWORDS_KEY), [normalized]: newPassword })
+    return
+  }
+
+  const accounts = readAccounts()
+  const account = accounts.find((item) => item.email === normalized)
+  if (!account || account.password !== currentPassword) throw new Error('Mevcut şifren hatalı.')
+  writeJSON(
+    ACCOUNTS_KEY,
+    accounts.map((item) => (item === account ? { ...item, password: newPassword } : item)),
+  )
 }
 
 /** Oturumu kapatır. */

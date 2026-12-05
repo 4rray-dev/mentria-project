@@ -115,7 +115,7 @@ Bu doküman; tüm rollerin göreceği ekranları, rota (URL) yapısını, rol ba
 | Parça                                       | Nerede             | Görev |
 | ------------------------------------------- | ------------------ | ----- |
 | AppLayout (sidebar + üst bar)               | Tüm `App` sayfalar | FE-07 |
-| Tema seçici (Açık/Koyu/Sistem)              | Üst bar + Ayarlar  | FE-08 |
+| Tema seçici (Açık/Koyu/Sistem)              | Ayarlar · Görünüm  | FE-08 |
 | Bildirim zili ve açılır panel               | Üst bar            | FE-28 |
 | Kullanıcı menüsü (Profil · Ayarlar · Çıkış) | Üst bar            | FE-07 |
 | Mobil hamburger çekmece (< 768px)           | AppLayout          | FE-07 |
@@ -130,14 +130,13 @@ Wireframe: [04 – Uygulama iskeleti](wireframes/04-uygulama-iskeleti.svg)
 | ---- | ------------ | ---------------------- | ------------------ | ----------- |
 | 1    | Ana Sayfa    | Ana Sayfa              | Ana Sayfa          | Akademiler  |
 | 2    | Mentor Bul   | Gelen Talepler (rozet) | Kullanıcılar       | Raporlar    |
-| 3    | Taleplerim   | Müsaitliğim            | Eşleşmeler         | Ayarlar     |
+| 3    | Taleplerim   | Müsaitliğim            | Eşleşmeler         |             |
 | 4    | Görüşmelerim | Görüşmelerim           | Raporlar           |             |
 | 5    | Hedeflerim   | Hedefler               | Akademi Ayarları   |             |
-| 6    | Profilim     | Profilim               | Ayarlar            |             |
-| 7    | Ayarlar      | Ayarlar                |                    |             |
 
 Notlar:
 
+- **Profilim** ve **Ayarlar** menüde yer almaz; sağ üstteki kullanıcı menüsünden (Profilim · Ayarlar · Çıkış) açılır. Kullanıcının adı ve rolü de bu menüde görünür.
 - **Randevu Al** menüde yer almaz. Mentee ana sayfasındaki "Mentorum" kartından ve Görüşmelerim sayfasından açılır. Eşleşmesi olmayan mentee bu sayfaya giremez, "Mentor bul" yönlendirmesi görür.
 - Mentor menüsünde ayrı bir **Mentee'lerim** sayfası yoktur; mentee listesi mentor ana sayfasındaki kartta durur (Karar 2).
 - **Bildirimler** menüde yer almaz, üst bardaki zilden açılır.

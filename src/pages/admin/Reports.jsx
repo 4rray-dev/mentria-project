@@ -39,10 +39,10 @@ import {
   toSearchParams,
 } from '../../utils/reportCalculations.js'
 import { ROLES } from '../../utils/roles.js'
+import { fullName } from '../../utils/names.js'
 
 const collator = new Intl.Collator('tr')
 const EMPTY_RANGE = { start: new Date(0), end: new Date(0) }
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 
 /* ---------- Veri ---------- */
 
@@ -72,7 +72,7 @@ async function loadAcademies() {
 
 function ReportsSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4" aria-busy="true">
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-busy="true">
       {Array.from({ length: 7 }, (_, index) => (
         <Card key={index} padding="sm" className="space-y-3">
           <Skeleton className="size-10 rounded-input" />
@@ -136,7 +136,7 @@ function KpiGrid({ kpis }) {
   const formatRating = (value) => value.toLocaleString('tr', { minimumFractionDigits: 1 })
 
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4" data-print-columns="4">
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" data-print-columns="4">
       <KpiCard
         icon="calendar"
         label="Toplam görüşme"
@@ -280,7 +280,7 @@ export default function Reports() {
     ? academies?.find((item) => item.id === targetAcademyId)
     : { name: academy?.name, logoUrl: academy?.logo_url ?? null }
   const academyName = targetAcademy?.name ?? 'Akademi'
-  // Akademi logosu alanı FE-32 ile gelecek; o zamana kadar MENTRIA logosu
+  // Akademi logosu Akademi Ayarları'ndan gelir (FE-32); logo yoksa MENTRIA logosu
   const academyLogo = targetAcademy?.logoUrl || logo
   const filterInfo = ready
     ? describeReportFilters({

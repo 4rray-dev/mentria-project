@@ -1,6 +1,6 @@
 import { Copy, Mail, Users as UsersIcon } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import {
   Avatar,
   Button,
@@ -31,6 +31,8 @@ const PAGE_SIZE = 10
 const MANAGED_ROLES = [ROLES.MENTOR, ROLES.MENTEE]
 // Durum: profiles.status — alan yoksa kullanıcı aktif sayılır
 const STATUS = { ACTIVE: 'active', INACTIVE: 'inactive' }
+// Filtre seçeneği: hesabını dondurma talebinde bulunan aktif kullanıcılar (Ayarlar · FE-29)
+const FREEZE_FILTER = 'freeze'
 const EMPTY_FILTERS = { query: '', role: '', status: '' }
 
 const ROLE_FILTER_OPTIONS = [
@@ -41,7 +43,9 @@ const STATUS_FILTER_OPTIONS = [
   { value: '', label: 'Tüm durumlar' },
   { value: STATUS.ACTIVE, label: 'Aktif' },
   { value: STATUS.INACTIVE, label: 'Pasif' },
+  { value: FREEZE_FILTER, label: 'Dondurma talebi' },
 ]
+const STATUS_FILTER_VALUES = STATUS_FILTER_OPTIONS.map((option) => option.value)
 
 const dateFormat = new Intl.DateTimeFormat('tr', {
   day: 'numeric',
@@ -70,6 +74,9 @@ async function loadUsersData(academyId) {
       role: profile.role,
       status: profile.status === STATUS.INACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE,
       createdAt: profile.created_at,
+      // Hesap dondurma talebi: kullanıcı Ayarlar'dan gönderir, pasifleştirilince kapanır
+      freezeRequestedAt: profile.freeze_requested_at ?? null,
+      freezeReason: profile.freeze_reason ?? '',
       // Eşleşme = kabul edilmiş talep (mentor için mentee sayısı, mentee için mentor sayısı)
       matchCount: acceptedRequests.filter(
         (request) => request.mentor_id === profile.id || request.mentee_id === profile.id,
@@ -91,6 +98,8 @@ async function loadUsersData(academyId) {
   return { users, pendingInvites }
 }
 
+const hasFreezeRequest = (user) => user.status === STATUS.ACTIVE && Boolean(user.freezeRequestedAt)
+
 function filterUsers(users, { query, role, status }) {
   const search = normalize(query)
   return users.filter(
@@ -99,7 +108,7 @@ function filterUsers(users, { query, role, status }) {
         normalize(user.name).includes(search) ||
         normalize(user.email).includes(search)) &&
       (!role || user.role === role) &&
-      (!status || user.status === status),
+      (!status || (status === FREEZE_FILTER ? hasFreezeRequest(user) : user.status === status)),
   )
 }
 
@@ -115,8 +124,9 @@ function UsersSkeleton() {
   )
 }
 
-function UsersTab({ users, onToggleStatus }) {
-  const [filters, setFilters] = useState(EMPTY_FILTERS)
+function UsersTab({ users, onToggleStatus, initialStatus = '' }) {
+  const [filters, setFilters] = useState({ ...EMPTY_FILTERS, status: initialStatus })
+  const freezeCount = users.filter(hasFreezeRequest).length
   const filtered = useMemo(() => filterUsers(users, filters), [users, filters])
   const hasFilters = Boolean(filters.query || filters.role || filters.status)
 
@@ -148,7 +158,10 @@ function UsersTab({ users, onToggleStatus }) {
       sortable: true,
       render: (user) =>
         user.status === STATUS.ACTIVE ? (
-          <StatusTag label="Aktif" tone="success" />
+          <span className="flex flex-wrap gap-1">
+            <StatusTag label="Aktif" tone="success" />
+            {hasFreezeRequest(user) && <StatusTag label="Dondurma talebi" tone="warning" />}
+          </span>
         ) : (
           <StatusTag label="Pasif" tone="neutral" />
         ),
@@ -191,7 +204,22 @@ function UsersTab({ users, onToggleStatus }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 md:grid-cols-[1fr_auto_auto]">
+      {freezeCount > 0 && filters.status !== FREEZE_FILTER && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-input bg-warning/15 px-4 py-3 text-small"
+        >
+          <span>
+            {freezeCount === 1
+              ? '1 kullanıcı hesabını dondurmak istiyor.'
+              : `${freezeCount} kullanıcı hesabını dondurmak istiyor.`}
+          </span>
+          <Button size="sm" variant="ghost" onClick={() => changeFilter('status', FREEZE_FILTER)}>
+            Talepleri göster
+          </Button>
+        </div>
+      )}
+      <div className="grid gap-3 lg:grid-cols-[1fr_auto_auto]">
         <SearchInput
           value={filters.query}
           onValueChange={(text) => changeFilter('query', text)}
@@ -307,6 +335,10 @@ function InvitesTab({ invites, onCancel, onInvite }) {
 
 export default function Users() {
   const { academyId } = useAuth()
+  // Bildirimden gelince (?status=freeze) dondurma talepleri filtreli açılır
+  const [searchParams] = useSearchParams()
+  const statusParam = searchParams.get('status') ?? ''
+  const initialStatus = STATUS_FILTER_VALUES.includes(statusParam) ? statusParam : ''
   const [data, setData] = useState({ users: [], pendingInvites: [] })
   const [loading, setLoading] = useState(true)
   const [tab, setTab] = useState('users')
@@ -350,10 +382,23 @@ export default function Users() {
     try {
       if (type === 'status') {
         const next = item.status === STATUS.ACTIVE ? STATUS.INACTIVE : STATUS.ACTIVE
-        await updateProfile(academyId, item.id, { status: next })
+        // Pasifleştirince varsa dondurma talebi de karşılanmış olur ve kapanır
+        const changes =
+          next === STATUS.INACTIVE
+            ? { status: next, freeze_requested_at: null, freeze_reason: null }
+            : { status: next }
+        await updateProfile(academyId, item.id, changes)
         setData((prev) => ({
           ...prev,
-          users: prev.users.map((user) => (user.id === item.id ? { ...user, status: next } : user)),
+          users: prev.users.map((user) =>
+            user.id === item.id
+              ? {
+                  ...user,
+                  status: next,
+                  ...(next === STATUS.INACTIVE && { freezeRequestedAt: null, freezeReason: '' }),
+                }
+              : user,
+          ),
         }))
         toast.success(
           next === STATUS.INACTIVE ? `${item.name} pasifleştirildi` : `${item.name} yeniden aktif`,
@@ -388,8 +433,13 @@ export default function Users() {
     return item.status === STATUS.ACTIVE
       ? {
           title: `${item.name} pasifleştirilsin mi?`,
-          description:
+          description: [
+            hasFreezeRequest(item) &&
+              `Hesabını dondurma talebinde bulundu${item.freezeReason ? ` (Gerekçe: ${item.freezeReason})` : ''}. Pasifleştirince talep kapanır.`,
             'Pasif kullanıcı giriş yapamaz. Verileri silinmez, istediğin zaman yeniden aktifleştirebilirsin.',
+          ]
+            .filter(Boolean)
+            .join(' '),
           confirmLabel: 'Pasifleştir',
           tone: 'danger',
         }
@@ -434,6 +484,8 @@ export default function Users() {
               count: data.users.length,
               content: (
                 <UsersTab
+                  key={initialStatus}
+                  initialStatus={initialStatus}
                   users={data.users}
                   onToggleStatus={(user) => setConfirm({ type: 'status', item: user })}
                 />

@@ -1,5 +1,7 @@
 // Eşleşme kuralları: Eşleşmeler sayfası (Matches) ve manuel eşleşme penceresi (MatchModal) birlikte kullanır.
 // Eşleşme = durumu 'accepted' olan mentorluk talebi (FE-14, FE-15, FE-17 ile aynı tanım).
+// Bir mentee birden fazla mentorla eşleşebilir (her mentor farklı bir alanda yardım eder);
+// aynı mentor-mentee ikilisinin ise aynı anda tek aktif eşleşmesi olur.
 // Sonlandırılan eşleşmenin durumu 'ended' olur; eşleşmeyi 'accepted' ile sayan her ekrandan kendiliğinden kalkar.
 
 import { getGoals } from '../../services/goals.js'
@@ -11,14 +13,14 @@ import {
   updateRequest,
 } from '../../services/mentorshipRequests.js'
 import { getMilestones } from '../../services/milestones.js'
-import { createNotification } from '../../services/notifications.js'
+import { notify } from '../../services/notifications.js'
 import { getProfileById, getProfiles } from '../../services/profiles.js'
 import { getSessions, updateSession } from '../../services/sessions.js'
 import { ROLES } from '../../utils/roles.js'
+import { fullName } from '../../utils/names.js'
 
 export const MATCH_STATUS = { ACTIVE: 'accepted', ENDED: 'ended' }
 
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 const isActiveProfile = (profile) => profile.status !== 'inactive'
 const pairKey = (menteeId, mentorId) => `${menteeId}:${mentorId}`
 
@@ -90,6 +92,15 @@ export function buildMatchState(
     })
     .filter(Boolean)
 
+  // Manuel eşleşmede seçilebilen mentee'ler: tüm aktif mentee'ler ve şu anki mentorları
+  const activeMentees = mentees.filter(isActiveProfile).map((mentee) => ({
+    id: mentee.id,
+    name: fullName(mentee),
+    mentorIds: accepted
+      .filter((request) => request.mentee_id === mentee.id)
+      .map((request) => request.mentor_id),
+  }))
+
   const unmatchedMentees = mentees
     .filter((mentee) => !matchedMenteeIds.has(mentee.id))
     .map((mentee) => ({
@@ -126,7 +137,7 @@ export function buildMatchState(
       .map((request) => pairKey(request.mentee_id, request.mentor_id)),
   )
 
-  return { matches, unmatchedMentees, mentorLoad, pendingPairs }
+  return { matches, activeMentees, unmatchedMentees, mentorLoad, pendingPairs }
 }
 
 export const hasPendingRequest = (pendingPairs, menteeId, mentorId) =>
@@ -135,18 +146,17 @@ export const hasPendingRequest = (pendingPairs, menteeId, mentorId) =>
 /* ---------- Yazma ---------- */
 
 /**
- * Yönetici eşleşmesi. Kontenjan ve mentee'nin durumu kaydetmeden hemen önce yeniden kontrol edilir;
+ * Yönetici eşleşmesi. Kontenjan ve ikilinin durumu kaydetmeden hemen önce yeniden kontrol edilir;
  * böylece iki sekmeden aynı anda işlem yapılsa da kontenjan aşılamaz.
  * Mentee bu mentora zaten talep göndermişse yeni kayıt açılmaz, o talep kabul edilir.
  * Dönen: { match } ya da { warning }
  */
 export async function createMatch(academyId, { menteeId, mentorId }) {
-  const [mentee, mentor, details, mentorMatches, menteeMatches, pairRequests] = await Promise.all([
+  const [mentee, mentor, details, mentorMatches, pairRequests] = await Promise.all([
     getProfileById(academyId, menteeId),
     getProfileById(academyId, mentorId),
     getMentorDetails(academyId, { profile_id: mentorId }),
     getRequests(academyId, { mentor_id: mentorId, status: MATCH_STATUS.ACTIVE }),
-    getRequests(academyId, { mentee_id: menteeId, status: MATCH_STATUS.ACTIVE }),
     getRequests(academyId, { mentee_id: menteeId, mentor_id: mentorId }),
   ])
 
@@ -154,7 +164,9 @@ export async function createMatch(academyId, { menteeId, mentorId }) {
   if (!isActiveProfile(mentee) || !isActiveProfile(mentor)) {
     return { warning: 'Pasif kullanıcılar eşleştirilemez.' }
   }
-  if (menteeMatches.length > 0) return { warning: 'Bu mentee zaten eşleşmiş; liste güncellendi.' }
+  if (pairRequests.some((request) => request.status === MATCH_STATUS.ACTIVE)) {
+    return { warning: 'Bu ikili zaten eşleşmiş; liste güncellendi.' }
+  }
   const capacity = details[0]?.max_mentees ?? 0
   if (mentorMatches.length >= capacity) {
     return { warning: `${fullName(mentor)} için kontenjan dolu. Başka bir mentor seç.` }
@@ -176,12 +188,14 @@ export async function createMatch(academyId, { menteeId, mentorId }) {
       })
 
   await Promise.all([
-    createNotification(academyId, {
+    notify(academyId, {
       user_id: menteeId,
+      type: 'match_created',
       message: `Akademi yöneticisi seni ${fullName(mentor)} ile eşleştirdi.`,
     }),
-    createNotification(academyId, {
+    notify(academyId, {
       user_id: mentorId,
+      type: 'match_created',
       message: `Akademi yöneticisi seni ${fullName(mentee)} ile eşleştirdi.`,
     }),
   ])
@@ -222,12 +236,14 @@ export async function endMatch(academyId, { matchId, reason }) {
     getProfileById(academyId, request.mentor_id),
   ])
   await Promise.all([
-    createNotification(academyId, {
+    notify(academyId, {
       user_id: request.mentee_id,
+      type: 'match_ended',
       message: `${mentor ? fullName(mentor) : 'Mentorun'} ile mentorluk eşleşmen sonlandırıldı.`,
     }),
-    createNotification(academyId, {
+    notify(academyId, {
       user_id: request.mentor_id,
+      type: 'match_ended',
       message: `${mentee ? fullName(mentee) : 'Mentee'} ile mentorluk eşleşmen sonlandırıldı.`,
     }),
   ])

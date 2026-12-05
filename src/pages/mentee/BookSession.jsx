@@ -33,7 +33,7 @@ import { toast } from '../../hooks/useToast.js'
 import { getAvailabilitySlots } from '../../services/availabilitySlots.js'
 import { getMentorDetails } from '../../services/mentorDetails.js'
 import { getRequests } from '../../services/mentorshipRequests.js'
-import { createNotification } from '../../services/notifications.js'
+import { notify } from '../../services/notifications.js'
 import { getMentors } from '../../services/profiles.js'
 import {
   createSession,
@@ -41,9 +41,9 @@ import {
   getSessions,
   updateSession,
 } from '../../services/sessions.js'
+import { fullName } from '../../utils/names.js'
 
 const FIELD_IDS = { topic: 'booking-topic' }
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 const byTime = (a, b) => a.scheduled_at.localeCompare(b.scheduled_at)
 const isLate = (session, now) => hoursUntil(session.scheduled_at, now) < LATE_CANCEL_HOURS
 
@@ -116,7 +116,7 @@ async function checkSlot(academyId, { menteeId, mentorId, startsAt, ignoreSessio
 
 function BookingSkeleton() {
   return (
-    <div className="grid gap-6 lg:grid-cols-3" aria-busy="true">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3" aria-busy="true">
       <Card className="space-y-3 lg:col-span-2">
         <Skeleton className="h-6 w-1/3" />
         <Skeleton className="h-48 w-full" />
@@ -252,7 +252,7 @@ function CancelModal({ session, mentorName, now, loading, onClose, onConfirm }) 
 
 export default function BookSession() {
   const { academyId, currentUser } = useAuth()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const topicRef = useRef(null)
 
   const [data, setData] = useState(null) // { mentors, sessions, now }
@@ -272,11 +272,33 @@ export default function BookSession() {
       .then(setData)
       .catch(() => toast.error('Görüşme bilgileri yüklenemedi. Lütfen sayfayı yenile.'))
 
+  // Ana sayfadaki "Yeniden planla" ?reschedule=<görüşme id> ile gelir: görüşme doğrudan
+  // yeniden planlama modunda açılır (listedeki "Yeniden planla" butonuyla aynı)
+  const [rescheduleId] = useState(() => searchParams.get('reschedule'))
+
   useEffect(() => {
     let ignore = false
     loadBooking(academyId, currentUser.id)
       .then((result) => {
-        if (!ignore) setData(result)
+        if (ignore) return
+        setData(result)
+        if (!rescheduleId) return
+        const session = result.sessions.find(
+          (item) =>
+            item.id === rescheduleId &&
+            item.mentee_id === currentUser.id &&
+            item.status === 'scheduled' &&
+            new Date(item.scheduled_at) > result.now &&
+            result.mentors.some((mentor) => mentor.id === item.mentor_id),
+        )
+        if (session) {
+          setRescheduling(session)
+          setMentorId(session.mentor_id)
+          setTopic(session.topic)
+          setNote(session.mentee_note ?? '')
+        } else {
+          toast.warning('Bu görüşme artık yeniden planlanamaz.')
+        }
       })
       .catch(() => {
         if (!ignore) toast.error('Görüşme bilgileri yüklenemedi. Lütfen sayfayı yenile.')
@@ -284,7 +306,7 @@ export default function BookSession() {
     return () => {
       ignore = true
     }
-  }, [academyId, currentUser.id])
+  }, [academyId, currentUser.id, rescheduleId])
 
   const title = <h1 className="text-h1">Randevu Al</h1>
 
@@ -352,6 +374,16 @@ export default function BookSession() {
     setNote('')
     setErrors({})
     setRescheduling(null)
+    // Ana sayfadan gelen ?reschedule parametresi temizlenir; sayfa yenilenince mod tekrar açılmaz
+    if (searchParams.has('reschedule')) {
+      setSearchParams(
+        (params) => {
+          params.delete('reschedule')
+          return params
+        },
+        { replace: true },
+      )
+    }
   }
 
   const changeMentor = (id) => {
@@ -414,8 +446,9 @@ export default function BookSession() {
           return
         }
         await updateSession(academyId, rescheduling.id, changes)
-        await createNotification(academyId, {
+        await notify(academyId, {
           user_id: mentor.id,
+          type: 'session_rescheduled',
           message: `${me} "${changes.topic}" görüşmesini ${when} saatine taşıdı.`,
         })
         toast.success(`Görüşme ${when} saatine taşındı.`)
@@ -427,8 +460,9 @@ export default function BookSession() {
           meeting_url: check.meetingUrl,
           status: 'scheduled',
         })
-        await createNotification(academyId, {
+        await notify(academyId, {
           user_id: mentor.id,
+          type: 'session_scheduled',
           message: `${me} ${when} için görüşme oluşturdu: ${changes.topic}`,
         })
         toast.success(`Randevun oluşturuldu: ${when}`)
@@ -452,8 +486,9 @@ export default function BookSession() {
         toast.warning('Bu görüşme artık planlı değil; liste güncellendi.')
       } else {
         await updateSession(academyId, session.id, { status: 'cancelled' })
-        await createNotification(academyId, {
+        await notify(academyId, {
           user_id: session.mentor_id,
+          type: 'session_cancelled',
           message: `${fullName(currentUser)} ${formatSessionTime(session.scheduled_at)} görüşmesini iptal etti.`,
         })
         toast.success('Görüşme iptal edildi.')
@@ -491,7 +526,7 @@ export default function BookSession() {
         )}
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           {mentor.ranges.length === 0 ? (
             <EmptyState

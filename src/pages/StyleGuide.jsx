@@ -11,6 +11,7 @@ import {
   EmptyState,
   Icon3D,
   Input,
+  PasswordInput,
   Loader,
   Modal,
   Pagination,
@@ -101,7 +102,7 @@ function ComponentShowcase() {
 
       <Card className="space-y-5">
         <h3 className="text-h3">Form alanları</h3>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <Input label="Ad Soyad" placeholder="Ayşe Yılmaz" required />
           <Input
             label="E-posta"
@@ -119,13 +120,19 @@ function ComponentShowcase() {
           <DatePicker label="Hedef tarihi" min="2026-12-01" />
           <Input label="Pasif alan" defaultValue="Değiştirilemez" disabled />
           <Input label="Küçük alan" size="sm" placeholder="size=sm" />
+          <PasswordInput
+            label="Şifre"
+            hint="Göz butonuyla gösterilir / gizlenir"
+            defaultValue="mentria123"
+            autoComplete="off"
+          />
         </div>
         <Textarea
           label="Mentora mesajın"
           placeholder="Kendini ve hedefini kısaca anlat"
           hint="En az 50 karakter"
         />
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <div className="space-y-3">
             <Checkbox label="E-posta bildirimlerini aç" defaultChecked />
             <Checkbox
@@ -143,7 +150,7 @@ function ComponentShowcase() {
         </div>
       </Card>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Card className="space-y-5">
           <h3 className="text-h3">Avatar</h3>
           <div className="flex items-center gap-4">
@@ -311,7 +318,7 @@ function ComponentShowcase2() {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Card className="space-y-4">
           <h3 className="text-h3">Modal ve onay penceresi</h3>
           <p className="text-small text-muted">ESC, dışarı tıklama veya × ile kapanır.</p>
@@ -414,7 +421,7 @@ function ComponentShowcase2() {
         />
       </Card>
 
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         <Card className="space-y-4">
           <h3 className="text-h3">Dropdown</h3>
           <Dropdown
