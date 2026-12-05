@@ -5,9 +5,11 @@
 // ⚠️ Mock: hesaplar ve şifreler tarayıcının localStorage'ında düz metin tutulur.
 // Gerçek ortamda şifreleri Supabase Auth saklar; bu dosya o zaman Supabase istemcisini çağırır.
 
+import { DEFAULT_MAX_MENTEES } from '../features/academies/academyBranding.js'
 import { getAcademy } from './academies.js'
 import { findAcrossAcademies, simulateLatency } from './db.js'
 import { deleteInvitation } from './invitations.js'
+import { createMentorDetails } from './mentorDetails.js'
 import { createProfile, getProfileById } from './profiles.js'
 import { ROLES } from '../utils/roles.js'
 import { readJSON, writeJSON } from '../utils/storage.js'
@@ -167,7 +169,8 @@ export async function signUp({
   if (invitation.email && normalizeEmail(invitation.email) !== normalized) {
     throw new Error('Bu davet farklı bir e-posta adresine gönderilmiş.')
   }
-  if (isBlockedByAcademy(invitation.role, await getAcademy(invitation.academy_id))) {
+  const academy = await getAcademy(invitation.academy_id)
+  if (isBlockedByAcademy(invitation.role, academy)) {
     throw new Error('Bu davetin akademisi pasif durumda. Platform yöneticisiyle iletişime geç.')
   }
 
@@ -188,6 +191,23 @@ export async function signUp({
     ...readAccounts(),
     { user_id: profile.id, academy_id: profile.academy_id, email: normalized, password },
   ])
+
+  // Mentor kayıt olur olmaz eşleştirilebilsin: kontenjan akademinin varsayılanıyla başlar
+  // (Akademi Ayarları · FE-32). Uzmanlık, unvan vb. mentor profilini doldurunca eklenir.
+  if (profile.role === ROLES.MENTOR) {
+    await createMentorDetails(profile.academy_id, {
+      profile_id: profile.id,
+      title: '',
+      bio: '',
+      expertise: [],
+      experience_years: null,
+      company: '',
+      max_mentees: academy?.default_max_mentees ?? DEFAULT_MAX_MENTEES,
+      session_duration_minutes: null,
+      blocked_dates: [],
+      meeting_url: null,
+    })
+  }
 
   // Davet tek kullanımlık: kullanılınca silinir (bekleyen davetler listesinden de düşer)
   await deleteInvitation(invitation.academy_id, invitation.id)

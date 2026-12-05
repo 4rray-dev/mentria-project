@@ -62,6 +62,8 @@ erDiagram
 
 ### mentor_details
 
+Mentor davetle kayıt olunca oluşturulur; kontenjan (`max_mentees`) akademinin varsayılanıyla başlar (`academies.default_max_mentees`, yoksa 5). Diğer alanları mentor profilini düzenleyince doldurur.
+
 | Alan                       | Tip         | Açıklama                                                                                                           |
 | -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
 | `id`                       | uuid        |                                                                                                                    |
@@ -220,17 +222,19 @@ Bildirim türleri (`src/features/notifications/notificationTypes.js`):
 
 Süper admin profili mock veride yoktur; demo hesabıyla ilk girişte oluşturulur (`src/services/auth.js`).
 
-| Dosya                      | Kayıt                                          |
-| -------------------------- | ---------------------------------------------- |
-| `academies.json`           | 2                                              |
-| `profiles.json`            | 23 (6 mentor, 15 mentee, 2 akademi yöneticisi) |
-| `mentor_details.json`      | 6                                              |
-| `mentee_details.json`      | 15                                             |
-| `availability_slots.json`  | 10                                             |
-| `mentorship_requests.json` | 14                                             |
-| `sessions.json`            | 65                                             |
-| `session_notes.json`       | 51                                             |
-| `goals.json`               | 10                                             |
-| `milestones.json`          | 24                                             |
-| `notifications.json`       | 18                                             |
-| `invitations.json`         | 5                                              |
+**Demo tarihleri:** Mock veri 30 Kasım – 6 Aralık 2026 haftası "bu hafta" olacak şekilde yazılmıştır (öncesinde 3 aylık görüşme geçmişi, sonrasında planlı görüşmeler). Uygulama başka bir hafta açılınca tüm tarihler tam hafta olarak o haftaya kaydırılır (`src/services/db.js`); haftanın günleri değişmez. Kayma miktarı tarayıcıda `mentria:demo_date_offset_days` anahtarında saklanır. Tarayıcıda önceden kaydedilmiş veri varsa kayma yapılmaz; güncel demo için `mentria:` anahtarları silinir. Supabase'e geçişte bu bölüm kaldırılır.
+
+| Dosya                      | Kayıt                                               |
+| -------------------------- | --------------------------------------------------- |
+| `academies.json`           | 2                                                   |
+| `profiles.json`            | 23 (6 mentor, 15 mentee, 2 akademi yöneticisi)      |
+| `mentor_details.json`      | 6                                                   |
+| `mentee_details.json`      | 15                                                  |
+| `availability_slots.json`  | 10                                                  |
+| `mentorship_requests.json` | 14                                                  |
+| `sessions.json`            | 65 (47 tamamlandı, 10 planlı, 4 iptal, 4 katılmadı) |
+| `session_notes.json`       | 47 (her tamamlanan görüşmeye bir not)               |
+| `goals.json`               | 10                                                  |
+| `milestones.json`          | 24                                                  |
+| `notifications.json`       | 18                                                  |
+| `invitations.json`         | 5                                                   |
