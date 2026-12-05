@@ -10,13 +10,13 @@ import {
   setOpenStatus,
   submitForApproval,
 } from '../features/goals/milestoneActions.js'
+import { istanbulDateKey } from '../features/sessions/booking.js'
 import { useAuth } from '../hooks/useAuth.js'
 import { toast } from '../hooks/useToast.js'
 import { createGoal, getGoals, updateGoal } from '../services/goals.js'
 import { getRequests } from '../services/mentorshipRequests.js'
 import { createMilestone, deleteMilestone, getMilestones } from '../services/milestones.js'
 import { getProfiles } from '../services/profiles.js'
-import { toDateKey } from '../utils/date.js'
 import { ROLES } from '../utils/roles.js'
 import { fullName } from '../utils/names.js'
 
@@ -276,7 +276,8 @@ export default function Goals() {
     )
   }
 
-  const todayKey = toDateKey(new Date())
+  // "Gecikti" İstanbul takvimine göre (ana sayfalar ve randevu ile aynı); kullanıcının saat dilimi fark etmez
+  const todayKey = istanbulDateKey(new Date())
 
   return (
     <section className="space-y-6">
