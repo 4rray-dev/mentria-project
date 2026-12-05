@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   CalendarClock,
   Check,
@@ -13,25 +14,37 @@ import {
   UserRound,
   Video,
 } from 'lucide-react'
+import logo from '../../assets/logo.svg'
 
 /**
- * Giriş, kayıt ve şifremi unuttum sayfalarının ortak çerçevesi.
- * Solda başlık + form (en fazla 400px); geniş ekranda (lg) sağda koyu marka paneli.
+ * Giriş, kayıt ve şifremi unuttum sayfalarının ortak tam ekran çerçevesi.
+ * Solda logo + ortada başlık ve form (en fazla 384px); geniş ekranda (lg) sağ yarı koyu marka paneli.
  * Telefonda ve tablette yalnızca form görünür.
  */
 export default function AuthCard({ icon, title, description, children, footer }) {
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-10 md:px-8 md:py-12 lg:grid-cols-2">
-      <div className="flex items-center justify-center">
-        <div className="w-full max-w-[400px] space-y-6">
-          <div className="space-y-3 text-center">
-            {icon && <AuthIcon name={icon} />}
-            <h1 className="text-h1">{title}</h1>
-            {description && <p className="text-muted">{description}</p>}
+    <div className="grid min-h-dvh w-full grid-cols-1 lg:grid-cols-2 lg:p-2">
+      <div className="flex flex-col px-4 py-6 sm:px-8">
+        <Link
+          to="/"
+          className="flex w-fit items-center gap-2 rounded-input text-h3 font-extrabold focus-ring"
+        >
+          <img src={logo} alt="" width="32" height="32" />
+          MENTRIA
+        </Link>
+        <main id="main" className="flex flex-1 items-center justify-center py-10">
+          <div className="flex w-full max-w-sm flex-col gap-6">
+            <div className="flex flex-col items-center gap-4 text-center">
+              {icon && <AuthIcon name={icon} />}
+              <div className="space-y-1">
+                <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+                {description && <p className="text-muted">{description}</p>}
+              </div>
+            </div>
+            {children}
+            {footer && <div className="text-center text-muted">{footer}</div>}
           </div>
-          {children}
-          {footer && <div className="text-center text-muted">{footer}</div>}
-        </div>
+        </main>
       </div>
       <BrandPanel />
     </div>
@@ -74,30 +87,30 @@ const HIGHLIGHTS = [
 // Panel iki temada da koyu (bg-auth-panel); yazılar bu yüzden sabit beyaz ve beyazın saydam tonları
 function BrandPanel() {
   return (
-    <div className="relative hidden min-h-[720px] flex-col justify-end overflow-hidden rounded-card bg-auth-panel p-10 text-white lg:flex">
+    <div className="relative flex flex-col justify-end overflow-hidden rounded-[28px] bg-auth-panel p-12 text-white ring-1 ring-white/10 ring-inset max-lg:hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-linear-to-t from-brand/30 via-brand/5 to-transparent"
       />
       <Scene />
       <div className="relative max-w-md space-y-6">
-        <span className="inline-block rounded-full bg-brand px-3 py-1 text-small font-bold text-on-brand">
+        <span className="inline-block rounded-md bg-brand px-2.5 py-1 text-xs font-semibold text-on-brand">
           Akademiler için mentorluk platformu
         </span>
-        <p className="text-3xl leading-tight font-extrabold">
+        <p className="text-3xl leading-tight font-semibold tracking-tight">
           Akademin için mentorluk, <span className="text-brand">tek platformda.</span>
         </p>
         <ul className="space-y-3">
           {HIGHLIGHTS.map(({ icon: Icon, text }) => (
             <li key={text} className="flex items-start gap-3 text-white/80">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-input bg-white/10">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10">
                 <Icon size={16} aria-hidden="true" className="text-brand" />
               </span>
-              <span className="pt-1 text-small">{text}</span>
+              <span className="pt-1 text-small leading-relaxed">{text}</span>
             </li>
           ))}
         </ul>
-        <p className="flex items-center gap-2 border-t border-white/10 pt-5 text-small text-white/60">
+        <p className="flex items-center gap-2 border-t border-white/10 pt-5 text-xs text-white/60">
           <ShieldCheck size={16} aria-hidden="true" className="shrink-0 text-brand" />
           Yalnızca akademinin davet ettiği kişiler katılabilir.
         </p>

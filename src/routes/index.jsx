@@ -87,14 +87,15 @@ function AppRoutes() {
         {/* Tanıtım sayfası: kendi üst barı ve footer'ı var (FE-23) */}
         <Route path="/" element={<Landing />} />
 
+        {/* Giriş, kayıt, şifremi unuttum: tam ekran, kendi çerçevesi var (features/auth/AuthCard) */}
+        <Route element={<GuestOnlyRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+        </Route>
+
         {/* Herkese açık sayfalar */}
         <Route element={<PublicLayout />}>
-          <Route element={<GuestOnlyRoute />}>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-          </Route>
-
           {/* Hata sayfaları (FE-29) */}
           <Route path="/403" element={<Forbidden />} />
           <Route path="*" element={<NotFound />} />
