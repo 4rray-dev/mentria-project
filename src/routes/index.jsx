@@ -10,11 +10,13 @@ import ForgotPassword from '../pages/auth/ForgotPassword.jsx'
 import Login from '../pages/auth/Login.jsx'
 import Register from '../pages/auth/Register.jsx'
 import BookSession from '../pages/mentee/BookSession.jsx'
+import MenteeDashboard from '../pages/mentee/MenteeDashboard.jsx'
 import MentorDetail from '../pages/mentee/MentorDetail.jsx'
 import MentorList from '../pages/mentee/MentorList.jsx'
 import MyRequests from '../pages/mentee/MyRequests.jsx'
 import Availability from '../pages/mentor/Availability.jsx'
 import IncomingRequests from '../pages/mentor/IncomingRequests.jsx'
+import MentorDashboard from '../pages/mentor/MentorDashboard.jsx'
 import EditProfile from '../pages/profile/EditProfile.jsx'
 import Profile from '../pages/profile/Profile.jsx'
 import Landing from '../pages/public/Landing.jsx'
@@ -94,7 +96,7 @@ function AppRoutes() {
         <Route element={<AppLayout />}>
           {/* Mentee */}
           <Route element={<ProtectedRoute roles={[MENTEE]} />}>
-            <Route path="/mentee" element={<Placeholder title="Ana Sayfa" task="FE-31" />} />
+            <Route path="/mentee" element={<MenteeDashboard />} />
             <Route path="/mentee/mentors" element={<MentorList />} />
             <Route path="/mentee/mentors/:id" element={<MentorDetail />} />
             <Route path="/mentee/requests" element={<MyRequests />} />
@@ -103,7 +105,7 @@ function AppRoutes() {
 
           {/* Mentor */}
           <Route element={<ProtectedRoute roles={[MENTOR]} />}>
-            <Route path="/mentor" element={<Placeholder title="Ana Sayfa" task="FE-31" />} />
+            <Route path="/mentor" element={<MentorDashboard />} />
             <Route path="/mentor/requests" element={<IncomingRequests />} />
             <Route path="/mentor/availability" element={<Availability />} />
           </Route>
