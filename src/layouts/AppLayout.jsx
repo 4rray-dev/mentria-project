@@ -106,12 +106,24 @@ function SidebarNav({ items, collapsed = false, iconOnly = false, onNavigate }) 
                 cn(
                   'flex items-center gap-3 rounded-full py-2.5 whitespace-nowrap transition-colors duration-150 ease-out focus-ring',
                   collapsed ? 'px-3.5' : 'px-4',
-                  isActive ? 'bg-brand font-bold text-on-brand' : 'text-ink hover:bg-sand',
+                  // Aktif öğe sakin: açık limon zemin, koyu limon ikon (tasarım dili)
+                  isActive
+                    ? 'bg-brand-soft font-semibold text-ink'
+                    : 'text-muted hover:bg-sand hover:text-ink',
                 )
               }
             >
-              <Icon size={20} aria-hidden="true" className="shrink-0" />
-              <span className={cn(iconOnly && 'sr-only')}>{label}</span>
+              {({ isActive }) => (
+                <>
+                  <Icon
+                    size={20}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    className={cn('shrink-0', isActive && 'text-brand-ink')}
+                  />
+                  <span className={cn(iconOnly && 'sr-only')}>{label}</span>
+                </>
+              )}
             </NavLink>
           </li>
         ))}
