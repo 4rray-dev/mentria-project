@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
+    "lint": "eslint . && npm run check:design",
+    "check:design": "node scripts/check-design.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "vite preview"
