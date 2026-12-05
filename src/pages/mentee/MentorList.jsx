@@ -26,7 +26,10 @@ function filterMentors(mentors, { query, expertise, onlyAvailable }) {
 
 function MentorListSkeleton() {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+    <ul
+      className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3"
+      aria-busy="true"
+    >
       {Array.from({ length: PAGE_SIZE }, (_, index) => (
         <li key={index}>
           <Card className="space-y-4">
@@ -119,7 +122,7 @@ export default function MentorList() {
         </Card>
       ) : (
         <>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
             {table.rows.map((mentor) => (
               <li key={mentor.id}>
                 <MentorCard mentor={mentor} />

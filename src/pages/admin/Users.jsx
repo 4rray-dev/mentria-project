@@ -219,7 +219,7 @@ function UsersTab({ users, onToggleStatus, initialStatus = '' }) {
           </Button>
         </div>
       )}
-      <div className="grid gap-3 md:grid-cols-[1fr_auto_auto]">
+      <div className="grid gap-3 lg:grid-cols-[1fr_auto_auto]">
         <SearchInput
           value={filters.query}
           onValueChange={(text) => changeFilter('query', text)}

@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import logo from '../assets/logo.svg'
 import ErrorBoundary from '../components/ErrorBoundary.jsx'
-import { Avatar } from '../components/ui'
+import { Avatar, Skeleton } from '../components/ui'
 import { useAcademyBranding } from '../features/academies/useAcademyBranding.js'
 import NotificationBell from '../features/notifications/NotificationBell.jsx'
 import NotificationsProvider from '../features/notifications/NotificationsProvider.jsx'
@@ -174,6 +174,18 @@ function UserMenu({ user, onSignOut }) {
 
 /* ---------- Layout ---------- */
 
+/** Sayfa parçası inerken içerik alanında gösterilen yer tutucu (routes/index.jsx de kullanır) */
+export function PageFallback() {
+  return (
+    <div role="status" className="space-y-6" aria-busy="true">
+      <span className="sr-only">Sayfa yükleniyor</span>
+      <Skeleton className="h-10 w-56" />
+      <Skeleton className="h-32 w-full" />
+      <Skeleton className="h-32 w-full" />
+    </div>
+  )
+}
+
 function AppLayout() {
   const { currentUser: user, academy, logout } = useAuth()
   const navigate = useNavigate()
@@ -232,6 +244,7 @@ function AppLayout() {
       <div className="min-h-screen">
         <a
           href="#main"
+          inert={menuOpen}
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand"
         >
           İçeriğe geç
@@ -282,7 +295,8 @@ function AppLayout() {
           </div>
         )}
 
-        <div className="md:pl-64">
+        {/* Mobil menü açıkken arka plan klavye ve ekran okuyucu için devre dışı (odak menüde kalır) */}
+        <div className="md:pl-64" inert={menuOpen}>
           {/* Üst bar */}
           <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-surface px-4 md:px-8">
             <button
@@ -328,7 +342,10 @@ function AppLayout() {
           <main id="main" className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8 md:py-8">
             {/* Sayfa çökerse menü ve üst bar yerinde kalır, yalnızca içerik hata sayfasına döner */}
             <ErrorBoundary resetKey={pathname}>
-              <Outlet />
+              {/* Sayfa parçası inerken menü ve üst bar yerinde kalır (routes · code splitting) */}
+              <Suspense fallback={<PageFallback />}>
+                <Outlet />
+              </Suspense>
             </ErrorBoundary>
           </main>
         </div>

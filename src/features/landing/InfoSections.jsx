@@ -71,7 +71,7 @@ export function Features() {
           {FEATURES.map((feature) => (
             <li key={feature.title}>
               <Card className="flex h-full gap-5 border border-line">
-                <Icon3D name={feature.icon} size={64} alt="" className="shrink-0" />
+                <Icon3D name={feature.icon} size={64} alt="" className="shrink-0 self-start" />
                 <div className="space-y-2">
                   <h3 className="text-h3">{feature.title}</h3>
                   <p className="text-small text-muted">{feature.text}</p>
