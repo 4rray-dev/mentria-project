@@ -252,7 +252,7 @@ function CancelModal({ session, mentorName, now, loading, onClose, onConfirm }) 
 
 export default function BookSession() {
   const { academyId, currentUser } = useAuth()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const topicRef = useRef(null)
 
   const [data, setData] = useState(null) // { mentors, sessions, now }
@@ -272,11 +272,33 @@ export default function BookSession() {
       .then(setData)
       .catch(() => toast.error('Görüşme bilgileri yüklenemedi. Lütfen sayfayı yenile.'))
 
+  // Ana sayfadaki "Yeniden planla" ?reschedule=<görüşme id> ile gelir: görüşme doğrudan
+  // yeniden planlama modunda açılır (listedeki "Yeniden planla" butonuyla aynı)
+  const [rescheduleId] = useState(() => searchParams.get('reschedule'))
+
   useEffect(() => {
     let ignore = false
     loadBooking(academyId, currentUser.id)
       .then((result) => {
-        if (!ignore) setData(result)
+        if (ignore) return
+        setData(result)
+        if (!rescheduleId) return
+        const session = result.sessions.find(
+          (item) =>
+            item.id === rescheduleId &&
+            item.mentee_id === currentUser.id &&
+            item.status === 'scheduled' &&
+            new Date(item.scheduled_at) > result.now &&
+            result.mentors.some((mentor) => mentor.id === item.mentor_id),
+        )
+        if (session) {
+          setRescheduling(session)
+          setMentorId(session.mentor_id)
+          setTopic(session.topic)
+          setNote(session.mentee_note ?? '')
+        } else {
+          toast.warning('Bu görüşme artık yeniden planlanamaz.')
+        }
       })
       .catch(() => {
         if (!ignore) toast.error('Görüşme bilgileri yüklenemedi. Lütfen sayfayı yenile.')
@@ -284,7 +306,7 @@ export default function BookSession() {
     return () => {
       ignore = true
     }
-  }, [academyId, currentUser.id])
+  }, [academyId, currentUser.id, rescheduleId])
 
   const title = <h1 className="text-h1">Randevu Al</h1>
 
@@ -352,6 +374,16 @@ export default function BookSession() {
     setNote('')
     setErrors({})
     setRescheduling(null)
+    // Ana sayfadan gelen ?reschedule parametresi temizlenir; sayfa yenilenince mod tekrar açılmaz
+    if (searchParams.has('reschedule')) {
+      setSearchParams(
+        (params) => {
+          params.delete('reschedule')
+          return params
+        },
+        { replace: true },
+      )
+    }
   }
 
   const changeMentor = (id) => {

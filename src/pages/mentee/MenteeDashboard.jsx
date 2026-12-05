@@ -159,7 +159,7 @@ function NextSessionCard({ session }) {
             ) : (
               <p className="text-small text-muted">Görüşme linki henüz eklenmedi.</p>
             )}
-            <ActionLink to={`/mentee/book?mentor=${session.mentor_id}`} variant="ghost">
+            <ActionLink to={`/mentee/book?reschedule=${session.id}`} variant="ghost">
               Yeniden planla
             </ActionLink>
           </div>
@@ -309,7 +309,10 @@ export default function MenteeDashboard() {
     <section className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-h1">Merhaba, {currentUser.first_name}</h1>
+          <h1 className="flex items-center gap-3 text-h1">
+            <Icon3D name="waving-hand" size={40} alt="" loading="eager" />
+            Merhaba, {currentUser.first_name}
+          </h1>
           <p className="text-muted">Bugün neye odaklanıyoruz?</p>
         </div>
         {hasMentor && (

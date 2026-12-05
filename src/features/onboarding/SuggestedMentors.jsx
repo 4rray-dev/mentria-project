@@ -13,7 +13,8 @@ export default function SuggestedMentors({ mentors }) {
       <header className="space-y-3">
         <Icon3D name="party-popper" size={64} alt="" loading="eager" />
         <h1 className="text-h1">Profilin hazır</h1>
-        <p className="text-muted">
+        <p className="flex items-center gap-2 text-muted">
+          {mentors.length > 0 && <Icon3D name="sparkles" size={28} alt="" />}
           {mentors.length > 0
             ? 'İlgi alanlarına göre sana önerdiğimiz mentorlar:'
             : 'Mentor listesinden sana uygun bir mentor seçebilirsin.'}
