@@ -308,7 +308,7 @@
     "duration_minutes": 30,
     "mentee_note": null,
     "meeting_url": "https://zoom.us/j/84213579021",
-    "status": "completed",
+    "status": "no_show",
     "created_at": "2026-10-12T09:00:00.000Z"
   },
   {
@@ -347,7 +347,7 @@
     "duration_minutes": 45,
     "mentee_note": null,
     "meeting_url": "https://zoom.us/j/73019284456",
-    "status": "completed",
+    "status": "no_show",
     "created_at": "2026-10-14T09:00:00.000Z"
   },
   {
@@ -399,7 +399,7 @@
     "duration_minutes": 30,
     "mentee_note": null,
     "meeting_url": "https://zoom.us/j/84213579021",
-    "status": "completed",
+    "status": "no_show",
     "created_at": "2026-10-19T09:00:00.000Z"
   },
   {
@@ -451,7 +451,7 @@
     "duration_minutes": 60,
     "mentee_note": null,
     "meeting_url": "https://meet.google.com/vrt-kerm-ozt",
-    "status": "completed",
+    "status": "no_show",
     "created_at": "2026-10-26T09:00:00.000Z"
   },
   {
