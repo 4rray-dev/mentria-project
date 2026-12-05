@@ -1,5 +1,6 @@
 import { CalendarPlus, ExternalLink, Search } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { Navigate } from 'react-router-dom'
 import { Avatar, Card, EmptyState, Icon3D, ProgressBar, StatusTag } from '../../components/ui'
 import { DEFAULT_SESSION_DURATION } from '../../features/availability/slots.js'
 import DashboardCard, {
@@ -7,6 +8,7 @@ import DashboardCard, {
   DashboardSkeleton,
 } from '../../features/dashboard/DashboardCard.jsx'
 import { goalProgress, isOpen, isOverdue } from '../../features/goals/goalProgress.js'
+import { ONBOARDING_PATH, needsOnboarding } from '../../features/onboarding/onboarding.js'
 import { istanbulDateKey } from '../../features/sessions/booking.js'
 import {
   formatTimeRange,
@@ -15,6 +17,7 @@ import {
 import { useAuth } from '../../hooks/useAuth.js'
 import { toast } from '../../hooks/useToast.js'
 import { getGoals } from '../../services/goals.js'
+import { getMenteeDetails } from '../../services/menteeDetails.js'
 import { getMentorDetails } from '../../services/mentorDetails.js'
 import { getRequests } from '../../services/mentorshipRequests.js'
 import { getMilestones } from '../../services/milestones.js'
@@ -37,10 +40,12 @@ const sessionEnd = (session) =>
 
 /* ---------- Veri ---------- */
 
-// Mentee'nin eşleşmeleri (eşleşme = 'accepted' talep), görüşmeleri, notları, hedefleri ve adımları
+// Mentee'nin eşleşmeleri (eşleşme = 'accepted' talep), görüşmeleri, notları, hedefleri ve adımları.
+// İlk girişte (profil kaydı yoksa) yalnızca { needsOnboarding: true } döner.
 async function loadMenteeDashboard(academyId, menteeId) {
-  const [requests, profiles, mentorDetails, sessions, notes, goals, milestones] = await Promise.all(
-    [
+  const [menteeDetails, requests, profiles, mentorDetails, sessions, notes, goals, milestones] =
+    await Promise.all([
+      getMenteeDetails(academyId, { profile_id: menteeId }),
       getRequests(academyId, { mentee_id: menteeId, status: 'accepted' }),
       getProfiles(academyId),
       getMentorDetails(academyId),
@@ -48,8 +53,8 @@ async function loadMenteeDashboard(academyId, menteeId) {
       getSessionNotes(academyId),
       getGoals(academyId, { mentee_id: menteeId }),
       getMilestones(academyId),
-    ],
-  )
+    ])
+  if (needsOnboarding(menteeDetails[0])) return { needsOnboarding: true }
   return buildMenteeDashboard(
     { requests, profiles, mentorDetails, sessions, notes, goals, milestones },
     new Date(),
@@ -294,6 +299,9 @@ export default function MenteeDashboard() {
       ignore = true
     }
   }, [academyId, currentUser.id])
+
+  // İlk giriş: önce onboarding akışı (FE-33)
+  if (dashboard?.needsOnboarding) return <Navigate to={ONBOARDING_PATH} replace />
 
   const hasMentor = dashboard?.mentors.length > 0
 

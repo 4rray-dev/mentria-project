@@ -1,4 +1,4 @@
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
 import PublicLayout from '../layouts/PublicLayout.jsx'
 import AcademySettings from '../pages/admin/AcademySettings.jsx'
@@ -15,6 +15,7 @@ import MenteeDashboard from '../pages/mentee/MenteeDashboard.jsx'
 import MentorDetail from '../pages/mentee/MentorDetail.jsx'
 import MentorList from '../pages/mentee/MentorList.jsx'
 import MyRequests from '../pages/mentee/MyRequests.jsx'
+import Onboarding from '../pages/mentee/Onboarding.jsx'
 import Availability from '../pages/mentor/Availability.jsx'
 import IncomingRequests from '../pages/mentor/IncomingRequests.jsx'
 import MentorDashboard from '../pages/mentor/MentorDashboard.jsx'
@@ -33,30 +34,8 @@ import { ROLES } from '../utils/roles.js'
 import { GuestOnlyRoute, ProtectedRoute } from './ProtectedRoute.jsx'
 
 // Rota listesi: docs/sayfa-haritasi.md · Bölüm 3 ve 5
-// Sayfalar kendi görevlerinde yapılınca ilgili <Placeholder /> gerçek bileşenle değiştirilir.
 
 const { SUPER_ADMIN, ACADEMY_ADMIN, MENTOR, MENTEE } = ROLES
-
-/* ---------- Geçici yer tutucu sayfalar ---------- */
-
-function Placeholder({ title, task }) {
-  const { pathname } = useLocation()
-  return (
-    <section className="space-y-3">
-      <h1 className="text-h1">{title}</h1>
-      <p className="text-muted">
-        Bu sayfa <span className="highlight font-bold">{task}</span> görevinde yapılacak.
-      </p>
-      <p className="text-small text-muted">
-        Rota: <code>{pathname}</code>
-      </p>
-    </section>
-  )
-}
-
-function PublicPage({ children }) {
-  return <div className="mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-16">{children}</div>
-}
 
 /* ---------- Rotalar ---------- */
 
@@ -84,14 +63,7 @@ function AppRoutes() {
 
       {/* Mentee onboarding: tam ekran, sidebar yok */}
       <Route element={<ProtectedRoute roles={[MENTEE]} />}>
-        <Route
-          path="/mentee/onboarding"
-          element={
-            <PublicPage>
-              <Placeholder title="Hoş geldin!" task="FE-33" />
-            </PublicPage>
-          }
-        />
+        <Route path="/mentee/onboarding" element={<Onboarding />} />
       </Route>
 
       {/* Giriş yapmış kullanıcılar: AppLayout */}
