@@ -1,9 +1,8 @@
 import { Link, Outlet } from 'react-router-dom'
 import logo from '../assets/logo.svg'
+import SiteCredit from '../components/SiteCredit.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { getHomePath } from '../utils/roles.js'
-
-const CURRENT_YEAR = new Date().getFullYear()
 
 function PublicLayout() {
   const { currentUser: user } = useAuth()
@@ -40,8 +39,10 @@ function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-line py-6 text-center text-small text-muted">
-        © {CURRENT_YEAR} MENTRIA
+      <footer className="border-t border-line py-6">
+        <p className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 text-small text-muted sm:flex-row sm:justify-between md:px-8">
+          <SiteCredit />
+        </p>
       </footer>
     </div>
   )
