@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/figtree": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "lucide-react": "^1.85.0",
     "react": "^19.3.1",
