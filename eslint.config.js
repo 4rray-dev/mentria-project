@@ -19,5 +19,10 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  // Geliştirme script'leri Node'da çalışır (ör. scripts/check-design.js)
+  {
+    files: ['scripts/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
   eslintConfigPrettier,
 ])

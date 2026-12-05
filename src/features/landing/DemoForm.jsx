@@ -100,7 +100,7 @@ export default function DemoForm() {
           {sentTo ? (
             <div role="status" className="flex flex-col items-center gap-4 py-6 text-center">
               <Icon3D name="party-popper" size={96} alt="" />
-              <h3 className="text-h2">Talebin bize ulaştı!</h3>
+              <h3 className="text-h2">Talebin bize ulaştı</h3>
               <p className="max-w-md text-muted">
                 Teşekkürler. En kısa sürede <strong className="text-ink">{sentTo}</strong>{' '}
                 adresinden seninle iletişime geçeceğiz.

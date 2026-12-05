@@ -45,7 +45,7 @@ export default function ReportPreview() {
 
           <div className="space-y-5 p-5 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-h2 font-extrabold">Raporlar</p>
+              <p className="text-h2">Raporlar</p>
               <ul
                 className="flex flex-wrap gap-1 rounded-full border border-line p-1 text-small"
                 aria-label="Tarih aralığı (örnek)"
@@ -69,7 +69,7 @@ export default function ReportPreview() {
               {KPIS.map((kpi) => (
                 <li key={kpi.label} className="space-y-2 rounded-card bg-surface p-4">
                   <Icon3D name={kpi.icon} size={32} alt="" />
-                  <p className="text-h1 font-extrabold">{kpi.value}</p>
+                  <p className="text-h1 tabular-nums">{kpi.value}</p>
                   <p className="text-small text-muted">{kpi.label}</p>
                 </li>
               ))}

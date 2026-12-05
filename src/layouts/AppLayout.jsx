@@ -1,5 +1,21 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { ChevronDown, Menu, X } from 'lucide-react'
+import {
+  Building2,
+  CalendarClock,
+  CalendarDays,
+  ChartColumn,
+  ChevronDown,
+  Handshake,
+  Inbox,
+  LayoutDashboard,
+  Menu,
+  PanelLeft,
+  Search,
+  Settings,
+  Target,
+  Users,
+  X,
+} from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import logo from '../assets/logo.svg'
 import ErrorBoundary from '../components/ErrorBoundary.jsx'
@@ -9,80 +25,180 @@ import NotificationBell from '../features/notifications/NotificationBell.jsx'
 import NotificationsProvider from '../features/notifications/NotificationsProvider.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { cn } from '../utils/cn.js'
+import { readJSON, writeJSON } from '../utils/storage.js'
 import { ROLES, ROLE_LABELS, getHomePath } from '../utils/roles.js'
 
 // Rol bazlı menüler — docs/sayfa-haritasi.md · Bölüm 4
 // Profilim ve Ayarlar menüde yok; sağ üstteki kullanıcı menüsünden açılır.
 // end: true → yalnızca tam eşleşmede aktif (ör. /mentee, /mentee/mentors'ta aktif görünmesin)
+// icon: Lucide çizgi ikonu (menüde etiketin solunda)
 const MENUS = {
   [ROLES.MENTEE]: [
-    { to: '/mentee', label: 'Ana Sayfa', end: true },
-    { to: '/mentee/mentors', label: 'Mentor Bul' },
-    { to: '/mentee/requests', label: 'Taleplerim' },
-    { to: '/sessions', label: 'Görüşmelerim' },
-    { to: '/goals', label: 'Hedeflerim' },
+    { to: '/mentee', label: 'Ana Sayfa', icon: LayoutDashboard, end: true },
+    { to: '/mentee/mentors', label: 'Mentor Bul', icon: Search },
+    { to: '/mentee/requests', label: 'Taleplerim', icon: Inbox },
+    { to: '/sessions', label: 'Görüşmelerim', icon: CalendarDays },
+    { to: '/goals', label: 'Hedeflerim', icon: Target },
   ],
   [ROLES.MENTOR]: [
-    { to: '/mentor', label: 'Ana Sayfa', end: true },
-    { to: '/mentor/requests', label: 'Gelen Talepler' },
-    { to: '/mentor/availability', label: 'Müsaitliğim' },
-    { to: '/sessions', label: 'Görüşmelerim' },
-    { to: '/goals', label: 'Hedefler' },
+    { to: '/mentor', label: 'Ana Sayfa', icon: LayoutDashboard, end: true },
+    { to: '/mentor/requests', label: 'Gelen Talepler', icon: Inbox },
+    { to: '/mentor/availability', label: 'Müsaitliğim', icon: CalendarClock },
+    { to: '/sessions', label: 'Görüşmelerim', icon: CalendarDays },
+    { to: '/goals', label: 'Hedefler', icon: Target },
   ],
   [ROLES.ACADEMY_ADMIN]: [
-    { to: '/admin', label: 'Ana Sayfa', end: true },
-    { to: '/admin/users', label: 'Kullanıcılar' },
-    { to: '/admin/matches', label: 'Eşleşmeler' },
-    { to: '/admin/reports', label: 'Raporlar' },
-    { to: '/admin/settings', label: 'Akademi Ayarları' },
+    { to: '/admin', label: 'Ana Sayfa', icon: LayoutDashboard, end: true },
+    { to: '/admin/users', label: 'Kullanıcılar', icon: Users },
+    { to: '/admin/matches', label: 'Eşleşmeler', icon: Handshake },
+    { to: '/admin/reports', label: 'Raporlar', icon: ChartColumn },
+    { to: '/admin/settings', label: 'Akademi Ayarları', icon: Settings },
   ],
   [ROLES.SUPER_ADMIN]: [
-    { to: '/superadmin', label: 'Akademiler' },
-    { to: '/admin/reports', label: 'Raporlar' },
+    { to: '/superadmin', label: 'Akademiler', icon: Building2 },
+    { to: '/admin/reports', label: 'Raporlar', icon: ChartColumn },
   ],
 }
 
 // Profil sayfası yalnızca mentor ve mentee için var (sayfa haritası · Bölüm 5)
 const ROLES_WITH_PROFILE = [ROLES.MENTOR, ROLES.MENTEE]
 
+// Masaüstü kenar çubuğu daraltma tercihi (localStorage: 'mentria:sidebar-collapsed')
+const SIDEBAR_COLLAPSED_KEY = 'sidebar-collapsed'
+// Fare yalnızca üzerinden geçerken menü açılıp kapanmasın diye kısa gecikmeler (ms)
+const PEEK_OPEN_DELAY = 120
+const PEEK_CLOSE_DELAY = 200
+
 /* ---------- Parçalar ---------- */
 
-function Brand({ to, onNavigate }) {
+// compact: dar kenar çubuğunda yalnızca logo görünür ("MENTRIA" ekran okuyucuda kalır)
+function Brand({ to, compact = false, onNavigate }) {
   return (
     <Link
       to={to}
       onClick={onNavigate}
-      className="flex items-center gap-2 rounded-input text-h3 font-extrabold focus-ring"
+      className="flex shrink-0 items-center gap-2 rounded-input text-h3 font-extrabold whitespace-nowrap focus-ring"
     >
       <img src={logo} alt="" width="32" height="32" />
-      MENTRIA
+      <span className={cn(compact && 'sr-only')}>MENTRIA</span>
     </Link>
   )
 }
 
-function SidebarNav({ items, onNavigate }) {
+// collapsed: daraltılmış kenar çubuğu düzeni (ikonlar dar hâlde ve üstüne gelince aynı yerde kalır)
+// iconOnly: yalnızca ikonlar; menü adı fare ipucu (title) ve ekran okuyucu (aria-label) için kalır
+function SidebarNav({ items, collapsed = false, iconOnly = false, onNavigate }) {
   return (
-    <nav aria-label="Ana menü" className="flex-1 overflow-y-auto px-3 py-4">
+    <nav
+      aria-label="Ana menü"
+      className={cn('flex-1 overflow-y-auto py-4', collapsed ? 'px-2' : 'px-3')}
+    >
       <ul className="space-y-1">
-        {items.map((item) => (
-          <li key={item.to}>
+        {items.map(({ to, label, icon: Icon, end }) => (
+          <li key={to}>
             <NavLink
-              to={item.to}
-              end={item.end}
+              to={to}
+              end={end}
               onClick={onNavigate}
+              title={iconOnly ? label : undefined}
+              aria-label={iconOnly ? label : undefined}
               className={({ isActive }) =>
                 cn(
-                  'block rounded-full px-4 py-2.5 transition-colors duration-150 ease-out focus-ring',
-                  isActive ? 'bg-brand font-bold text-on-brand' : 'text-ink hover:bg-page',
+                  'flex items-center gap-3 rounded-full py-2.5 whitespace-nowrap transition-colors duration-150 ease-out focus-ring',
+                  collapsed ? 'px-3.5' : 'px-4',
+                  // Aktif öğe sakin: açık limon zemin, koyu limon ikon (tasarım dili)
+                  isActive
+                    ? 'bg-brand-soft font-semibold text-ink'
+                    : 'text-muted hover:bg-sand hover:text-ink',
                 )
               }
             >
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  <Icon
+                    size={20}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    className={cn('shrink-0', isActive && 'text-brand-ink')}
+                  />
+                  <span className={cn(iconOnly && 'sr-only')}>{label}</span>
+                </>
+              )}
             </NavLink>
           </li>
         ))}
       </ul>
     </nav>
+  )
+}
+
+/**
+ * Masaüstü kenar çubuğu. Daraltılınca 64px'e iner ve yalnızca ikonlar görünür;
+ * fare üstüne gelince (ya da klavyeyle menüye girilince) içeriği itmeden, gölgeyle geçici olarak açılır.
+ */
+function DesktopSidebar({ items, homePath, collapsed, onToggle }) {
+  const [peeking, setPeeking] = useState(false)
+  const peekTimer = useRef(null)
+  const narrow = collapsed && !peeking
+
+  useEffect(() => () => clearTimeout(peekTimer.current), [])
+
+  const toggleCollapsed = () => {
+    clearTimeout(peekTimer.current)
+    setPeeking(false)
+    onToggle()
+  }
+
+  const openPeek = () => {
+    clearTimeout(peekTimer.current)
+    if (collapsed) peekTimer.current = setTimeout(() => setPeeking(true), PEEK_OPEN_DELAY)
+  }
+  const closePeek = () => {
+    clearTimeout(peekTimer.current)
+    peekTimer.current = setTimeout(() => setPeeking(false), PEEK_CLOSE_DELAY)
+  }
+
+  const toggleLabel = collapsed ? 'Menüyü genişlet' : 'Menüyü daralt'
+
+  return (
+    <aside
+      id="app-sidebar"
+      // Göz atma yalnızca fare ve klavyeyle; dokunmatik ekranda ikona dokunmak doğrudan sayfaya gider
+      onPointerEnter={(event) => event.pointerType === 'mouse' && openPeek()}
+      onPointerLeave={(event) => event.pointerType === 'mouse' && closePeek()}
+      onFocus={(event) => event.target.matches(':focus-visible') && openPeek()}
+      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && closePeek()}
+      className={cn(
+        'fixed inset-y-0 left-0 z-40 hidden flex-col overflow-hidden border-r border-line bg-surface transition-[width,box-shadow] duration-200 ease-out md:flex',
+        narrow ? 'w-16' : 'w-64',
+        collapsed && peeking && 'shadow-soft',
+      )}
+    >
+      {/* Daraltılmışken logo ve düğme 64px'e yan yana sığmaz: düğme logonun altına geçer.
+          Öğeler hep aynı kalır (yalnızca yerleri değişir), böylece düğmedeki klavye odağı kaybolmaz. */}
+      <div
+        className={cn(
+          'flex shrink-0 flex-wrap items-center',
+          collapsed ? 'px-3.5' : 'h-16 justify-between pr-3 pl-6',
+        )}
+      >
+        <div className={cn('flex items-center', collapsed && 'h-16 w-full pl-0.5')}>
+          <Brand to={homePath} compact={narrow} />
+        </div>
+        <button
+          type="button"
+          onClick={toggleCollapsed}
+          aria-expanded={!collapsed}
+          aria-controls="app-sidebar"
+          title={toggleLabel}
+          className="rounded-full p-2 text-muted transition-colors hover:bg-sand hover:text-ink focus-ring"
+        >
+          <PanelLeft size={20} aria-hidden="true" />
+          <span className="sr-only">{toggleLabel}</span>
+        </button>
+      </div>
+      <SidebarNav items={items} collapsed={collapsed} iconOnly={narrow} />
+    </aside>
   )
 }
 
@@ -191,6 +307,9 @@ function AppLayout() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => readJSON(SIDEBAR_COLLAPSED_KEY) === true,
+  )
   const openButtonRef = useRef(null)
   const closeButtonRef = useRef(null)
 
@@ -220,6 +339,13 @@ function AppLayout() {
       desktop.removeEventListener('change', handleResize)
     }
   }, [menuOpen])
+
+  // Daraltma tercihi bu tarayıcıda hatırlanır
+  const toggleSidebar = () => {
+    const next = !sidebarCollapsed
+    writeJSON(SIDEBAR_COLLAPSED_KEY, next)
+    setSidebarCollapsed(next)
+  }
 
   const handleSignOut = async () => {
     await logout()
@@ -251,12 +377,12 @@ function AppLayout() {
         </a>
 
         {/* Masaüstü sidebar (768px ve üstü) */}
-        <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-surface md:flex">
-          <div className="flex h-16 items-center px-6">
-            <Brand to={homePath} />
-          </div>
-          <SidebarNav items={items} />
-        </aside>
+        <DesktopSidebar
+          items={items}
+          homePath={homePath}
+          collapsed={sidebarCollapsed}
+          onToggle={toggleSidebar}
+        />
 
         {/* Mobil çekmece menü (768px altı) */}
         {menuOpen && (
@@ -296,7 +422,13 @@ function AppLayout() {
         )}
 
         {/* Mobil menü açıkken arka plan klavye ve ekran okuyucu için devre dışı (odak menüde kalır) */}
-        <div className="md:pl-64" inert={menuOpen}>
+        <div
+          className={cn(
+            'transition-[padding] duration-200 ease-out',
+            sidebarCollapsed ? 'md:pl-16' : 'md:pl-64',
+          )}
+          inert={menuOpen}
+        >
           {/* Üst bar */}
           <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-surface px-4 md:px-8">
             <button

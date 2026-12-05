@@ -49,7 +49,10 @@ export default function Hero() {
             <Icon3D name="graduation-cap" size={20} alt="" loading="eager" />
             Akademiler için mentorluk platformu
           </p>
-          <h1 id="hero-title" className="text-4xl leading-tight font-extrabold md:text-6xl">
+          <h1
+            id="hero-title"
+            className="text-4xl leading-tight font-semibold tracking-tight md:text-6xl"
+          >
             Akademin için mentorluk, <span className="text-brand">tek platformda.</span>
           </h1>
           <p className="max-w-xl text-body text-muted md:text-lg">

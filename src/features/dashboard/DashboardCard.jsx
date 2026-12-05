@@ -47,7 +47,7 @@ const ACTION_VARIANTS = {
  */
 export function ActionLink({ to, href, variant = 'primary', className, children }) {
   const classes = cn(
-    'inline-flex h-9 items-center gap-2 rounded-full px-4 text-small font-bold transition focus-ring',
+    'inline-flex h-9 items-center gap-2 rounded-full px-4 text-small font-semibold transition-[background-color,filter] duration-150 ease-out focus-ring',
     ACTION_VARIANTS[variant],
     className,
   )

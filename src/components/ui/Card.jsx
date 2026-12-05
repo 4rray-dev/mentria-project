@@ -11,11 +11,7 @@ const paddings = {
 export default function Card({ as: Component = 'div', padding = 'md', className, ...props }) {
   return (
     <Component
-      className={cn(
-        'rounded-card border border-line bg-surface shadow-soft dark:shadow-none',
-        paddings[padding],
-        className,
-      )}
+      className={cn('rounded-card border border-line bg-surface', paddings[padding], className)}
       {...props}
     />
   )
