@@ -72,7 +72,7 @@ async function loadAcademies() {
 
 function ReportsSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4" aria-busy="true">
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-busy="true">
       {Array.from({ length: 7 }, (_, index) => (
         <Card key={index} padding="sm" className="space-y-3">
           <Skeleton className="size-10 rounded-input" />
@@ -136,7 +136,7 @@ function KpiGrid({ kpis }) {
   const formatRating = (value) => value.toLocaleString('tr', { minimumFractionDigits: 1 })
 
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4" data-print-columns="4">
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" data-print-columns="4">
       <KpiCard
         icon="calendar"
         label="Toplam görüşme"

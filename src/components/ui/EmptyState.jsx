@@ -12,7 +12,7 @@ export default function EmptyState({ icon, title, description, action, className
           {icon}
         </div>
       )}
-      <h3 className="text-h3">{title}</h3>
+      <h2 className="text-h3">{title}</h2>
       {description && <p className="max-w-sm text-muted">{description}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>

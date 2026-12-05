@@ -71,7 +71,7 @@ export default function SessionCard({
         </time>
 
         <div className="min-w-0 flex-1 space-y-1">
-          <h3 className="font-bold">Konu: {session.topic}</h3>
+          <h2 className="font-bold">Konu: {session.topic}</h2>
           <p className="text-small text-muted">
             <span className="sr-only">{formatters.full.format(start)}, </span>
             {formatTimeRange(session)} ·{' '}

@@ -12,6 +12,13 @@ import ReportPreview from '../../features/landing/ReportPreview.jsx'
 export default function Landing() {
   return (
     <div className="min-h-screen bg-page text-ink">
+      {/* Klavye kullanıcıları için: üst bardaki bağlantıları atlayıp içeriğe geçer */}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand"
+      >
+        İçeriğe geç
+      </a>
       <LandingHeader />
       <main id="main">
         <Hero />
