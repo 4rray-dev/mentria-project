@@ -8,11 +8,11 @@ import { ACADEMY_STATUS, normalizeAcademy } from '../../features/academies/acade
 import { toast } from '../../hooks/useToast.js'
 import { updateAcademy } from '../../services/academies.js'
 import { findAcrossAcademies } from '../../services/db.js'
+import { fullName } from '../../utils/names.js'
 import { ROLES } from '../../utils/roles.js'
 
 const collator = new Intl.Collator('tr')
 const dateLabel = new Intl.DateTimeFormat('tr', { day: 'numeric', month: 'short', year: 'numeric' })
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 
 /* ---------- Veri ---------- */
 

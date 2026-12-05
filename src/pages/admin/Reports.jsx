@@ -280,7 +280,7 @@ export default function Reports() {
     ? academies?.find((item) => item.id === targetAcademyId)
     : { name: academy?.name, logoUrl: academy?.logo_url ?? null }
   const academyName = targetAcademy?.name ?? 'Akademi'
-  // Akademi logosu alanı FE-32 ile gelecek; o zamana kadar MENTRIA logosu
+  // Akademi logosu Akademi Ayarları'ndan gelir (FE-32); logo yoksa MENTRIA logosu
   const academyLogo = targetAcademy?.logoUrl || logo
   const filterInfo = ready
     ? describeReportFilters({

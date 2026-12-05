@@ -26,11 +26,11 @@ import {
   updateAcademy,
 } from '../../services/academies.js'
 import { findAcrossAcademies } from '../../services/db.js'
+import { fullName } from '../../utils/names.js'
 import { ROLES } from '../../utils/roles.js'
 import { focusFirstError, validateEmail } from '../../utils/validation.js'
 
 const FIELD_IDS = { ...ACADEMY_FIELD_IDS, adminEmail: 'academy-admin-email' }
-const fullName = (profile) => `${profile.first_name} ${profile.last_name}`
 
 /* ---------- Veri ---------- */
 

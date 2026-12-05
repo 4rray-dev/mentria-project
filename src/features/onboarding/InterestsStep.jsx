@@ -1,4 +1,4 @@
-import { FieldError } from '../../components/ui'
+import { FieldError, Icon3D } from '../../components/ui'
 import { LEVELS } from '../profile/profileFields.js'
 import ChoiceChip from './ChoiceChip.jsx'
 import { MAX_INTERESTS } from './onboarding.js'
@@ -17,7 +17,8 @@ export default function InterestsStep({ options, values, errors, onChange }) {
 
   return (
     <div className="space-y-8">
-      <div className="space-y-1">
+      <div className="space-y-3">
+        <Icon3D name="light-bulb" size={64} alt="" loading="eager" />
         <h1 className="text-h1">Sana uygun mentorları önerelim</h1>
         <p className="text-muted">
           Seçimlerin profiline kaydedilir; sonra profilinden değiştirebilirsin.
