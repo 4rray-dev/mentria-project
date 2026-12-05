@@ -1,7 +1,7 @@
 import { ChevronRight, ExternalLink } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Avatar, Button, Icon3D, ProgressBar, StatusTag } from '../../components/ui'
+import { Avatar, Button, ProgressBar, StatusTag } from '../../components/ui'
 import KpiCard from '../../features/admin/KpiCard.jsx'
 import DashboardCard, {
   ActionLink,
@@ -263,10 +263,7 @@ export default function MentorDashboard() {
     <section className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="flex items-center gap-3 text-h1">
-            <Icon3D name="waving-hand" size={40} alt="" loading="eager" />
-            Merhaba, {currentUser.first_name}
-          </h1>
+          <h1 className="text-h1">Merhaba, {currentUser.first_name}</h1>
           {dashboard && <p className="text-muted">{formatters.full.format(dashboard.now)}</p>}
         </div>
         <nav aria-label="Hızlı işlemler" className="flex flex-wrap gap-2">
