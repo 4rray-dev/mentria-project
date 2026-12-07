@@ -1,5 +1,5 @@
 import { typeInfo } from '../features/notifications/notificationTypes.js'
-import { createCrudService } from './db.js'
+import { createCrudService, insertWithoutResult } from './db.js'
 import { getProfileById } from './profiles.js'
 import { getSessions } from './sessions.js'
 
@@ -7,7 +7,10 @@ const notifications = createCrudService('notifications')
 
 export const getNotifications = notifications.list
 export const getNotificationById = notifications.getById
-export const createNotification = notifications.create
+// Bildirim çoğunlukla başka kullanıcıya gönderilir ve onu yalnızca alıcısı okuyabilir;
+// bu yüzden eklenen kayıt geri okunmaz (dönen nesnede id ve created_at yoktur)
+export const createNotification = (academyId, data) =>
+  insertWithoutResult('notifications', academyId, data)
 export const updateNotification = notifications.update
 export const deleteNotification = notifications.remove
 
@@ -62,11 +65,10 @@ const reminderTime = new Intl.DateTimeFormat('tr-TR', {
 
 /**
  * Görüşme hatırlatması: 24 saatten az kalan planlı görüşmeler için birer kez bildirim oluşturur.
- * ⚠️ Mock: Supabase'de bu iş zamanlanmış bir fonksiyonla (cron) sunucuda yapılacak; şimdilik
- * kullanıcı uygulamayı açtığında kontrol edilir.
+ * Kullanıcı uygulamayı açtığında kontrol edilir (sunucuda zamanlanmış görev gerekmez).
  */
-// Aynı kullanıcı için eşzamanlı çağrılar (sayfa değişimi + odak) sırayla çalışır;
-// böylece aynı görüşme için iki hatırlatma oluşmaz.
+// Aynı kullanıcı için eşzamanlı çağrılar (sayfa değişimi + odak) sırayla çalışır.
+// İki cihaz aynı anda açarsa veritabanındaki tekillik kuralı ikinci hatırlatmayı reddeder; o hata yok sayılır.
 const reminderQueue = new Map()
 
 export function ensureSessionReminders(academyId, user, now = new Date()) {
@@ -92,7 +94,7 @@ async function createDueReminders(academyId, user, now) {
     return diff > 0 && diff <= DAY_MS && !reminded.has(session.id)
   })
 
-  await Promise.all(
+  const created = await Promise.all(
     due.map((session) =>
       createNotification(academyId, {
         user_id: user.id,
@@ -101,8 +103,8 @@ async function createDueReminders(academyId, user, now) {
         message: `Hatırlatma: "${session.topic}" görüşmen ${reminderTime.format(new Date(session.scheduled_at))} saatinde.`,
         is_read: false,
         read_at: null,
-      }),
+      }).catch(() => null),
     ),
   )
-  return due.length
+  return created.filter(Boolean).length
 }

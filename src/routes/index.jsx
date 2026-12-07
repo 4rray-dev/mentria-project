@@ -12,6 +12,7 @@ import Matches from '../pages/admin/Matches.jsx'
 import Users from '../pages/admin/Users.jsx'
 import ForgotPassword from '../pages/auth/ForgotPassword.jsx'
 import Login from '../pages/auth/Login.jsx'
+import ResetPassword from '../pages/auth/ResetPassword.jsx'
 import Register from '../pages/auth/Register.jsx'
 import Forbidden from '../pages/errors/Forbidden.jsx'
 import NotFound from '../pages/errors/NotFound.jsx'
@@ -86,6 +87,9 @@ function AppRoutes() {
 
         {/* Tanıtım sayfası: kendi üst barı ve footer'ı var (FE-23) */}
         <Route path="/" element={<Landing />} />
+
+        {/* Şifre sıfırlama e-postasındaki bağlantı: giriş durumundan bağımsız açılır */}
+        <Route path="/reset-password" element={<ResetPassword />} />
 
         {/* Giriş, kayıt, şifremi unuttum: tam ekran, kendi çerçevesi var (features/auth/AuthCard) */}
         <Route element={<GuestOnlyRoute />}>

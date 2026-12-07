@@ -7,7 +7,7 @@ const OUTPUT_SIZE = 256 // px, kare
 
 /**
  * Seçilen resmi ortasından kare kırpıp 256 px WebP'ye küçültür ve data URL döndürür.
- * ⚠️ Mock: dosya depolama Supabase Storage ile gelene kadar küçük resim avatar_url'de tutulur.
+ * Profil kaydedilirken Supabase Storage'a yüklenir (services/profiles.js).
  */
 async function resizeImage(file) {
   const bitmap = await createImageBitmap(file)

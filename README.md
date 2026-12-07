@@ -10,7 +10,7 @@ Canlı sürüm: [mentria.4rray.dev](https://mentria.4rray.dev)
 - Tailwind CSS v4
 - React Router
 - Recharts (grafikler), SheetJS (Excel dışa aktarım)
-- Backend: Supabase (sonraki aşama; şimdilik tarayıcıda mock veri)
+- Backend: Supabase (PostgreSQL, Auth, Storage · ücretsiz plan)
 - Yayın: GitHub Pages + GitHub Actions
 
 ## Kurulum
@@ -29,14 +29,14 @@ npm run dev
 
 ### Ortam değişkenleri
 
-`.env.example` dosyasını `.env.local` adıyla kopyala. Şu an uygulama mock veriyle çalıştığı için değerleri doldurman gerekmez; Supabase'e geçişte kullanılacaklar.
+`.env.example` dosyasını `.env.local` adıyla kopyala ve Supabase değerlerini yaz. Bu dosya olmadan uygulama veriye bağlanamaz.
 
-| Değişken                 | Açıklama                                  |
-| ------------------------ | ----------------------------------------- |
-| `VITE_SUPABASE_URL`      | Supabase proje adresi                     |
-| `VITE_SUPABASE_ANON_KEY` | Supabase anon (herkese açık) API anahtarı |
+| Değişken                        | Açıklama                                                    |
+| ------------------------------- | ----------------------------------------------------------- |
+| `VITE_SUPABASE_URL`             | Supabase proje adresi                                       |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Publishable key (`sb_publishable_…`), tarayıcıda kullanılır |
 
-`.env.local` git'e eklenmez. Gerçek anahtarları commit'leme.
+`.env.local` git'e eklenmez. Secret key'i (`sb_secret_…`) hiçbir zaman uygulamaya ya da repoya koyma.
 
 ## Demo hesapları
 
@@ -47,10 +47,10 @@ Tüm hesapların şifresi `mentria123`. Geliştirme modunda giriş ekranındaki 
 | Mentee             | `ece.polat@kuzeyakademi.test`  | Ece Polat                             |
 | Mentor             | `elif.sahin@kuzeyakademi.test` | Elif Şahin                            |
 | Akademi yöneticisi | `yonetici@kuzeyakademi.test`   | Kerem Yıldız, Kuzey Yazılım Akademisi |
-| Süper admin        | `admin@mentria.test`           | Selin Aydın (ilk girişte oluşur)      |
+| Süper admin        | `admin@mentria.test`           | Selin Aydın                           |
 
-- Veriler tarayıcının localStorage'ında `mentria:` önekiyle tutulur. Demoyu sıfırlamak için bu anahtarları sil ve sayfayı yenile.
-- Demo tarihleri her zaman içinde bulunulan haftaya kaydırılır. Ayrıntı: [docs/veri-modeli.md](docs/veri-modeli.md)
+- Demo verisini sıfırlamak için Supabase SQL Editor'de `supabase/seed.sql` dosyasını yeniden çalıştır.
+- Seed, tarihleri çalıştırıldığı haftaya kaydırır. Ayrıntı: [docs/veri-modeli.md](docs/veri-modeli.md)
 - Sunum akışı: [docs/demo-senaryosu.md](docs/demo-senaryosu.md)
 
 ## Komutlar
@@ -73,13 +73,13 @@ src/
 ├── pages/         # Rol bazında sayfalar (mentee, mentor, admin, superadmin...)
 ├── layouts/       # Sayfa iskeletleri
 ├── routes/        # Yönlendirme ve rol korumaları
-├── services/      # Veri erişimi (mock → Supabase)
-├── mocks/         # Demo verisi (JSON tablolar)
+├── services/      # Veri erişimi (Supabase istemcisi, auth, tablolar)
 ├── context/       # React Context (Auth, Tema...)
 ├── hooks/         # Özel hook'lar
 ├── utils/         # Yardımcı fonksiyonlar
 └── index.css      # Tasarım token'ları (renk, yazı, boşluk)
 public/            # Doğrudan yayınlanan dosyalar (favicon, robots.txt, CNAME)
+supabase/          # Veritabanı şeması, RLS kuralları ve demo verisi (SQL)
 scripts/           # Tasarım dili kontrolü
 docs/              # Proje dokümanları (veri modeli, tasarım dili, sayfa haritası...)
 .github/           # Deploy akışı, PR şablonu, CODEOWNERS
@@ -91,22 +91,18 @@ docs/              # Proje dokümanları (veri modeli, tasarım dili, sayfa hari
 - Alan adı `mentria.4rray.dev`, GitHub → Settings → Pages → Custom domain bölümünde tanımlı. `public/CNAME` da aynı değeri tutar.
 - Tek sayfalık uygulama olduğu için build sonrası `index.html`, `404.html` olarak kopyalanır. Böylece `/admin/reports` gibi bir adres doğrudan açıldığında da sayfa çalışır.
 - Elle yayın: GitHub → Actions → Deploy → Run workflow.
+- Build, Supabase adresini ve publishable key'i GitHub Secrets'tan alır (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`).
 - Lint ya da build hata verirse yayın yapılmaz, sitede önceki sürüm kalır.
 - Geliştirme `dev`'de sürer; canlıya almak için `dev` → `main` PR'ı açılıp birleştirilir.
 
-## Supabase'e geçiş notları
+## Backend (Supabase)
 
-- Veri modeli Supabase (PostgreSQL) tablolarıyla birebir uyumlu tasarlandı. Tablolar, alanlar ve ilişkiler: [docs/veri-modeli.md](docs/veri-modeli.md)
-- Sayfalar veriye yalnızca `src/services/` üzerinden erişir. Geçişte servis fonksiyonlarının imzaları aynı kalır, yalnızca içleri değişir:
-  - `src/services/db.js` yerine Supabase istemcisi gelir (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`).
-  - `src/services/auth.js` Supabase Auth'a geçer (`signInWithPassword`, `signUp`, `resetPasswordForEmail`, `updateUser`).
-- Mock'a özel bölümler kodda `⚠️ Mock` notuyla işaretli. Bunlar sunucu tarafına taşınacak:
-  - Görüşme hatırlatmaları → zamanlanmış fonksiyon (cron)
-  - Davet ve şifre e-postaları → Supabase Auth / e-posta servisi
-  - Avatar ve akademi logosu → Supabase Storage
-  - Akademi oluşturma ve rol değişiklikleri → yetkili RPC / Edge Function
-- Erişim kuralları satır düzeyinde güvenlik (RLS) ile yazılmalı: her kullanıcı yalnızca kendi akademisinin verisini görür, süper admin tümünü.
-- Demo verisi (`src/mocks/`) ve demo tarih kaydırma (`db.js`) canlıya geçişte silinecek.
+- Kurulum adım adım: [docs/supabase-kurulum.md](docs/supabase-kurulum.md)
+- `supabase/schema.sql`: tablolar, güvenlik kuralları (RLS), davetle kayıt ve dosya depolama. Bir kez çalıştırılır.
+- `supabase/seed.sql`: demo akademileri, hesaplar ve üç aylık geçmiş. Tekrar çalıştırılabilir.
+- Sayfalar veriye yalnızca `src/services/` üzerinden erişir. Supabase istemcisi `src/services/supabase.js`, tablo erişimi `src/services/db.js`, giriş ve kayıt `src/services/auth.js`.
+- Her kullanıcı yalnızca kendi akademisinin verisini görür; bu kural veritabanında uygulanır. Ayrıntı: [docs/veri-modeli.md](docs/veri-modeli.md)
+- Ücretsiz plandaki proje bir hafta hiç kullanılmazsa Supabase onu duraklatır. Uyarı e-postası gelince Supabase panelini açmak yeterli; duraklamışsa panelden yeniden başlatılır.
 
 ## Git Branch ve PR Kuralları
 

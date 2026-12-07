@@ -135,7 +135,7 @@ export default function InviteModal({ open, onClose, onInvited }) {
           </div>
 
           <p className="text-small text-muted">
-            E-posta gönderimi Supabase ile gelecek. Şimdilik kodu ya da linki kişiye kendin ilet.
+            Davet e-postası gönderilmez. Kodu ya da linki kişiye kendin ilet.
           </p>
         </div>
       ) : (
