@@ -15,7 +15,7 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    // Supabase / izleme aracı gelince buradan raporlanacak
+    // Hata izleme aracı eklenirse buradan raporlanır
     if (import.meta.env.DEV) console.error('ErrorBoundary yakaladı:', error, info.componentStack)
   }
 

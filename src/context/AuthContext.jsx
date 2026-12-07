@@ -3,6 +3,7 @@ import { AuthContext } from '../hooks/useAuth.js'
 import { toast } from '../hooks/useToast.js'
 import {
   getStoredSession,
+  onSignedOut,
   refreshSession,
   signInWithPassword,
   signOut,
@@ -11,35 +12,39 @@ import {
   updateSessionUser,
 } from '../services/auth.js'
 
-// Oturum: services/auth.js üzerinden localStorage'da ('mentria:session') tutulur.
-// İlk açılışta kayıtlı oturum senkron okunur; böylece sayfa yenilenince kullanıcı /login'e düşmez.
+// Oturum: Supabase Auth (services/auth.js). Profil ve akademi bilgisi 'mentria:session' anahtarında önbelleğe alınır.
+// İlk açılışta önbellek senkron okunur; böylece sayfa yenilenince kullanıcı /login'e düşmez.
+// Ardından oturum Supabase'den doğrulanır.
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(getStoredSession)
   const sessionAcademyId = session?.user.academy_id ?? null
 
-  // Açılışta akademi bilgisi yenilenir: akademi pasifleştirildiyse oturum kapanır (FE-32),
-  // düzenlendiyse yeni ad / logo / renk gelir
+  // Açılışta oturum doğrulanır ve akademi bilgisi yenilenir: oturumun süresi dolduysa ya da hesap /
+  // akademi pasifleştirildiyse oturum kapanır (FE-32); akademi düzenlendiyse yeni ad / logo / renk gelir
   useEffect(() => {
     if (!sessionAcademyId) return undefined
     let ignore = false
     refreshSession()
       .then(({ session: next, blocked }) => {
         if (ignore) return
-        if (blocked) {
+        if (!next) {
           setSession(null)
-          toast.error('Akademin pasif durumda olduğu için oturumun kapatıldı.')
-        } else if (next) {
+          if (blocked) toast.error('Akademin pasif durumda olduğu için oturumun kapatıldı.')
+        } else {
           // Yalnızca akademi bilgisi değişir; kullanıcı nesnesi aynı kalır (sayfalar yeniden yüklenmez)
           setSession((prev) => (prev ? { ...prev, academy: next.academy } : prev))
         }
       })
       .catch(() => {
-        // Yenileme başarısızsa kayıtlı oturumla devam edilir
+        // Sunucuya ulaşılamazsa kayıtlı oturumla devam edilir
       })
     return () => {
       ignore = true
     }
   }, [sessionAcademyId])
+
+  // Oturum başka yerden kapanırsa (başka sekmede çıkış, jetonun süresi dolması) arayüz de çıkış yapar
+  useEffect(() => onSignedOut(() => setSession(null)), [])
 
   /** login({ email, password }) → kullanıcı profili. Hatalıysa Türkçe mesajlı Error fırlatır. */
   const login = useCallback(async (credentials) => {

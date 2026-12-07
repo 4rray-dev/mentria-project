@@ -1,13 +1,24 @@
 # Veri Modeli
 
-Veri modeli, Supabase'e (PostgreSQL) geçişte tablolar birebir oluşturulabilecek şekilde tasarlandı. Her tablonun mock verisi `src/mocks/<tablo_adı>.json` dosyasındadır.
+Veriler Supabase'de (PostgreSQL) tutulur. Tablolar, güvenlik kuralları (RLS) ve veritabanı fonksiyonları `supabase/schema.sql`, demo verisi `supabase/seed.sql` dosyasındadır. Kurulum: [supabase-kurulum.md](supabase-kurulum.md).
 
 ## Genel kurallar
 
 - Her tabloda `id`, `academy_id` ve `created_at` alanları bulunur ve tüm kayıtlarda `academy_id` doludur.
 - Tablo ve alan adları `snake_case` yazılır.
-- `id` Supabase'de `uuid` olur. Mock veride okunabilirlik için önekli metin kullanılır (`usr-001`).
-- Zaman damgaları ISO 8601 formatında ve UTC'dir (`2026-11-20T16:00:00.000Z`).
+- `id` alanları `uuid`'dir. `profiles.id`, Supabase Auth kullanıcısının (`auth.users`) id'sidir.
+- Zaman damgaları `timestamptz`'dir; uygulamaya ISO 8601 UTC metni olarak gelir (`2026-11-20T16:00:00.000Z`, `src/services/db.js`).
+- Her tabloda bir de `row_no` sütunu vardır: kaydın eklenme sırası. Listeler bu sırayla döner, uygulamaya gönderilmez.
+
+## Güvenlik (RLS)
+
+- Kullanıcı yalnızca kendi akademisinin verisini okur ve yazar; süper admin tüm akademileri.
+- Pasif kullanıcı ya da pasif akademinin kullanıcısı (süper admin hariç) veriye erişemez.
+- Bildirimleri yalnızca alıcısı okur; başkasına bildirim gönderilebilir ama geri okunamaz.
+- Davetleri yalnızca akademi yöneticisi ve süper admin görür. Kayıt sayfası daveti `get_invitation_by_code` fonksiyonuyla kontrol eder.
+- Kullanıcı kendi profilinde rol, akademi, durum ve e-postayı değiştiremez; durumu akademi yöneticisi, rol ve akademiyi süper admin değiştirir.
+- Süper adminin profili bir akademiye bağlıdır ama o akademinin listelerinde görünmez.
+- Profil fotoğrafı ve akademi logosu Storage'daki `media` kovasında, `<akademi id>/avatars|logos/` klasöründe tutulur. Herkes okuyabilir, yalnızca akademinin kullanıcıları yazabilir.
 
 ## İlişki şeması
 
@@ -205,7 +216,7 @@ Bildirim türleri (`src/features/notifications/notificationTypes.js`):
 | `session_note`                                                    | Mentee             | Görüşme notları        | `/sessions`            |
 | `account_freeze_request`                                          | Akademi yöneticisi | Hesap talepleri        | `/admin/users`         |
 
-⚠️ Mock: görüşme hatırlatması (24 saatten az kalan planlı görüşme) kullanıcı uygulamayı açtığında oluşturulur. Supabase'de zamanlanmış bir fonksiyonla sunucuda yapılacak.
+Görüşme hatırlatması (24 saatten az kalan planlı görüşme) kullanıcı uygulamayı açtığında oluşturulur. Aynı görüşme için ikinci hatırlatmayı veritabanındaki tekillik kuralı engeller.
 
 ### invitations
 
@@ -218,23 +229,44 @@ Bildirim türleri (`src/features/notifications/notificationTypes.js`):
 | `code`       | text        | Davet kodu           |
 | `created_at` | timestamptz |                      |
 
-## Mock veri
+### demo_requests
 
-Süper admin profili mock veride yoktur; demo hesabıyla ilk girişte oluşturulur (`src/services/auth.js`).
+Tanıtım sayfasındaki demo talep formu. Akademiye bağlı değildir. Herkes (giriş yapmadan) ekleyebilir, yalnızca süper admin okuyabilir.
 
-**Demo tarihleri:** Mock veri 30 Kasım – 6 Aralık 2026 haftası "bu hafta" olacak şekilde yazılmıştır (öncesinde 3 aylık görüşme geçmişi, sonrasında planlı görüşmeler). Uygulama başka bir hafta açılınca tüm tarihler tam hafta olarak o haftaya kaydırılır (`src/services/db.js`); haftanın günleri değişmez. Kayma miktarı tarayıcıda `mentria:demo_date_offset_days` anahtarında saklanır. Tarayıcıda önceden kaydedilmiş veri varsa kayma yapılmaz; güncel demo için `mentria:` anahtarları silinir. Supabase'e geçişte bu bölüm kaldırılır.
+| Alan           | Tip         | Açıklama             |
+| -------------- | ----------- | -------------------- |
+| `id`           | uuid        |                      |
+| `name`         | text        | Başvuran kişi        |
+| `email`        | text        |                      |
+| `academy_name` | text        | Kurum / akademi adı  |
+| `phone`        | text        | Opsiyonel            |
+| `academy_size` | text        | `1-50`, `51-200` vb. |
+| `message`      | text        | Opsiyonel            |
+| `created_at`   | timestamptz |                      |
 
-| Dosya                      | Kayıt                                               |
-| -------------------------- | --------------------------------------------------- |
-| `academies.json`           | 2                                                   |
-| `profiles.json`            | 23 (6 mentor, 15 mentee, 2 akademi yöneticisi)      |
-| `mentor_details.json`      | 6                                                   |
-| `mentee_details.json`      | 15                                                  |
-| `availability_slots.json`  | 10                                                  |
-| `mentorship_requests.json` | 14                                                  |
-| `sessions.json`            | 65 (47 tamamlandı, 10 planlı, 4 iptal, 4 katılmadı) |
-| `session_notes.json`       | 47 (her tamamlanan görüşmeye bir not)               |
-| `goals.json`               | 10                                                  |
-| `milestones.json`          | 24                                                  |
-| `notifications.json`       | 18                                                  |
-| `invitations.json`         | 5                                                   |
+## Davetle kayıt
+
+1. Kayıt formu davet kodunu `get_invitation_by_code` ile kontrol eder (rol, akademi adı, e-posta).
+2. Supabase Auth'ta kullanıcı oluşturulur; kod, ad ve soyad kullanıcı bilgisine (`raw_user_meta_data`) yazılır.
+3. Veritabanındaki `handle_new_user` tetikleyicisi daveti yeniden kontrol eder, profili oluşturur (mentorsa `mentor_details` kaydını akademinin varsayılan kontenjanıyla) ve daveti siler.
+
+## Demo verisi
+
+`supabase/seed.sql` iki akademiyi, 24 hesabı (6 mentor, 15 mentee, 2 akademi yöneticisi, 1 süper admin) ve yaklaşık üç aylık geçmişi yükler. Tüm demo hesapların şifresi `mentria123`. Seed tekrar çalıştırılabilir: Kuzey ve Ege akademileri ile demo hesaplar silinip baştan yüklenir.
+
+**Demo tarihleri:** Veri 30 Kasım – 6 Aralık 2026 haftası "bu hafta" olacak şekilde yazıldı (öncesinde görüşme geçmişi, sonrasında planlı görüşmeler). Seed çalıştırıldığı haftaya göre bütün tarihleri tam hafta olarak kaydırır; haftanın günleri değişmez. Sunum haftasında seed'i yeniden çalıştırmak yeterli.
+
+| Tablo                 | Kayıt                                                         |
+| --------------------- | ------------------------------------------------------------- |
+| `academies`           | 2                                                             |
+| `profiles`            | 24 (6 mentor, 15 mentee, 2 akademi yöneticisi, 1 süper admin) |
+| `mentor_details`      | 6                                                             |
+| `mentee_details`      | 15                                                            |
+| `availability_slots`  | 10                                                            |
+| `mentorship_requests` | 14                                                            |
+| `sessions`            | 65 (47 tamamlandı, 10 planlı, 4 iptal, 4 katılmadı)           |
+| `session_notes`       | 47 (her tamamlanan görüşmeye bir not)                         |
+| `goals`               | 10                                                            |
+| `milestones`          | 24                                                            |
+| `notifications`       | 18                                                            |
+| `invitations`         | 5                                                             |

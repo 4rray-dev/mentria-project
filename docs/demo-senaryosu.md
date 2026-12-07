@@ -4,9 +4,9 @@ Sunumda MENTRIA'yı uçtan uca göstermek için adım adım akış. Toplam süre
 
 ## Hazırlık
 
-- Tarayıcıda `mentria:` ile başlayan localStorage anahtarlarını temizle. Uygulama ilk açılışta demo verisini yeniden yükler.
-- Demo tarihleri bugünün haftasına kaydırılır (bkz. `docs/veri-modeli.md` → Demo tarihleri). Bu yüzden "bu hafta" ve "sıradaki görüşme" kartları her gün dolu görünür.
-- Sunumdan önce bir kez tüm hesaplarla giriş yapıp ekranları kontrol et. Süper admin hesabı ilk girişte oluşur.
+- Supabase SQL Editor'de `supabase/seed.sql` dosyasını çalıştır. Kuzey ve Ege akademileri, demo hesaplar ve geçmişleri baştan yüklenir. Prova sırasında oluşturduğun yeni akademiler silinmez; gerekirse kurulum rehberindeki silme komutunu kullan (`docs/supabase-kurulum.md`).
+- Seed, tarihleri çalıştırıldığı haftaya kaydırır (bkz. `docs/veri-modeli.md` → Demo verisi). Bu yüzden seed'i sunum haftasında çalıştır; "bu hafta" ve "sıradaki görüşme" kartları dolu görünür.
+- Sunumdan önce bir kez tüm hesaplarla giriş yapıp ekranları kontrol et.
 - İki ayrı tarayıcı profili (ya da gizli pencere) açık tut. Davet ve kayıt adımında hesap değiştirmek kolaylaşır.
 
 ## Demo hesapları
@@ -74,5 +74,5 @@ Kuzey Yazılım Akademisi yaklaşık üç aylık geçmişle gelir.
 
 ## Olası sorular
 
-- **Veri nerede tutuluyor?** Şu an tarayıcıdaki mock veri katmanında. Servis katmanı Supabase'e geçişe hazır.
-- **Sunum sırasında veri bozulursa?** `mentria:` anahtarlarını temizleyip sayfayı yenile; demo verisi baştan yüklenir.
+- **Veri nerede tutuluyor?** Supabase'de (PostgreSQL). Her kullanıcı yalnızca kendi akademisinin verisini görür; bu kural veritabanında satır düzeyinde güvenlik (RLS) ile uygulanır.
+- **Sunum sırasında veri bozulursa?** SQL Editor'de `supabase/seed.sql` dosyasını yeniden çalıştır, sayfayı yenile.

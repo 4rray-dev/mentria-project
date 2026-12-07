@@ -1,82 +1,73 @@
-// Kimlik doğrulama servisi (mock).
-// Arayüz Supabase Auth'a benzer: signInWithPassword, signUp, signOut, getStoredSession.
-// Supabase'e geçişte yalnızca bu dosyanın içi değişir; AuthContext ve sayfalar aynı kalır.
-//
-// ⚠️ Mock: hesaplar ve şifreler tarayıcının localStorage'ında düz metin tutulur.
-// Gerçek ortamda şifreleri Supabase Auth saklar; bu dosya o zaman Supabase istemcisini çağırır.
+// Kimlik doğrulama servisi (Supabase Auth).
+// Şifreleri ve oturum jetonlarını Supabase saklar. Uygulama oturumu { user: profil, academy } olarak
+// ayrıca önbelleğe alınır ('mentria:session'); böylece sayfa yenilenince kullanıcı anında görünür,
+// ardından AuthContext oturumu Supabase'den doğrular (refreshSession).
 
-import { DEFAULT_MAX_MENTEES } from '../features/academies/academyBranding.js'
 import { getAcademy } from './academies.js'
-import { findAcrossAcademies, simulateLatency } from './db.js'
-import { deleteInvitation } from './invitations.js'
-import { createMentorDetails } from './mentorDetails.js'
-import { createProfile, getProfileById } from './profiles.js'
+import { callRpc, normalizeRow, unwrapResult } from './db.js'
+import { supabase } from './supabase.js'
 import { ROLES } from '../utils/roles.js'
 import { readJSON, writeJSON } from '../utils/storage.js'
 
-const ACCOUNTS_KEY = 'auth_users' // davetle kayıt olan kullanıcılar (Supabase'de auth.users)
 const SESSION_KEY = 'session'
-const DEMO_PASSWORDS_KEY = 'demo_passwords' // Ayarlar'dan değiştirilen demo hesap şifreleri
+const AUTH_TOKEN_KEY = 'auth' // supabase.js → storageKey: 'mentria:auth'
 const MIN_PASSWORD_LENGTH = 8
-const INACTIVE = 'inactive' // academies.status
+const INACTIVE = 'inactive' // academies.status, profiles.status
 const ACADEMY_INACTIVE_MESSAGE = 'Akademin pasif durumda. Platform yöneticisiyle iletişime geç.'
-const DEMO_PASSWORD = 'mentria123'
+const USER_INACTIVE_MESSAGE = 'Hesabın pasif durumda. Akademi yöneticinle iletişime geç.'
+const NETWORK_MESSAGE = 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.'
 
-// Her rol için hazır demo hesaplar: geçici giriş ekranı, rol değiştirici ve README (FE-36) kullanır.
-// Mentor, mentee ve akademi yöneticisi mock verideki gerçek profillerdir; süper admin ilk girişte oluşturulur.
+// Demo hesaplar (supabase/seed.sql). Geliştirme modundaki giriş butonları ve rol değiştirici kullanır.
+const DEMO_PASSWORD = 'mentria123'
 export const DEMO_ACCOUNTS = [
-  { role: ROLES.MENTEE, email: 'ece.polat@kuzeyakademi.test', password: DEMO_PASSWORD },
-  { role: ROLES.MENTOR, email: 'elif.sahin@kuzeyakademi.test', password: DEMO_PASSWORD },
-  { role: ROLES.ACADEMY_ADMIN, email: 'yonetici@kuzeyakademi.test', password: DEMO_PASSWORD },
-  { role: ROLES.SUPER_ADMIN, email: 'admin@mentria.test', password: DEMO_PASSWORD },
+  { role: ROLES.MENTEE, email: 'ece.polat@kuzeyakademi.test' },
+  { role: ROLES.MENTOR, email: 'elif.sahin@kuzeyakademi.test' },
+  { role: ROLES.ACADEMY_ADMIN, email: 'yonetici@kuzeyakademi.test' },
+  { role: ROLES.SUPER_ADMIN, email: 'admin@mentria.test' },
 ]
 
-// Mock veride süper admin profili yok (platform geneli çalışır); ilk girişte bu bilgilerle oluşturulur.
-// Veri modeli gereği academy_id dolu olmalı.
-const DEMO_PROFILE_SEEDS = {
-  'admin@mentria.test': {
-    academy_id: 'acd-01',
-    role: ROLES.SUPER_ADMIN,
-    first_name: 'Selin',
-    last_name: 'Aydın',
-  },
+/** Demo hesabın şifresi (demo hesap değilse null) */
+export function getDemoPassword(email) {
+  const normalized = normalizeEmail(email)
+  return DEMO_ACCOUNTS.some((account) => account.email === normalized) ? DEMO_PASSWORD : null
 }
 
 /* ---------- Yardımcılar ---------- */
 
 const normalizeEmail = (email = '') => email.trim().toLowerCase()
 
-const readAccounts = () => readJSON(ACCOUNTS_KEY) ?? []
-
-const findDemoAccount = (email) => DEMO_ACCOUNTS.find((account) => account.email === email)
-
-// Demo hesabın güncel şifresi: Ayarlar'dan değiştirildiyse yenisi, değilse varsayılan
-const demoPasswordOf = (demo) => readJSON(DEMO_PASSWORDS_KEY)?.[demo.email] ?? demo.password
-
-/**
- * Demo hesabın güncel şifresi (giriş ekranındaki demo butonları ve rol değiştirici kullanır).
- * Şifre Ayarlar'dan değiştirildiyse yenisini döner; demo hesap değilse null.
- */
-export function getDemoPassword(email) {
-  const demo = findDemoAccount(normalizeEmail(email))
-  return demo ? demoPasswordOf(demo) : null
-}
-
-async function findProfileByEmail(email) {
-  const [profile] = await findAcrossAcademies('profiles', { email })
-  return profile ?? null
-}
-
-// Demo hesabın profilini bulur; süper admin ise ve yoksa oluşturur.
-async function getOrCreateDemoProfile(email) {
-  const existing = await findProfileByEmail(email)
-  if (existing) return existing
-
-  const seed = DEMO_PROFILE_SEEDS[email]
-  if (!seed) return null
-
-  const { academy_id: academyId, ...data } = seed
-  return createProfile(academyId, { ...data, email })
+// Supabase Auth hata mesajlarını Türkçeye çevirir
+function authError(error, fallback) {
+  const message = error?.message ?? ''
+  const code = error?.code ?? ''
+  if (code === 'invalid_credentials' || /invalid login credentials/i.test(message)) {
+    return new Error('E-posta veya şifre hatalı.')
+  }
+  if (code === 'email_not_confirmed' || /email not confirmed/i.test(message)) {
+    return new Error('E-posta adresin henüz doğrulanmadı. Gelen kutundaki bağlantıya tıkla.')
+  }
+  if (code === 'user_already_exists' || /already registered|already exists/i.test(message)) {
+    return new Error('Bu e-posta ile zaten bir hesap var.')
+  }
+  if (code === 'same_password' || /different from the old password/i.test(message)) {
+    return new Error('Yeni şifren eskisinden farklı olmalı.')
+  }
+  if (code === 'weak_password' || /password should/i.test(message)) {
+    return new Error(
+      `Şifre en az ${MIN_PASSWORD_LENGTH} karakter olmalı ve tahmin edilmesi zor olmalı.`,
+    )
+  }
+  if (
+    code === 'over_email_send_rate_limit' ||
+    code === 'over_request_rate_limit' ||
+    /rate limit/i.test(message)
+  ) {
+    return new Error('Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene.')
+  }
+  if (error?.name === 'AuthRetryableFetchError' || /fetch|network/i.test(message)) {
+    return new Error(NETWORK_MESSAGE)
+  }
+  return new Error(fallback)
 }
 
 // Oturumda tutulan akademi bilgisi: ad, marka (logo, renk) ve mentor varsayılan kontenjanı (FE-32)
@@ -94,23 +85,55 @@ function toSessionAcademy(academy) {
 const isBlockedByAcademy = (role, academy) =>
   role !== ROLES.SUPER_ADMIN && academy?.status === INACTIVE
 
-async function startSession(profile) {
-  const academy = await getAcademy(profile.academy_id)
-  if (isBlockedByAcademy(profile.role, academy)) throw new Error(ACADEMY_INACTIVE_MESSAGE)
-  const session = {
-    user: profile,
-    academy: academy ? toSessionAcademy(academy) : null,
+async function getOwnProfile(userId) {
+  const result = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle()
+  return normalizeRow(unwrapResult(result))
+}
+
+const clearCachedSession = () => writeJSON(SESSION_KEY, null)
+
+const PROFILE_MISSING_MESSAGE = 'Bu hesaba ait profil bulunamadı.'
+// startSession bu mesajlarla oturumu kapatır
+const SESSION_END_MESSAGES = new Set([
+  PROFILE_MISSING_MESSAGE,
+  USER_INACTIVE_MESSAGE,
+  ACADEMY_INACTIVE_MESSAGE,
+])
+
+/**
+ * Giriş yapmış Supabase kullanıcısının profilini ve akademisini yükler, oturumu önbelleğe alır.
+ * Profil yoksa ya da hesap / akademi pasifse oturum kapatılır ve Türkçe mesajlı Error fırlatılır.
+ */
+async function startSession(userId) {
+  const profile = await getOwnProfile(userId)
+  if (!profile) {
+    await signOut()
+    throw new Error(PROFILE_MISSING_MESSAGE)
   }
+  if (profile.status === INACTIVE) {
+    await signOut()
+    throw new Error(USER_INACTIVE_MESSAGE)
+  }
+  const academy = await getAcademy(profile.academy_id)
+  if (isBlockedByAcademy(profile.role, academy)) {
+    await signOut()
+    throw new Error(ACADEMY_INACTIVE_MESSAGE)
+  }
+  const session = { user: profile, academy: academy ? toSessionAcademy(academy) : null }
   writeJSON(SESSION_KEY, session)
   return session
 }
 
 /* ---------- Dışa açık fonksiyonlar ---------- */
 
-/** Sayfa açılırken kayıtlı oturumu okur (yoksa null). Senkron çalışır, böylece yenilemede oturum anında gelir. */
+/**
+ * Sayfa açılırken önbellekteki oturumu okur (yoksa null). Senkron çalışır, böylece yenilemede
+ * oturum anında gelir. Supabase oturum jetonu yoksa önbellek geçersiz sayılır.
+ */
 export function getStoredSession() {
   const session = readJSON(SESSION_KEY)
-  return session?.user ? session : null
+  if (!session?.user || readJSON(AUTH_TOKEN_KEY) === null) return null
+  return session
 }
 
 /**
@@ -118,32 +141,18 @@ export function getStoredSession() {
  * Başarılıysa { user, academy } döner, başarısızsa Türkçe mesajlı Error fırlatır.
  */
 export async function signInWithPassword({ email, password }) {
-  const normalized = normalizeEmail(email)
-  const demo = findDemoAccount(normalized)
-
-  let profile
-
-  if (demo) {
-    if (password !== demoPasswordOf(demo)) throw new Error('E-posta veya şifre hatalı.')
-    profile = await getOrCreateDemoProfile(normalized)
-  } else {
-    const account = readAccounts().find((item) => item.email === normalized)
-    if (!account || account.password !== password) {
-      throw new Error('E-posta veya şifre hatalı.')
-    }
-    profile = await getProfileById(account.academy_id, account.user_id)
-  }
-
-  if (!profile) throw new Error('Bu hesaba ait profil bulunamadı.')
-  // Akademi yöneticisi pasifleştirdiyse giriş yapılamaz (FE-16 · Kullanıcılar sayfası)
-  if (profile.status === 'inactive') {
-    throw new Error('Hesabın pasif durumda. Akademi yöneticinle iletişime geç.')
-  }
-  return startSession(profile)
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: normalizeEmail(email),
+    password,
+  })
+  if (error) throw authError(error, 'Giriş yapılamadı. Lütfen tekrar dene.')
+  return startSession(data.user.id)
 }
 
 /**
  * Davet koduyla kayıt. Rol ve akademi davetten gelir.
+ * Profil, Supabase'de kullanıcı oluşunca veritabanında oluşturulur ve davet silinir
+ * (supabase/schema.sql → handle_new_user).
  * data: { code, first_name, last_name, email, password }
  */
 export async function signUp({
@@ -162,63 +171,40 @@ export async function signUp({
     throw new Error(`Şifre en az ${MIN_PASSWORD_LENGTH} karakter olmalı.`)
   }
 
-  const [invitation] = await findAcrossAcademies('invitations', {
-    code: code.trim().toUpperCase(),
+  // Anlaşılır hata mesajları için davet önceden kontrol edilir; asıl kontrol veritabanında yapılır
+  const invitation = await callRpc('get_invitation_by_code', { p_code: code }).catch(() => {
+    throw new Error(NETWORK_MESSAGE)
   })
   if (!invitation) throw new Error('Davet kodu geçersiz veya kullanılmış.')
   if (invitation.email && normalizeEmail(invitation.email) !== normalized) {
     throw new Error('Bu davet farklı bir e-posta adresine gönderilmiş.')
   }
-  const academy = await getAcademy(invitation.academy_id)
-  if (isBlockedByAcademy(invitation.role, academy)) {
+  if (!invitation.academy_active) {
     throw new Error('Bu davetin akademisi pasif durumda. Platform yöneticisiyle iletişime geç.')
   }
 
-  const emailTaken =
-    findDemoAccount(normalized) ||
-    readAccounts().some((item) => item.email === normalized) ||
-    (await findProfileByEmail(normalized))
-  if (emailTaken) throw new Error('Bu e-posta ile zaten bir hesap var.')
-
-  const profile = await createProfile(invitation.academy_id, {
-    role: invitation.role,
-    first_name: firstName.trim(),
-    last_name: lastName.trim(),
+  const { data, error } = await supabase.auth.signUp({
     email: normalized,
+    password,
+    options: {
+      data: {
+        invite_code: code.trim().toUpperCase(),
+        first_name: firstName.trim(),
+        last_name: lastName.trim(),
+      },
+    },
   })
-
-  writeJSON(ACCOUNTS_KEY, [
-    ...readAccounts(),
-    { user_id: profile.id, academy_id: profile.academy_id, email: normalized, password },
-  ])
-
-  // Mentor kayıt olur olmaz eşleştirilebilsin: kontenjan akademinin varsayılanıyla başlar
-  // (Akademi Ayarları · FE-32). Uzmanlık, unvan vb. mentor profilini doldurunca eklenir.
-  if (profile.role === ROLES.MENTOR) {
-    await createMentorDetails(profile.academy_id, {
-      profile_id: profile.id,
-      title: '',
-      bio: '',
-      expertise: [],
-      experience_years: null,
-      company: '',
-      max_mentees: academy?.default_max_mentees ?? DEFAULT_MAX_MENTEES,
-      session_duration_minutes: null,
-      blocked_dates: [],
-      meeting_url: null,
-    })
+  if (error) throw authError(error, 'Kayıt tamamlanamadı. Davet kodunu kontrol edip tekrar dene.')
+  // Supabase'de e-posta doğrulaması açıksa oturum hemen açılmaz
+  if (!data.session) {
+    throw new Error(
+      'Hesabın oluşturuldu. E-postana gelen bağlantıyla doğruladıktan sonra giriş yap.',
+    )
   }
-
-  // Davet tek kullanımlık: kullanılınca silinir (bekleyen davetler listesinden de düşer)
-  await deleteInvitation(invitation.academy_id, invitation.id)
-
-  return startSession(profile)
+  return startSession(data.user.id)
 }
 
-/**
- * Profil düzenlenince oturumdaki kullanıcı bilgisini günceller (ad, fotoğraf vb.).
- * Supabase'de oturum profil tablosundan ayrıdır; orada profil yeniden okunur.
- */
+/** Profil düzenlenince oturumdaki kullanıcı bilgisini günceller (ad, fotoğraf vb.). */
 export function updateSessionUser(user) {
   const session = readJSON(SESSION_KEY)
   if (!session?.user) return null
@@ -227,9 +213,7 @@ export function updateSessionUser(user) {
   return next
 }
 
-/**
- * Akademi ayarları kaydedilince oturumdaki akademi bilgisini günceller (logo, renk, ad · FE-32).
- */
+/** Akademi ayarları kaydedilince oturumdaki akademi bilgisini günceller (logo, renk, ad · FE-32). */
 export function updateSessionAcademy(academy) {
   const session = readJSON(SESSION_KEY)
   if (!session?.user) return null
@@ -239,79 +223,120 @@ export function updateSessionAcademy(academy) {
 }
 
 /**
- * Kayıtlı oturumun akademi bilgisini yeniler (uygulama açılışında · AuthContext).
- * Akademi düzenlendiyse yeni ad / logo / renk gelir. Akademi pasifleştirildiyse oturum kapanır
- * (süper admin hariç). Dönen: { session (yoksa null), blocked }
+ * Önbellekteki oturumu Supabase'den doğrular ve akademi bilgisini yeniler (uygulama açılışında · AuthContext).
+ * Supabase oturumu yoksa, hesap ya da akademi pasifleştirildiyse oturum kapanır (akademi kuralı süper admin hariç).
+ * Dönen: { session (yoksa null), blocked: akademi pasif olduğu için mi kapandı }
  */
 export async function refreshSession() {
-  const session = getStoredSession()
-  if (!session) return { session: null, blocked: false }
-  const academy = await getAcademy(session.user.academy_id)
-  if (isBlockedByAcademy(session.user.role, academy)) {
-    await signOut()
-    return { session: null, blocked: true }
+  const cached = readJSON(SESSION_KEY)
+  const { data } = await supabase.auth.getSession()
+  if (!data.session || !cached?.user) {
+    clearCachedSession()
+    return { session: null, blocked: false }
   }
-  const next = { ...session, academy: academy ? toSessionAcademy(academy) : session.academy }
-  writeJSON(SESSION_KEY, next)
-  return { session: next, blocked: false }
+  try {
+    const next = await startSession(data.session.user.id)
+    return { session: next, blocked: false }
+  } catch (error) {
+    // Hesap / akademi pasif ya da profil yok: oturum kapandı. Diğer hatalar (bağlantı) yukarı iletilir,
+    // kayıtlı oturumla devam edilir.
+    if (!SESSION_END_MESSAGES.has(error.message)) throw error
+    return { session: null, blocked: error.message === ACADEMY_INACTIVE_MESSAGE }
+  }
 }
 
 /**
- * Şifre değiştirme (Ayarlar · FE-29). Mevcut şifre doğrulanır, yenisi kaydedilir.
- * Supabase'de: supabase.auth.updateUser({ password }) (mevcut şifre yeniden girişle doğrulanır).
+ * Şifre değiştirme (Ayarlar · FE-29). Mevcut şifre yeniden girişle doğrulanır, sonra yenisi kaydedilir.
  */
 export async function updatePassword({ email, currentPassword, newPassword }) {
-  await simulateLatency()
-  const normalized = normalizeEmail(email)
   if (!newPassword || newPassword.length < MIN_PASSWORD_LENGTH) {
     throw new Error(`Şifre en az ${MIN_PASSWORD_LENGTH} karakter olmalı.`)
   }
-
-  const demo = findDemoAccount(normalized)
-  if (demo) {
-    if (currentPassword !== demoPasswordOf(demo)) throw new Error('Mevcut şifren hatalı.')
-    writeJSON(DEMO_PASSWORDS_KEY, { ...readJSON(DEMO_PASSWORDS_KEY), [normalized]: newPassword })
-    return
+  const check = await supabase.auth.signInWithPassword({
+    email: normalizeEmail(email),
+    password: currentPassword,
+  })
+  if (check.error) {
+    const error = authError(check.error, 'Mevcut şifren doğrulanamadı.')
+    throw error.message === 'E-posta veya şifre hatalı.'
+      ? new Error('Mevcut şifren hatalı.')
+      : error
   }
-
-  const accounts = readAccounts()
-  const account = accounts.find((item) => item.email === normalized)
-  if (!account || account.password !== currentPassword) throw new Error('Mevcut şifren hatalı.')
-  writeJSON(
-    ACCOUNTS_KEY,
-    accounts.map((item) => (item === account ? { ...item, password: newPassword } : item)),
-  )
+  const { error } = await supabase.auth.updateUser({ password: newPassword })
+  if (error) throw authError(error, 'Şifren değiştirilemedi. Lütfen tekrar dene.')
 }
 
-/** Oturumu kapatır. */
+/** Oturumu kapatır (yalnızca bu tarayıcıda). */
 export async function signOut() {
-  writeJSON(SESSION_KEY, null)
+  clearCachedSession()
+  await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
 }
 
 /**
  * Davet kodunu kayıt formunda önceden kontrol eder.
- * Geçerliyse { role, academyName, email } döner, değilse null.
+ * Geçerliyse { role, academyName, email } döner, değilse (ya da sunucuya ulaşılamazsa) null.
  */
 export async function getInvitationByCode(code) {
   const normalized = code?.trim().toUpperCase()
   if (!normalized) return null
-  const [invitation] = await findAcrossAcademies('invitations', { code: normalized })
-  if (!invitation) return null
-  const academy = await getAcademy(invitation.academy_id)
-  return {
-    role: invitation.role,
-    academyName: academy?.name ?? '',
-    email: invitation.email ?? '',
+  try {
+    const invitation = await callRpc('get_invitation_by_code', { p_code: normalized })
+    if (!invitation) return null
+    return {
+      role: invitation.role,
+      academyName: invitation.academy_name ?? '',
+      email: invitation.email ?? '',
+    }
+  } catch {
+    return null
   }
 }
 
 /**
- * Şifre sıfırlama bağlantısı gönderir (Supabase: auth.resetPasswordForEmail).
- * ⚠️ Mock: e-posta gönderilmez. Güvenlik gereği hesap olsun olmasın aynı sonucu döner,
- * böylece formdan hangi e-postaların kayıtlı olduğu öğrenilemez.
+ * Şifre sıfırlama bağlantısı gönderir. Bağlantı /reset-password sayfasını açar.
+ * Güvenlik gereği hesap olsun olmasın aynı sonucu döner; böylece formdan hangi e-postaların
+ * kayıtlı olduğu öğrenilemez.
  */
 export async function resetPasswordForEmail(email) {
-  if (!normalizeEmail(email)) throw new Error('E-posta adresini gir.')
-  await new Promise((resolve) => setTimeout(resolve, 400))
+  const normalized = normalizeEmail(email)
+  if (!normalized) throw new Error('E-posta adresini gir.')
+  const { error } = await supabase.auth.resetPasswordForEmail(normalized, {
+    redirectTo: `${window.location.origin}/reset-password`,
+  })
+  if (error) {
+    const mapped = authError(error, '')
+    // Hesabın olup olmadığını belli eden hatalar gösterilmez
+    if (mapped.message) throw mapped
+  }
   return { sent: true }
+}
+
+/**
+ * Şifre sıfırlama bağlantısıyla gelen kullanıcı için oturum var mı (/reset-password sayfası).
+ * Bağlantıdaki jeton sayfa açılırken Supabase tarafından okunur (supabase.js → detectSessionInUrl).
+ */
+export async function hasRecoverySession() {
+  const { data } = await supabase.auth.getSession()
+  return Boolean(data.session)
+}
+
+/** Sıfırlama bağlantısıyla gelen kullanıcının yeni şifresini kaydeder ve oturumu kapatır. */
+export async function completePasswordReset(newPassword) {
+  if (!newPassword || newPassword.length < MIN_PASSWORD_LENGTH) {
+    throw new Error(`Şifre en az ${MIN_PASSWORD_LENGTH} karakter olmalı.`)
+  }
+  const { error } = await supabase.auth.updateUser({ password: newPassword })
+  if (error) throw authError(error, 'Şifren kaydedilemedi. Bağlantının süresi dolmuş olabilir.')
+  await signOut()
+}
+
+/** Supabase oturumu başka bir yerden kapanınca (jeton süresi, başka sekme) haber verir. Dönen: aboneliği bitiren fonksiyon */
+export function onSignedOut(callback) {
+  const { data } = supabase.auth.onAuthStateChange((event) => {
+    if (event === 'SIGNED_OUT') {
+      clearCachedSession()
+      callback()
+    }
+  })
+  return () => data.subscription.unsubscribe()
 }

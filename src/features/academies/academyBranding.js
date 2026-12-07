@@ -5,7 +5,7 @@ import { MAX_MENTEES_LIMIT } from '../profile/profileFields.js'
 
 export const ACADEMY_STATUS = { ACTIVE: 'active', INACTIVE: 'inactive' }
 
-// Alanı olmayan eski kayıtlar için varsayılanlar (mock veride bu alanlar yok)
+// Alanı boş kayıtlar için varsayılanlar
 export const DEFAULT_MAX_MENTEES = 5
 export const MAX_ACADEMY_NAME_LENGTH = 60
 export { MAX_MENTEES_LIMIT }
@@ -136,7 +136,7 @@ const LOGO_SIZE = 256 // px, kare tuvale oran korunarak sığdırılır
 
 /**
  * Logoyu 256 px kareye (oranı bozmadan, şeffaf kenarlarla) sığdırıp WebP data URL döndürür.
- * ⚠️ Mock: dosya depolama Supabase Storage ile gelene kadar küçük resim logo_url'de tutulur.
+ * Kaydedilirken Supabase Storage'a yüklenir (services/academies.js).
  */
 export async function resizeLogo(file) {
   const url = URL.createObjectURL(file)

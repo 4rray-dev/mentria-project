@@ -49,15 +49,16 @@ Bu doküman; tüm rollerin göreceği ekranları, rota (URL) yapısını, rol ba
 
 ### 3.1 Herkese açık
 
-| #   | Ekran                     | Rota                  | Layout | Görev | Dosya                               | Wireframe                                  |
-| --- | ------------------------- | --------------------- | ------ | ----- | ----------------------------------- | ------------------------------------------ |
-| P1  | Tanıtım (Landing)         | `/`                   | Public | FE-23 | `src/pages/public/Landing.jsx`      | [01](wireframes/01-landing.svg)            |
-| P2  | Giriş                     | `/login`              | Public | FE-13 | `src/pages/auth/Login.jsx`          | [02](wireframes/02-giris.svg)              |
-| P3  | Şifremi unuttum           | `/forgot-password`    | Public | FE-13 | `src/pages/auth/ForgotPassword.jsx` | [02](wireframes/02-giris.svg)              |
-| P4  | Davet koduyla kayıt       | `/register?code=XXXX` | Public | FE-13 | `src/pages/auth/Register.jsx`       | [03](wireframes/03-kayit.svg)              |
-| P5  | Stil rehberi (geliştirme) | `/styleguide`         | Public | FE-04 | `src/pages/StyleGuide.jsx`          | –                                          |
-| P6  | 403 Yetkisiz              | `/403`                | Public | FE-29 | `src/pages/errors/Forbidden.jsx`    | [24](wireframes/24-ayarlar-ve-hatalar.svg) |
-| P7  | 404 Bulunamadı            | `*`                   | Public | FE-29 | `src/pages/errors/NotFound.jsx`     | [24](wireframes/24-ayarlar-ve-hatalar.svg) |
+| #   | Ekran                     | Rota                  | Layout | Görev    | Dosya                               | Wireframe                                  |
+| --- | ------------------------- | --------------------- | ------ | -------- | ----------------------------------- | ------------------------------------------ |
+| P1  | Tanıtım (Landing)         | `/`                   | Public | FE-23    | `src/pages/public/Landing.jsx`      | [01](wireframes/01-landing.svg)            |
+| P2  | Giriş                     | `/login`              | Public | FE-13    | `src/pages/auth/Login.jsx`          | [02](wireframes/02-giris.svg)              |
+| P3  | Şifremi unuttum           | `/forgot-password`    | Public | FE-13    | `src/pages/auth/ForgotPassword.jsx` | [02](wireframes/02-giris.svg)              |
+| P3b | Yeni şifre belirle        | `/reset-password`     | Public | Supabase | `src/pages/auth/ResetPassword.jsx`  | –                                          |
+| P4  | Davet koduyla kayıt       | `/register?code=XXXX` | Public | FE-13    | `src/pages/auth/Register.jsx`       | [03](wireframes/03-kayit.svg)              |
+| P5  | Stil rehberi (geliştirme) | `/styleguide`         | Public | FE-04    | `src/pages/StyleGuide.jsx`          | –                                          |
+| P6  | 403 Yetkisiz              | `/403`                | Public | FE-29    | `src/pages/errors/Forbidden.jsx`    | [24](wireframes/24-ayarlar-ve-hatalar.svg) |
+| P7  | 404 Bulunamadı            | `*`                   | Public | FE-29    | `src/pages/errors/NotFound.jsx`     | [24](wireframes/24-ayarlar-ve-hatalar.svg) |
 
 ### 3.2 Mentee
 

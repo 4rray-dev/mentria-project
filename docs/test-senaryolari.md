@@ -12,7 +12,7 @@ Senaryo: **mentee kayıt → mentor bulma → talep → mentor kabul → müsait
 | Ekran       | 1280 px ve 375 px (mobil)                                                                                                           |
 | Saat dilimi | Europe/Istanbul; ayrıca America/New_York (yurt dışındaki kullanıcı)                                                                 |
 | Saat        | Sabitlendi: Cumartesi 5 Aralık 2026 10:00 (İstanbul). Görüşme sonrası adımlarda Pazartesi 7 Aralık 11:00                            |
-| Veri        | Boş tarayıcı depolaması (her koşuda mock veri baştan yüklenir)                                                                      |
+| Veri        | Supabase demo verisi (her koşudan önce `supabase/seed.sql` çalıştırılır)                                                            |
 | Hesaplar    | Yeni mentee **Deniz Arslan** (davet kodu `KUZEY-Y3T9`), mentor **Elif Şahin** ve mentee **Ece Polat** (demo hesaplar, `mentria123`) |
 | Konsol      | Her adımda tarayıcı konsolundaki `error` / `warning` mesajları ve yakalanmamış hatalar kaydedildi                                   |
 
@@ -84,7 +84,7 @@ Kritik ya da senaryoyu durduran hata bulunmadı. Tüm adımlarda konsolda **0 ha
 ## 6. Gözlemler (hata değil)
 
 - **Dolu mentora talep gönderilebiliyor.** Mentor kabul edemiyor (kontenjan uyarısı), talep beklemede kalıyor; kontenjan açılınca kabul edilebilir. Mentor listesinde "Dolu" etiketi zaten görünüyor. Talep butonunun kapatılması istenirse ürün kararı olarak ayrıca ele alınmalı.
-- **Mock servis gecikmesi.** Her veri işlemi 300–500 ms sürüyor (Supabase'e benzesin diye); bildirim gibi ardışık kayıtlar 1–2 sn içinde tamamlanıyor. Kullanıcı tarafında sorun yok, otomatik testlerde bekleme gerekiyor.
+- **Sunucu gecikmesi.** Veri işlemleri Supabase'e gidip geldiği için bildirim gibi ardışık kayıtlar 1–2 sn içinde tamamlanıyor. Kullanıcı tarafında sorun yok, otomatik testlerde bekleme gerekiyor.
 
 ## 7. Kabul kriterleri
 
@@ -96,7 +96,7 @@ Kritik ya da senaryoyu durduran hata bulunmadı. Tüm adımlarda konsolda **0 ha
 
 ## 8. Elle tekrar etmek için
 
-1. `npm run dev` → tarayıcıda gizli pencere (temiz veri). Veriyi sıfırlamak için DevTools → Application → Local Storage → `mentria:` ile başlayan anahtarları sil.
+1. Supabase SQL Editor'de `supabase/seed.sql` dosyasını çalıştır (demo verisi sıfırlanır), sonra `npm run dev`.
 2. `/register?code=KUZEY-Y3T9` → Deniz Arslan, `deniz.arslan@kuzeyakademi.test`, en az 8 karakter şifre → onboarding'i tamamla.
 3. Mentor Bul → Elif Şahin → Mentorluk Talep Et (en az 50 karakter).
 4. Çıkış → Elif (`elif.sahin@kuzeyakademi.test` / `mentria123`) → Gelen Talepler → Kabul Et → Müsaitliğim → bugünden sonraki bir güne aralık ekle.
