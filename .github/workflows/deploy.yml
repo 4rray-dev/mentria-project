@@ -29,7 +29,11 @@ jobs:
 
       - run: npm ci
       - run: npm run lint
+      # Supabase bağlantısı: Settings → Secrets and variables → Actions (docs/supabase-kurulum.md)
       - run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
       # Tek sayfalık uygulama: /admin/reports gibi bir adres doğrudan açılınca
       # GitHub Pages 404.html'i döner, o da uygulamayı yükleyip doğru sayfayı açar.

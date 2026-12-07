@@ -2,9 +2,8 @@
 // Davet kodu kayıt sayfasında (/register?code=...) kullanılır; kayıt olunca davet silinir (services/auth.js).
 
 import { toast } from '../../hooks/useToast.js'
-import { DEMO_ACCOUNTS } from '../../services/auth.js'
-import { findAcrossAcademies } from '../../services/db.js'
-import { createInvitation } from '../../services/invitations.js'
+import { callRpc } from '../../services/db.js'
+import { createInvitation, getInvitations } from '../../services/invitations.js'
 import { ROLES } from '../../utils/roles.js'
 import { isValidEmail } from '../../utils/validation.js'
 
@@ -17,10 +16,21 @@ const HEADER_WORDS = new Set(['email', 'e-mail', 'eposta', 'e-posta', 'mail', 'r
 
 export const normalizeEmail = (email = '') => email.trim().toLowerCase()
 
+/**
+ * E-postaların tüm akademilerdeki durumu: hesabı ya da bekleyen daveti var mı.
+ * Diğer akademilerin verisi RLS ile gizli olduğu için veritabanı fonksiyonu kullanılır
+ * (yalnızca akademi yöneticisi ve süper admin çağırabilir · supabase/schema.sql).
+ * Dönen: [{ email, has_account, has_invitation }]
+ */
+async function checkEmails(emails) {
+  if (emails.length === 0) return []
+  return callRpc('check_invite_emails', { p_emails: emails })
+}
+
 export const buildInviteLink = (code) =>
   `${window.location.origin}/register?code=${encodeURIComponent(code)}`
 
-/** "Kuzey Yazılım Akademisi" → "KUZEY" (mock verideki KUZEY-Y3T9 biçimine uygun) */
+/** "Kuzey Yazılım Akademisi" → "KUZEY" (KUZEY-Y3T9 biçimindeki kodlar için) */
 function codePrefix(academyName = '') {
   const firstWord = academyName.trim().split(/\s+/)[0] ?? ''
   const ascii = firstWord
@@ -35,9 +45,10 @@ function randomCodePart(length = 4) {
   return Array.from(values, (value) => CODE_ALPHABET[value % CODE_ALPHABET.length]).join('')
 }
 
-// Kod tüm akademilerde benzersiz olmalı (kayıtta akademi koddan bulunur)
-function codeGenerator(academyName, allInvitations) {
-  const usedCodes = new Set(allInvitations.map((invitation) => invitation.code))
+// Kod tüm akademilerde benzersiz olmalı (kayıtta akademi koddan bulunur; veritabanı da tekrarı reddeder).
+// Önek akademi adından geldiği için çakışma yalnızca aynı akademinin kodlarıyla olabilir.
+function codeGenerator(academyName, academyInvitations) {
+  const usedCodes = new Set(academyInvitations.map((invitation) => invitation.code))
   const prefix = codePrefix(academyName)
   return () => {
     let code
@@ -95,20 +106,18 @@ export async function createInvites({ academyId, academyName, entries }) {
   const invalid = []
   const skipped = []
   const seen = new Set()
-  const demoEmails = new Set(DEMO_ACCOUNTS.map((account) => account.email))
 
-  const [allProfiles, allInvitations] = await Promise.all([
-    findAcrossAcademies('profiles'),
-    findAcrossAcademies('invitations'),
+  const validEmails = entries.map((entry) => entry.email).filter(isValidEmail)
+  const [statuses, academyInvitations] = await Promise.all([
+    checkEmails(validEmails),
+    getInvitations(academyId),
   ])
-  const userEmails = new Set(allProfiles.map((profile) => normalizeEmail(profile.email)))
+  const userEmails = new Set(statuses.filter((item) => item.has_account).map((item) => item.email))
   const pendingEmails = new Set(
-    allInvitations
-      .filter((invitation) => invitation.academy_id === academyId)
-      .map((invitation) => normalizeEmail(invitation.email)),
+    statuses.filter((item) => item.has_invitation).map((item) => item.email),
   )
 
-  const newCode = codeGenerator(academyName, allInvitations)
+  const newCode = codeGenerator(academyName, academyInvitations)
 
   const toCreate = []
   for (const { raw, email, role } of entries) {
@@ -116,7 +125,7 @@ export async function createInvites({ academyId, academyName, entries }) {
       invalid.push(raw || email)
     } else if (seen.has(email)) {
       skipped.push({ email, reason: 'Listede birden fazla kez var' })
-    } else if (userEmails.has(email) || demoEmails.has(email)) {
+    } else if (userEmails.has(email)) {
       skipped.push({ email, reason: 'Bu e-postayla zaten bir hesap var' })
     } else if (pendingEmails.has(email)) {
       skipped.push({ email, reason: 'Bekleyen bir daveti var' })
@@ -145,14 +154,9 @@ export async function checkAdminInviteEmail(email) {
     throw new Error('Geçerli bir e-posta adresi gir (ör. ad@ornek.com).')
   }
 
-  const [profiles, invitations] = await Promise.all([
-    findAcrossAcademies('profiles', { email: normalized }),
-    findAcrossAcademies('invitations', { email: normalized }),
-  ])
-  if (profiles.length > 0 || DEMO_ACCOUNTS.some((account) => account.email === normalized)) {
-    throw new Error('Bu e-postayla zaten bir hesap var.')
-  }
-  if (invitations.length > 0) throw new Error('Bu e-postanın bekleyen bir daveti var.')
+  const [status] = await checkEmails([normalized])
+  if (status?.has_account) throw new Error('Bu e-postayla zaten bir hesap var.')
+  if (status?.has_invitation) throw new Error('Bu e-postanın bekleyen bir daveti var.')
   return normalized
 }
 
@@ -163,8 +167,7 @@ export async function checkAdminInviteEmail(email) {
  */
 export async function createAdminInvite({ academyId, academyName, email }) {
   const normalized = await checkAdminInviteEmail(email)
-  const allInvitations = await findAcrossAcademies('invitations')
-  const code = codeGenerator(academyName, allInvitations)()
+  const code = codeGenerator(academyName, await getInvitations(academyId))()
   return createInvitation(academyId, { email: normalized, role: ROLES.ACADEMY_ADMIN, code })
 }
 

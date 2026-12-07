@@ -14,7 +14,7 @@ Kod üretmeden önce bu kurallara ve `docs/tasarim-dili.md` dosyasına uy.
 ## Proje düzeni
 
 - Ortak arayüz bileşenleri `src/components/ui` (Button, Card, Input, Select, Modal, StatusTag, EmptyState, Icon3D…). **Yeni buton, kart ya da form alanı yazma**; bunları kullan.
-- Veri `src/services` üzerinden (mock, ileride Supabase). Sayfadan doğrudan `localStorage` kullanma; gerekiyorsa `src/utils/storage.js` (`readJSON` / `writeJSON`).
+- Veri `src/services` üzerinden (Supabase; tablolar ve RLS kuralları `supabase/schema.sql`). Sayfadan doğrudan `localStorage` kullanma; gerekiyorsa `src/utils/storage.js` (`readJSON` / `writeJSON`).
 - Sınıf birleştirme `cn()` (`src/utils/cn.js`), yönlendirme `react-router-dom`.
 - Bileşen ve değişken adları İngilizce, yorumlar ve arayüz metni Türkçe.
 - Var olan kod yapısını bozma; yalnızca görevin istediğini değiştir.

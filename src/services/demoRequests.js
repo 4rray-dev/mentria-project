@@ -1,14 +1,11 @@
 // Tanıtım sayfasındaki demo talepleri (FE-23).
 // Akademiye bağlı değildir: talebi henüz MENTRIA kullanmayan bir kurum gönderir.
-// ⚠️ Mock: Supabase gelince demo_requests tablosuna (yalnızca ekleme izni olan) yazılacak.
-import { readJSON, writeJSON } from '../utils/storage.js'
-import { simulateLatency } from './db.js'
-
-const TABLE = 'demo_requests'
+// RLS: herkes ekleyebilir, yalnızca süper admin okuyabilir (supabase/schema.sql).
+import { unwrapResult } from './db.js'
+import { supabase } from './supabase.js'
 
 export async function createDemoRequest(data) {
-  await simulateLatency()
-  const record = { ...data, id: crypto.randomUUID(), created_at: new Date().toISOString() }
-  writeJSON(TABLE, [...(readJSON(TABLE) ?? []), record])
-  return structuredClone(record)
+  // Ekleyen kişi kaydı geri okuyamaz; bu yüzden sonuç istenmez
+  unwrapResult(await supabase.from('demo_requests').insert(data))
+  return data
 }

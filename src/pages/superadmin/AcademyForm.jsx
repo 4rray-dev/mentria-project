@@ -94,7 +94,7 @@ function CreatedCard({ academy, invite, onCreateAnother }) {
       </div>
       <InviteCode invite={invite} />
       <p className="text-small text-muted">
-        E-posta gönderimi Supabase ile gelecek. Şimdilik kodu ya da linki yöneticiye kendin ilet.
+        Davet e-postası gönderilmez. Kodu ya da linki yöneticiye kendin ilet.
       </p>
       <div className="flex flex-wrap justify-end gap-2 border-t border-line pt-5">
         <Button variant="ghost" onClick={onCreateAnother}>

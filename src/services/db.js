@@ -1,228 +1,150 @@
-// Mock veritabanı. src/mocks verisini yalnızca bu dosya okur.
-// Tablolar ilk kullanımda mock JSON'dan yüklenir, her değişiklik localStorage'a yazılır.
-// Supabase'e geçişte bu dosyanın yerini Supabase istemcisi alır; servis fonksiyonlarının imzaları değişmez.
+// Veritabanı erişimi (Supabase). Servis dosyaları tabloya yalnızca buradaki fonksiyonlarla erişir.
+// Akademi filtresi burada uygulanır; asıl güvenliği veritabanındaki RLS kuralları sağlar
+// (supabase/schema.sql): kullanıcı başka akademinin verisini sorgulasa bile boş sonuç alır.
 
-import academies from '../mocks/academies.json'
-import availabilitySlots from '../mocks/availability_slots.json'
-import goals from '../mocks/goals.json'
-import invitations from '../mocks/invitations.json'
-import menteeDetails from '../mocks/mentee_details.json'
-import mentorDetails from '../mocks/mentor_details.json'
-import mentorshipRequests from '../mocks/mentorship_requests.json'
-import milestones from '../mocks/milestones.json'
-import notifications from '../mocks/notifications.json'
-import profiles from '../mocks/profiles.json'
-import sessionNotes from '../mocks/session_notes.json'
-import sessions from '../mocks/sessions.json'
-import { readJSON, writeJSON } from '../utils/storage.js'
+import { supabase } from './supabase.js'
 
-const seedData = {
-  academies,
-  availability_slots: availabilitySlots,
-  goals,
-  invitations,
-  mentee_details: menteeDetails,
-  mentor_details: mentorDetails,
-  mentorship_requests: mentorshipRequests,
-  milestones,
-  notifications,
-  profiles,
-  session_notes: sessionNotes,
-  sessions,
-}
-
-/* ---------- Demo verisinin tarihleri ---------- */
-
-// Mock veri 30 Kasım – 6 Aralık 2026 haftası "bu hafta" olacak şekilde yazıldı: önceki 3 ayın görüşmeleri,
-// notları, hedefleri ve önümüzdeki haftanın planlı görüşmeleri. Uygulama başka bir hafta açılınca bütün
-// tarihler o haftaya kaydırılır; böylece demo hangi gün yapılırsa yapılsın geçmiş ve yaklaşan görüşmeler
-// görünür. Kayma tam hafta (7 günün katı): haftanın günü değişmez (müsaitlikler "Pazartesi 19:00" gibi).
-// Supabase'e geçişte bu bölüm kaldırılır.
-// Mock verinin "bu hafta"sının Pazartesi'si (İstanbul saatiyle)
-const MOCK_WEEK_START = Date.parse('2026-11-30T00:00:00+03:00')
-const DAY_MS = 24 * 60 * 60 * 1000
-const DATE_OFFSET_KEY = 'demo_date_offset_days'
-const ISO_DATETIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
-const MONTHS = [
-  'Ocak',
-  'Şubat',
-  'Mart',
-  'Nisan',
-  'Mayıs',
-  'Haziran',
-  'Temmuz',
-  'Ağustos',
-  'Eylül',
-  'Ekim',
-  'Kasım',
-  'Aralık',
-]
-// Bildirim metinlerindeki "3 Aralık" gibi tarihler
-// (\b Türkçe harfleri tanımaz: "Aralık" sonu için harf olmayan karakter aranır)
-const TEXT_DATE = new RegExp(`\\b(\\d{1,2}) (${MONTHS.join('|')})(?!\\p{L})`, 'gu')
-
-// Kayma bir kez hesaplanır ve saklanır; sonra ilk kez yüklenen tablolar da aynı miktarda kayar.
-// Tarayıcıda daha önce kaydedilmiş tablo varsa (eski veri) kayma 0 kalır, veriler birbirinden kopmaz.
-function getDateOffsetDays() {
-  const saved = readJSON(DATE_OFFSET_KEY)
-  if (typeof saved === 'number') return saved
-  const hasSavedTables = Object.keys(seedData).some((name) => readJSON(name) !== null)
-  const days = hasSavedTables ? 0 : Math.floor((Date.now() - MOCK_WEEK_START) / DAY_MS / 7) * 7
-  writeJSON(DATE_OFFSET_KEY, days)
-  return days
-}
-
-function shiftTextDates(text, createdAt, days) {
-  const year = new Date(createdAt).getUTCFullYear()
-  return text.replace(TEXT_DATE, (match, day, month) => {
-    const date = new Date(Date.UTC(year, MONTHS.indexOf(month), Number(day)) + days * DAY_MS)
-    return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`
+// Supabase hatasını, arayüzün beklediği Error nesnesine çevirir
+function toError(error) {
+  if (error instanceof Error) return error
+  return Object.assign(new Error(error?.message ?? 'Beklenmeyen bir hata oluştu.'), {
+    code: error?.code,
+    details: error?.details,
   })
 }
 
-function shiftValue(value, days) {
-  if (Array.isArray(value)) return value.map((item) => shiftValue(item, days))
-  if (typeof value !== 'string') return value
-  if (ISO_DATETIME.test(value)) return new Date(Date.parse(value) + days * DAY_MS).toISOString()
-  if (ISO_DATE.test(value)) {
-    return new Date(Date.parse(`${value}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10)
+export function unwrapResult({ data, error }) {
+  if (error) throw toError(error)
+  return data
+}
+
+// Zaman damgaları uygulamanın her yerinde aynı biçimde olsun: 2026-11-20T16:00:00.000Z
+// (PostgreSQL "2026-11-20 16:00:00+00" döner; metin olarak karşılaştırılan alanlar bozulmasın)
+const TIMESTAMP_FIELD = /_at$/
+
+// row_no: eklenme sırası, yalnızca sıralamada kullanılır; arayüze gönderilmez
+const HIDDEN_FIELDS = new Set(['row_no'])
+
+export function normalizeRow(row) {
+  if (!row) return row
+  const result = {}
+  for (const [field, value] of Object.entries(row)) {
+    if (HIDDEN_FIELDS.has(field)) continue
+    result[field] =
+      TIMESTAMP_FIELD.test(field) && typeof value === 'string'
+        ? new Date(value).toISOString()
+        : value
   }
-  return value
+  return result
 }
 
-function shiftRecord(record, days) {
-  const shifted = Object.fromEntries(
-    Object.entries(record).map(([key, value]) => [key, shiftValue(value, days)]),
-  )
-  if (typeof record.message === 'string') {
-    shifted.message = shiftTextDates(record.message, record.created_at, days)
-  }
-  return shifted
-}
+const normalizeRows = (rows) => (rows ?? []).map(normalizeRow)
 
-function seedTable(name) {
-  const rows = structuredClone(seedData[name])
-  const days = getDateOffsetDays()
-  return days === 0 ? rows : rows.map((record) => shiftRecord(record, days))
-}
-
-/* ---------- Tablolar ---------- */
-
-const tables = {}
-
-function getTable(name) {
-  if (!tables[name]) tables[name] = readJSON(name) ?? seedTable(name)
-  return tables[name]
-}
-
-function saveTable(name) {
-  writeJSON(name, tables[name])
-}
-
-// Gerçek bir sunucu isteğini taklit eder: 300–500 ms
-export function simulateLatency() {
-  const ms = 300 + Math.random() * 200
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 function requireAcademy(academyId) {
   if (!academyId) throw new Error('academyId zorunludur')
 }
 
-// filters: { status: 'pending', mentor_id: 'usr-001' } gibi alan = değer eşleşmeleri
-function matchesFilters(record, filters) {
-  return Object.entries(filters).every(([field, value]) => record[field] === value)
+// filters: { status: 'pending', mentor_id: '…' } gibi alan = değer eşleşmeleri
+function applyFilters(query, filters) {
+  for (const [field, value] of Object.entries(filters)) {
+    query = value === null ? query.is(field, null) : query.eq(field, value)
+  }
+  return query
 }
+
+// Oluşturma ve güncellemede gönderilmeyen alanlar (veritabanı atar ya da değiştirilemez)
+const READ_ONLY_FIELDS = new Set(['id', 'academy_id', 'created_at', 'row_no'])
+
+const writableFields = (data) =>
+  Object.fromEntries(Object.entries(data).filter(([field]) => !READ_ONLY_FIELDS.has(field)))
 
 /**
  * Bir tablo için akademiye göre filtrelenmiş CRUD fonksiyonları üretir.
- * Tüm fonksiyonlar async'tir ve kayıtların kopyasını döndürür.
+ * Tüm fonksiyonlar async'tir; hata olursa Error fırlatır.
  */
 export function createCrudService(name) {
-  const findInAcademy = (academyId, id) =>
-    getTable(name).find((record) => record.id === id && record.academy_id === academyId)
+  const table = () => supabase.from(name)
 
   return {
     async list(academyId, filters = {}) {
       requireAcademy(academyId)
-      await simulateLatency()
-      const rows = getTable(name).filter(
-        (record) => record.academy_id === academyId && matchesFilters(record, filters),
-      )
-      return structuredClone(rows)
+      const query = applyFilters(table().select('*').eq('academy_id', academyId), filters)
+      return normalizeRows(unwrapResult(await query.order('row_no')))
     },
 
     async getById(academyId, id) {
       requireAcademy(academyId)
-      await simulateLatency()
-      const record = findInAcademy(academyId, id)
-      return record ? structuredClone(record) : null
+      // Adres çubuğuna elle yazılmış geçersiz id: veritabanı hata vermesin, "bulunamadı" sayılsın
+      if (!UUID.test(id ?? '')) return null
+      const result = await table()
+        .select('*')
+        .eq('academy_id', academyId)
+        .eq('id', id)
+        .maybeSingle()
+      return normalizeRow(unwrapResult(result))
     },
 
     async create(academyId, data) {
       requireAcademy(academyId)
-      await simulateLatency()
-      const record = {
-        ...data,
-        id: crypto.randomUUID(),
-        academy_id: academyId,
-        created_at: new Date().toISOString(),
-      }
-      getTable(name).push(record)
-      saveTable(name)
-      return structuredClone(record)
+      const result = await table()
+        .insert({ ...writableFields(data), academy_id: academyId })
+        .select()
+        .single()
+      return normalizeRow(unwrapResult(result))
     },
 
     async update(academyId, id, changes) {
       requireAcademy(academyId)
-      await simulateLatency()
-      const record = findInAcademy(academyId, id)
+      const result = await table()
+        .update(writableFields(changes))
+        .eq('academy_id', academyId)
+        .eq('id', id)
+        .select()
+        .maybeSingle()
+      const record = unwrapResult(result)
       if (!record) throw new Error(`${name} tablosunda kayıt bulunamadı: ${id}`)
-      // id, academy_id ve created_at değiştirilemez
-      Object.assign(record, changes, {
-        id: record.id,
-        academy_id: record.academy_id,
-        created_at: record.created_at,
-      })
-      saveTable(name)
-      return structuredClone(record)
+      return normalizeRow(record)
     },
 
     async remove(academyId, id) {
       requireAcademy(academyId)
-      await simulateLatency()
-      const table = getTable(name)
-      const index = table.findIndex((record) => record.id === id && record.academy_id === academyId)
-      if (index === -1) throw new Error(`${name} tablosunda kayıt bulunamadı: ${id}`)
-      table.splice(index, 1)
-      saveTable(name)
+      const result = await table().delete().eq('academy_id', academyId).eq('id', id).select('id')
+      if (unwrapResult(result).length === 0) {
+        throw new Error(`${name} tablosunda kayıt bulunamadı: ${id}`)
+      }
     },
   }
 }
 
 /**
- * Akademi filtresi OLMADAN arama yapar.
- * Yalnızca akademinin henüz bilinmediği durumlar için: giriş, davet koduyla kayıt (auth.js)
- * ve ileride süper admin paneli (FE-32). Sayfa bileşenleri bunu kullanmaz, createCrudService kullanır.
- * Supabase'de karşılığı yetkili bir RPC / Edge Function olur.
+ * Kaydı ekler ama geri okumaz. Ekleyenin okuma izni olmayan kayıtlar için (ör. başka kullanıcıya
+ * gönderilen bildirim: RLS gereği bildirimi yalnızca alıcısı okur). Gönderilen alanları döndürür.
  */
-export async function findAcrossAcademies(name, filters = {}) {
-  await simulateLatency()
-  const rows = getTable(name).filter((record) => matchesFilters(record, filters))
-  return structuredClone(rows)
+export async function insertWithoutResult(name, academyId, data) {
+  requireAcademy(academyId)
+  const record = { ...writableFields(data), academy_id: academyId }
+  unwrapResult(await supabase.from(name).insert(record))
+  return record
 }
 
 /**
- * Yeni akademi kaydı (yalnızca süper admin · FE-32).
- * Veri modelinde akademinin academy_id değeri kendi id'sidir; genel create() id'yi ayrı ürettiği için
- * akademi bu fonksiyonla oluşturulur. Supabase'de karşılığı yetkili bir insert / RPC olur.
+ * Akademi filtresi OLMADAN arama yapar (süper admin paneli ve raporlar).
+ * RLS gereği yalnızca erişim izni olan kayıtlar döner: süper admin hepsini, diğerleri kendi akademisini görür.
  */
+export async function findAcrossAcademies(name, filters = {}) {
+  const query = applyFilters(supabase.from(name).select('*'), filters)
+  return normalizeRows(unwrapResult(await query.order('row_no')))
+}
+
+/** Yeni akademi (yalnızca süper admin). academy_id veritabanında akademinin kendi id'si olarak atanır. */
 export async function createAcademyRecord(data) {
-  await simulateLatency()
-  const id = crypto.randomUUID()
-  const record = { ...data, id, academy_id: id, created_at: new Date().toISOString() }
-  getTable('academies').push(record)
-  saveTable('academies')
-  return structuredClone(record)
+  const result = await supabase.from('academies').insert(writableFields(data)).select().single()
+  return normalizeRow(unwrapResult(result))
+}
+
+/** Veritabanı fonksiyonu (RPC) çağırır */
+export async function callRpc(fn, args = {}) {
+  return unwrapResult(await supabase.rpc(fn, args))
 }
